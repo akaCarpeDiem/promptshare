@@ -39,6 +39,7 @@ addEventListener("keydown", (e) => {
 /* ------------------------------------------------------------- game pages */
 
 if (document.body.dataset.page === "game" || document.body.dataset.page === "games") import("./game.js");
+if (document.body.dataset.page === "learn") import("./learn.js");
 
 /* ------------------------------------------------------------------ views */
 

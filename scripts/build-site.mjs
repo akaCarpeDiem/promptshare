@@ -21,6 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { segment, renderPrompt, compileLexicon } from "../overlay/app/marks.js";
 import { ROLES, ROLE } from "../overlay/app/roles.js";
+import { buildLearnSite } from "./render-learn.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(REPO, "overlay");
@@ -37,8 +38,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 
 // One version string for everything in /app and /data: changes whenever any of those files change.
 const hash = createHash("sha256");
-for (const dir of ["overlay/app", "overlay/app/views", "overlay/data"]) {
-  for (const f of readdirSync(join(REPO, dir)).sort()) if (/\.(js|css|json)$/.test(f)) hash.update(read(`${dir}/${f}`));
+for (const dir of ["overlay/app", "overlay/app/views", "overlay/data", "content/learn"]) {
+  for (const f of readdirSync(join(REPO, dir)).sort()) if (/\.(m?js|css|json)$/.test(f)) hash.update(read(`${dir}/${f}`));
 }
 const V = hash.digest("hex").slice(0, 10);
 
@@ -184,6 +185,7 @@ const HEADER = `<a class="skip" href="#main">Skip to content</a>
       <a href="/videos/">Videos</a>
       <a href="/games/">Games</a>
       <a href="/words/">Words</a>
+      <a href="/learn/">Learn</a>
     </nav>
     <div class="top-tools">
       <form class="search" role="search" action="/search/" method="get">
@@ -208,7 +210,7 @@ const FOOTER = `<footer class="foot">
     </div>
     <nav aria-label="Browse">
       <h2>Browse</h2>
-      <ul><li><a href="/images/">Images</a></li><li><a href="/videos/">Videos</a></li><li><a href="/games/">Games</a></li><li><a href="/words/">Words</a></li></ul>
+      <ul><li><a href="/images/">Images</a></li><li><a href="/videos/">Videos</a></li><li><a href="/games/">Games</a></li><li><a href="/words/">Words</a></li><li><a href="/learn/">Learn</a></li></ul>
     </nav>
     <nav aria-label="About">
       <h2>About</h2>
@@ -405,6 +407,23 @@ games.forEach((g, i) => {
   }));
 });
 
+/* -------------------------------------------------------------- learn */
+
+const learnUrls = buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole });
+
+// Keep overlay/sitemap.xml synced with all /learn/* URLs (idempotent).
+try {
+  const smPath = join(OUT, "sitemap.xml");
+  let sm = readFileSync(smPath, "utf8");
+  sm = sm.replace(/\s*<url>\s*<loc>https:\/\/promptshare\.co\/learn\/[^<]*<\/loc>[\s\S]*?<\/url>/g, "");
+  const today = new Date().toISOString().slice(0, 10);
+  const block = learnUrls
+    .map((u) => `  <url>\n    <loc>${ORIGIN}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`)
+    .join("\n");
+  sm = sm.replace(/\s*<\/urlset>\s*$/, `\n${block}\n</urlset>\n`);
+  writeFileSync(smPath, sm);
+} catch { /* ignore if sitemap missing */ }
+
 /* ---------------------------------------------------------- documents */
 
 for (const file of readdirSync(join(REPO, "content")).filter((f) => f.endsWith(".html"))) {
@@ -416,4 +435,4 @@ for (const file of readdirSync(join(REPO, "content")).filter((f) => f.endsWith("
   write(`${name}/index.html`, page({ path: `/${name}/`, title, description, root: `<main class="wrap" id="main"><article class="doc">${body}</article></main>` }));
 }
 
-console.log(`built ${HOME === "panels" ? "three-panel" : "new"} home at /, version ${V}`);
+console.log(`built ${HOME === "panels" ? "three-panel" : "new"} home at / + ${learnUrls.length} Learn pages, version ${V}`);

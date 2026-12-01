@@ -1,0 +1,9 @@
+{
+  "name": "promptshare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "build:offline": "node scripts/build-site.mjs --offline"
+  }
+}

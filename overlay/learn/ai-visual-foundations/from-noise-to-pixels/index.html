@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3NENPL8C1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3NENPL8C1E');
+</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059575347806121"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow" />
+    <title>From noise to pixels: diffusion &amp; flow matching · How Generative AI Makes Images &amp; Video — PromptShare Learn</title>
+    <meta name="description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words." />
+    <link rel="canonical" href="https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/" />
+    <meta name="theme-color" content="#0c0e12" />
+    <meta name="color-scheme" content="light dark" />
+    <script>try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PromptShare" />
+    <meta property="og:url" content="https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/" />
+    <meta property="og:title" content="From noise to pixels: diffusion &amp; flow matching · How Generative AI Makes Images &amp; Video — PromptShare Learn" />
+    <meta property="og:description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words." />
+    <meta property="og:image" content="https://promptshare.co/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="From noise to pixels: diffusion &amp; flow matching · How Generative AI Makes Images &amp; Video — PromptShare Learn" />
+    <meta name="twitter:description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words." />
+    <meta name="twitter:image" content="https://promptshare.co/og.png" />
+    <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
+    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="modulepreload" href="/app/data.js" />
+    <link rel="modulepreload" href="/app/ui.js" />
+    <link rel="modulepreload" href="/app/card.js" />
+    <link rel="modulepreload" href="/app/carousel.js" />
+    <link rel="modulepreload" href="/app/marks.js" />
+    <link rel="modulepreload" href="/app/roles.js" />
+    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"From noise to pixels: diffusion & flow matching","description":"Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words.","url":"https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/","educationalLevel":"Novice","timeRequired":"PT7M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"How Generative AI Makes Images & Video","url":"https://promptshare.co/learn/ai-visual-foundations/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+  </head>
+  <body data-shell="page" data-page="learn">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="PromptShare home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ps-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee9ff"/><stop offset="1" stop-color="#c4a6ff"/></linearGradient></defs><rect x="3.2" y="6.4" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M8.2 14.8h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M20.2 12.2 23.4 14.8 20.2 17.4" fill="none" stroke="#8ee9ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.4" y="24.8" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M30.6 33.2h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M27.8 30.6 24.6 33.2l3.2 2.6" fill="none" stroke="#c4a6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PromptShare</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/images/">Images</a>
+      <a href="/videos/">Videos</a>
+      <a href="/games/">Games</a>
+      <a href="/words/">Words</a>
+      <a href="/learn/">Learn</a>
+    </nav>
+    <div class="top-tools">
+      <form class="search" role="search" action="/search/" method="get">
+        <label class="sr" for="q">Search prompts</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search prompts" autocomplete="off" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <button type="button" class="icon-btn theme-btn" aria-label="Switch colour mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+    <div id="root"><main class="wrap l-main" id="main" data-role="detail">
+  <nav class="crumbs" aria-label="Where you are">
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/ai-visual-foundations/">How Generative AI Makes Images &amp; Video</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>From noise to pixels: diffusion &amp; flow matching</span>
+  </nav>
+
+  <div class="l-lesson-layout">
+    <aside class="l-sidebar">
+      <div class="l-sticky">
+        <a class="l-side-course l-role-txt" href="/learn/ai-visual-foundations/">Stage 1 · How Generative AI Makes Images &amp; Video</a>
+        <ol class="l-side-nav" data-checklist>
+          <li class="l-side-item is-current" data-lesson-key="ai-visual-foundations/from-noise-to-pixels">
+            <a href="/learn/ai-visual-foundations/from-noise-to-pixels/" aria-current="page">
+              <span class="l-mini-dot num" data-step-num>1</span>
+              <span>From noise to pixels: diffusion &amp; flow matching</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/how-models-read-prompts">
+            <a href="/learn/ai-visual-foundations/how-models-read-prompts/" >
+              <span class="l-mini-dot num" data-step-num>2</span>
+              <span>Text encoders, tokens, and why word order matters</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/image-vs-video-models">
+            <a href="/learn/ai-visual-foundations/image-vs-video-models/" >
+              <span class="l-mini-dot num" data-step-num>3</span>
+              <span>How AI video models add time (and why motion breaks)</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/model-families-2026">
+            <a href="/learn/ai-visual-foundations/model-families-2026/" >
+              <span class="l-mini-dot num" data-step-num>4</span>
+              <span>Knowing your tools: Midjourney, Grok Imagine, GPT Image, Imagen &amp; Veo</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/ethics-provenance-rights">
+            <a href="/learn/ai-visual-foundations/ethics-provenance-rights/" >
+              <span class="l-mini-dot num" data-step-num>5</span>
+              <span>Copyright, C2PA provenance, SynthID, and safe creative habits</span>
+            </a>
+          </li>
+        </ol>
+        <a class="l-side-quiz" href="/learn/quiz/ai-visual-foundations/">Course quiz (6 Q) →</a>
+      </div>
+    </aside>
+
+    <article class="l-article">
+      <p class="l-eyebrow l-role-txt">Lesson 1 of 5 · Novice · 7 min read</p>
+      <h1 class="h1 l-article-h1">From noise to pixels: diffusion &amp; flow matching</h1>
+      <p class="lede">Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words.</p>
+
+      <section class="panel l-takeaways" aria-label="Key takeaways">
+        <p class="l-eyebrow l-role-txt">Key takeaways</p>
+        <ul><li>Image models learn the statistical structure of visual concepts during training, then generate brand-new pixels from pure noise.</li><li>Latent diffusion works inside a compressed visual map before decoding back to full resolution, making high-res generation fast.</li><li>Your prompt acts as a steering force at every denoising step—vague steering leaves the model guessing the rest.</li></ul>
+      </section>
+
+      <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
+    <div class="l-plate-top">
+      <span class="l-eyebrow">Gallery study plate · Image · Grok Imagine 2.0</span>
+      <a class="fine" href="/p/seed_landscapes_q_red_mesa">Open full plate →</a>
+    </div>
+    <div class="l-plate-grid">
+      <a class="l-plate-media" href="/p/seed_landscapes_q_red_mesa">
+        <img src="/media/thumbs/images/land-q-red-mesa.webp" alt="Red mesa" width="640" height="360" loading="lazy" decoding="async">
+        
+      </a>
+      <div class="l-plate-read">
+        <h3 class="h3">Red mesa</h3>
+        <p class="prompt"><span class="mk" data-role="style">Photoreal</span> landscape photography of <span class="mk" data-role="subject">a vast red rock desert mesa</span> under <span class="mk" data-role="light">dramatic storm clouds</span>, <span class="mk" data-role="light">sun shaft on distant butte</span>, arid scrub, <span class="mk" data-role="setting">epic American Southwest vista</span></p>
+        <ul class="l-plate-notes"><li data-role="subject"><b>Subject:</b> <code class="mono">a vast red rock desert mesa</code> — Names the landform. The flat-topped mesa sits on the left and anchors the frame.</li><li data-role="light"><b>Light &amp; weather:</b> <code class="mono">dramatic storm clouds</code> — Darkens the whole sky, which is what lets a single shaft of light stand out.</li><li data-role="light"><b>Light &amp; weather:</b> <code class="mono">sun shaft on distant butte</code> — A very specific lighting request, and it landed: one beam picks out the far butte.</li><li data-role="setting"><b>Place:</b> <code class="mono">epic American Southwest vista</code> — Pulls the scene toward Monument Valley country: red earth, buttes, wide open distance.</li></ul>
+      </div>
+    </div>
+  </aside>
+
+      <div class="l-sections">
+        <section class="l-sec" id="s-0">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Not a search engine, not a collage</h2>
+          <p>A common beginner myth is that an AI image generator searches a giant hidden folder of photos and stitches pieces together. In reality, modern image models store compressed mathematical patterns learned from millions of image-caption pairs—how dusk light hits glass, how stone erodes, how a 35mm lens compresses perspective.</p><p>When you submit a prompt, the model starts from a grid of random visual static (Gaussian noise) and removes that noise step by step. At each step, it asks: given this text description, which tiny adjustment makes this grid look slightly closer to a coherent image?</p>
+          
+          <div class="l-callout" data-kind="insight">
+            <div class="l-callout-head">
+              <span class="l-eyebrow">insight</span>
+              
+            </div>
+            <p class="l-callout-text">Every word you omit is a decision the model makes by averaging its training data—which is why under-specified prompts produce generic 'default AI' pictures.</p>
+          </div>
+        </section><section class="l-sec" id="s-1">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Latent space and flow matching</h2>
+          <p>Denoising millions of raw RGB pixels directly is slow. Latent Diffusion Models (LDMs) first compress images into a smaller mathematical space ('latent space') where edges, lighting, and shapes are represented efficiently. After denoising finishes in latent space, a decoder translates it back into crisp pixels.</p><p>Newer 2024–2026 architectures pair latent space with Flow Matching and Diffusion Transformers (DiT). Instead of a noisy meandering path from static to image, flow matching learns cleaner, straighter trajectories—delivering sharper detail, better text rendering, and stronger prompt adherence in fewer steps.</p>
+          <ul class="l-bullets"><li>Early steps decide the big layout: horizon line, camera distance, major shapes, and overall color palette.</li><li>Middle steps resolve subjects, faces, architectural structure, and lighting direction.</li><li>Final steps refine fine surface textures: rain droplets, skin pores, film grain, and specular highlights.</li></ul>
+          
+        </section><section class="l-sec" id="s-2">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Why this matters for prompting</h2>
+          <p>Because coarse composition locks in during the very first denoising steps, phrases that define framing and scene geometry ('wide aerial view', 'close-up portrait', 'overhead top-down') have massive leverage. If you forget to specify framing, the model picks its most common default—usually a centered eye-level medium shot.</p><p>Look at the Red Mesa plate above: naming the vast red rock desert mesa, dramatic storm clouds, and a specific sun shaft on a distant butte gives the denoising process clear spatial targets from step one.</p>
+          
+          
+        </section>
+      </div>
+
+      <section class="panel l-activity" id="activity">
+        <div class="l-act-head">
+          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
+          <h2 class="h2">Concept Check: Why did the image come out generic?</h2>
+        </div>
+        <div data-activity-host data-lesson-key="ai-visual-foundations/from-noise-to-pixels"></div>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Concept Check: Why did the image come out generic?","prompt":"A beginner types: 'cool futuristic city, ultra realistic, best quality, masterpiece'. The model produces a generic shiny skyline with no clear focal point. Based on how diffusion works, why?","options":[{"text":"Quality buzzwords like 'best quality' don't give spatial, lighting, or subject structure for early denoising steps.","correct":true,"explain":"Correct. Early denoising steps lock in layout, camera position, light source, and focal subject. Replacing vague praise with concrete visual anchors (vantage point, weather, architecture, foreground detail) steers those steps directly."},{"text":"The model ran out of stock photos in its database that match the word 'cool'.","correct":false,"explain":"Not quite—diffusion models don't pull stock photos from a database. They sculpt new pixels from noise guided by learned visual patterns."},{"text":"The prompt needs at least 150 words before a diffusion model can generate sharp textures.","correct":false,"explain":"Length alone doesn't fix vagueness. A crisp 25-word prompt with clear framing, light, and subject consistently beats a bloated 150-word list of buzzwords."}]}</script>
+      </section>
+
+      <section class="l-sources-box" id="sources">
+        <p class="l-eyebrow">Sources behind this lesson</p>
+        <ul>
+          <li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://diffusion.csail.mit.edu/" target="_blank" rel="noopener">Introduction to Flow Matching and Diffusion Models ↗</a> <span class="fine">— MIT CSAIL, 2025</span></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1" target="_blank" rel="noopener">Hugging Face Diffusion Models Course ↗</a> <span class="fine">— Hugging Face, 2024</span></li><li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models (DDPM) ↗</a> <span class="fine">— Ho, Jain &amp; Abbeel, 2020</span></li><li><a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models ↗</a> <span class="fine">— Rombach et al., 2021</span></li><li><a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">Flow Matching for Generative Modeling ↗</a> <span class="fine">— Lipman et al., 2022</span></li>
+        </ul>
+      </section>
+
+      <section class="panel l-finish">
+        <div>
+          <h2 class="h3">Finished this lesson?</h2>
+          <p class="fine">Mark it complete to save your progress (+40 XP) in this browser.</p>
+        </div>
+        <div class="l-finish-actions">
+          <button type="button" class="btn btn-solid" data-complete-btn="ai-visual-foundations/from-noise-to-pixels">Mark lesson complete</button>
+          <a class="btn" href="/learn/ai-visual-foundations/how-models-read-prompts/">Next: Text encoders, tokens, and why word order matters →</a>
+        </div>
+      </section>
+
+      <nav class="l-adj" aria-label="Adjacent lessons">
+        <span></span>
+        <a class="panel l-adj-card l-adj-right" href="/learn/ai-visual-foundations/how-models-read-prompts/"><span class="l-eyebrow">Next →</span><strong>Text encoders, tokens, and why word order matters</strong></a>
+      </nav>
+    </article>
+
+    <aside class="l-toc" aria-label="On this page">
+      <div class="l-sticky">
+        <p class="l-eyebrow">On this page</p>
+        <ul>
+          <li><a href="#s-0">Not a search engine, not a collage</a></li><li><a href="#s-1">Latent space and flow matching</a></li><li><a href="#s-2">Why this matters for prompting</a></li>
+          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main></div>
+    <noscript><p class="wrap fine" style="padding-block:16px">PromptShare needs JavaScript to draw the gallery. The <a href="/about/">About</a> page and the policy pages work without it.</p></noscript>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ps-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee9ff"/><stop offset="1" stop-color="#c4a6ff"/></linearGradient></defs><rect x="3.2" y="6.4" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M8.2 14.8h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M20.2 12.2 23.4 14.8 20.2 17.4" fill="none" stroke="#8ee9ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.4" y="24.8" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M30.6 33.2h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M27.8 30.6 24.6 33.2l3.2 2.6" fill="none" stroke="#c4a6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PromptShare</span></a>
+      <p>An educational gallery of AI-generated images, videos and games, each shown with the prompt that made it. Not a generator, not a model vendor, not a marketplace. Notes are PromptShare's interpretations, not professional advice.</p>
+    </div>
+    <nav aria-label="Browse">
+      <h2>Browse</h2>
+      <ul><li><a href="/images/">Images</a></li><li><a href="/videos/">Videos</a></li><li><a href="/games/">Games</a></li><li><a href="/words/">Words</a></li><li><a href="/learn/">Learn</a></li></ul>
+    </nav>
+    <nav aria-label="About">
+      <h2>About</h2>
+      <ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li></ul>
+    </nav>
+  </div>
+</footer>
+  </body>
+</html>
