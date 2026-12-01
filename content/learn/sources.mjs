@@ -1,17 +1,16 @@
 /**
- * Free public sources behind PromptShare's Learn curriculum.
+ * 34 verified free public sources behind PromptShare's Deep-Dive Learn curriculum.
  *
- * PromptShare compiled and synthesized concepts from these free public courses,
- * official model prompting guides, foundational research papers, and open standards—
- * removing overlapping repetition so each course reads as one cohesive path from
- * absolute beginner to expert. Every URL below is an official free public resource
- * you can visit directly to verify claims or go deeper.
+ * PromptShare compiled and synthesized concepts from these free university courses,
+ * official model prompting guides, open-weights documentation, foundational research
+ * papers, and open provenance standards—removing duplicate overlap so each course
+ * teaches one cohesive Beginner-to-Expert path.
  */
 
 export const SOURCE_KINDS = [
   { id: "course", label: "Free University & Open Courses" },
   { id: "guide", label: "Official Prompting Guides" },
-  { id: "docs", label: "Model & API Documentation" },
+  { id: "docs", label: "Model, API & Open-Weights Docs" },
   { id: "paper", label: "Foundational Research Papers" },
   { id: "standard", label: "Standards & Copyright Guidance" },
 ];
@@ -25,7 +24,7 @@ export const learnSources = [
     url: "https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/",
     kind: "course",
     year: 2024,
-    note: "Open lecture videos covering transformers, diffusion models, DALL-E, and multimodal generative systems.",
+    note: "Open MIT lecture videos covering transformers, diffusion models, DALL-E, and multimodal generative architectures.",
   },
   {
     id: "mit-6s191",
@@ -34,7 +33,7 @@ export const learnSources = [
     url: "https://introtodeeplearning.com/",
     kind: "course",
     year: 2025,
-    note: "MIT's annual open deep learning curriculum covering neural networks, attention, and deep generative modeling.",
+    note: "MIT's flagship open deep learning course covering neural networks, attention, and deep generative modeling.",
   },
   {
     id: "mit-diffusion",
@@ -43,7 +42,7 @@ export const learnSources = [
     url: "https://diffusion.csail.mit.edu/",
     kind: "course",
     year: 2025,
-    note: "Free graduate-level lecture notes and math behind modern diffusion and flow-matching image/video generators.",
+    note: "Free MIT graduate lecture notes explaining diffusion trajectories and flow matching behind modern image/video models.",
   },
   {
     id: "hf-diffusion",
@@ -52,7 +51,7 @@ export const learnSources = [
     url: "https://huggingface.co/learn/diffusion-course/unit0/1",
     kind: "course",
     year: 2024,
-    note: "Hands-on open course explaining noise schedules, UNets, latent spaces, guidance scales, and fine-tuning.",
+    note: "Hands-on open course explaining noise schedules, latent spaces, guidance scales, conditioning, and fine-tuning.",
   },
   {
     id: "anthropic-courses",
@@ -61,7 +60,7 @@ export const learnSources = [
     url: "https://github.com/anthropics/courses",
     kind: "course",
     year: 2025,
-    note: "Open-access curriculum on structured prompting, clarity, iteration, and systematic prompt evaluation.",
+    note: "Open-access curriculum on structured prompting, clarity, systematic iteration, and prompt evaluation.",
   },
 
   // Official Prompting Guides
@@ -71,7 +70,7 @@ export const learnSources = [
     publisher: "Anthropic",
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
     kind: "guide",
-    note: "Core principles of clear instructions, structured decomposition, iterative testing, and using LLMs to refine prompts.",
+    note: "Core principles of explicit structure, unambiguous constraints, iterative testing, and LLM co-piloting.",
   },
   {
     id: "openai-prompting",
@@ -79,7 +78,7 @@ export const learnSources = [
     publisher: "OpenAI",
     url: "https://developers.openai.com/api/docs/guides/prompt-engineering",
     kind: "guide",
-    note: "Official strategies for specificity, iterative prompt design, reference examples, and systematic debugging.",
+    note: "Official strategies for specificity, iterative prompt design, reference anchoring, and systematic debugging.",
   },
   {
     id: "openai-cookbook",
@@ -87,7 +86,7 @@ export const learnSources = [
     publisher: "OpenAI",
     url: "https://cookbook.openai.com/",
     kind: "guide",
-    note: "Open recipes and patterns for multimodal prompting, image generation workflows, and structured creative pipelines.",
+    note: "Open recipes and patterns for multimodal prompting, image generation workflows, and repeatable creative systems.",
   },
   {
     id: "google-imagen-guide",
@@ -127,7 +126,7 @@ export const learnSources = [
     publisher: "Midjourney",
     url: "https://docs.midjourney.com/docs/parameter-list",
     kind: "guide",
-    note: "Official reference for aspect ratios, stylization, chaos, seeds, style references, and negative parameters.",
+    note: "Official reference for aspect ratios, stylization, chaos, weird, seeds, style references, and negative parameters.",
   },
   {
     id: "runway-prompting",
@@ -138,7 +137,7 @@ export const learnSources = [
     note: "Practical text-to-video and image-to-video guidance on camera movements, subject motion, and avoiding prompt conflicts.",
   },
 
-  // Model & API Documentation
+  // Model, API & Open-Weights Docs
   {
     id: "xai-docs",
     title: "xAI Developer Documentation (Grok Imagine Image & Video)",
@@ -153,7 +152,7 @@ export const learnSources = [
     publisher: "OpenAI",
     url: "https://platform.openai.com/docs/guides/image-generation",
     kind: "docs",
-    note: "Official guide to natural-language image generation, text rendering, iterative editing, and inpainting.",
+    note: "Official guide to natural-language image generation, text rendering, iterative editing, and regional inpainting.",
   },
   {
     id: "google-gemini-image",
@@ -169,7 +168,39 @@ export const learnSources = [
     publisher: "Google AI",
     url: "https://ai.google.dev/gemini-api/docs/video",
     kind: "docs",
-    note: "Official API guide covering text-to-video, image-to-video keyframes, first/last frame control, and audio.",
+    note: "Official API guide covering text-to-video, image-to-video keyframes, first/last frame control, and native audio.",
+  },
+  {
+    id: "bfl-flux-docs",
+    title: "Black Forest Labs Documentation (FLUX Prompting & Editing)",
+    publisher: "Black Forest Labs",
+    url: "https://docs.bfl.ai/",
+    kind: "docs",
+    note: "Official documentation for FLUX image generation, structured layout prompting, typography, and multi-reference editing.",
+  },
+  {
+    id: "comfyui-docs",
+    title: "ComfyUI Official Documentation",
+    publisher: "ComfyUI",
+    url: "https://docs.comfy.org/",
+    kind: "docs",
+    note: "Official node-graph documentation for open-weights diffusion, LoRA stacks, ControlNet conditioning, and upscaling pipelines.",
+  },
+  {
+    id: "hf-diffusers",
+    title: "Hugging Face Diffusers Documentation",
+    publisher: "Hugging Face",
+    url: "https://huggingface.co/docs/diffusers/index",
+    kind: "docs",
+    note: "Open reference for samplers, schedulers, img2img denoise strength, inpainting, ControlNet, and IP-Adapter pipelines.",
+  },
+  {
+    id: "hf-peft",
+    title: "Hugging Face PEFT & LoRA Documentation",
+    publisher: "Hugging Face",
+    url: "https://huggingface.co/docs/peft/index",
+    kind: "docs",
+    note: "Technical reference for parameter-efficient fine-tuning and Low-Rank Adaptation (LoRA) weights.",
   },
   {
     id: "deepmind-synthid",
@@ -206,7 +237,7 @@ export const learnSources = [
     url: "https://arxiv.org/abs/2207.12598",
     kind: "paper",
     year: 2022,
-    note: "Explains the guidance-scale mechanism that balances strict prompt adherence against natural visual fidelity.",
+    note: "Explains the guidance-scale mechanism balancing strict prompt adherence against natural visual fidelity.",
   },
   {
     id: "flow-matching",
@@ -215,7 +246,7 @@ export const learnSources = [
     url: "https://arxiv.org/abs/2210.02747",
     kind: "paper",
     year: 2022,
-    note: "Introduced straight-path continuous normalizing flows used by next-generation image and video models.",
+    note: "Introduced straight-path continuous normalizing flows powering modern image and video generators.",
   },
   {
     id: "dit",
@@ -224,7 +255,7 @@ export const learnSources = [
     url: "https://arxiv.org/abs/2212.09748",
     kind: "paper",
     year: 2022,
-    note: "Replaced U-Nets with scalable transformer backbones operating on visual/space-time patches.",
+    note: "Replaced U-Nets with scalable transformer backbones operating on visual and space-time patches.",
   },
   {
     id: "controlnet",
@@ -234,6 +265,33 @@ export const learnSources = [
     kind: "paper",
     year: 2023,
     note: "Introduced spatial conditioning via depth maps, pose skeletons, and edge maps beyond text alone.",
+  },
+  {
+    id: "lora",
+    title: "LoRA: Low-Rank Adaptation of Large Language Models",
+    publisher: "Hu et al.",
+    url: "https://arxiv.org/abs/2106.09685",
+    kind: "paper",
+    year: 2021,
+    note: "Lightweight adapter weights widely adopted to specialize diffusion models for custom characters, products, and styles.",
+  },
+  {
+    id: "ip-adapter",
+    title: "IP-Adapter: Text Compatible Image Prompt Adapter for Diffusion Models",
+    publisher: "Ye et al.",
+    url: "https://arxiv.org/abs/2308.06721",
+    kind: "paper",
+    year: 2023,
+    note: "Decoupled cross-attention allowing reference images to transfer style or identity alongside text prompts.",
+  },
+  {
+    id: "prompt-to-prompt",
+    title: "Prompt-to-Prompt Image Editing with Cross Attention Control",
+    publisher: "Hertz et al.",
+    url: "https://arxiv.org/abs/2208.01626",
+    kind: "paper",
+    year: 2022,
+    note: "Foundational work explaining cross-attention maps, attribute binding, and surgical text-driven image editing.",
   },
 
   // Standards & Policy
@@ -251,7 +309,7 @@ export const learnSources = [
     publisher: "U.S. Copyright Office",
     url: "https://www.copyright.gov/ai/",
     kind: "standard",
-    note: "Official guidance on human authorship, copyrightability of AI-assisted work, and disclosure.",
+    note: "Official guidance on human authorship, copyrightability of AI-assisted work, and registration disclosure.",
   },
 ];
 

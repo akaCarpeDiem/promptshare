@@ -15,8 +15,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
-    <title>From noise to pixels: diffusion &amp; flow matching · How Generative AI Makes Images &amp; Video — PromptShare Learn</title>
-    <meta name="description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words." />
+    <title>From noise to pixels: diffusion, latent space &amp; flow matching · Day 0: How Generative AI Makes Images &amp; Video — PromptShare Learn</title>
+    <meta name="description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a brand-new image steered by your words." />
     <link rel="canonical" href="https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/" />
     <meta name="theme-color" content="#0c0e12" />
     <meta name="color-scheme" content="light dark" />
@@ -27,25 +27,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/" />
-    <meta property="og:title" content="From noise to pixels: diffusion &amp; flow matching · How Generative AI Makes Images &amp; Video — PromptShare Learn" />
-    <meta property="og:description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words." />
+    <meta property="og:title" content="From noise to pixels: diffusion, latent space &amp; flow matching · Day 0: How Generative AI Makes Images &amp; Video — PromptShare Learn" />
+    <meta property="og:description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a brand-new image steered by your words." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="From noise to pixels: diffusion &amp; flow matching · How Generative AI Makes Images &amp; Video — PromptShare Learn" />
-    <meta name="twitter:description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words." />
+    <meta name="twitter:title" content="From noise to pixels: diffusion, latent space &amp; flow matching · Day 0: How Generative AI Makes Images &amp; Video — PromptShare Learn" />
+    <meta name="twitter:description" content="Generative models do not collage existing photos—they iteratively sculpt random static into a brand-new image steered by your words." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"From noise to pixels: diffusion & flow matching","description":"Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words.","url":"https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/","educationalLevel":"Novice","timeRequired":"PT7M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"How Generative AI Makes Images & Video","url":"https://promptshare.co/learn/ai-visual-foundations/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"From noise to pixels: diffusion, latent space & flow matching","description":"Generative models do not collage existing photos—they iteratively sculpt random static into a brand-new image steered by your words.","url":"https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/","educationalLevel":"Novice","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Day 0: How Generative AI Makes Images & Video","url":"https://promptshare.co/learn/ai-visual-foundations/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,33 +75,33 @@
 </header>
     <div id="root"><main class="wrap l-main" id="main" data-role="detail">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/ai-visual-foundations/">How Generative AI Makes Images &amp; Video</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>From noise to pixels: diffusion &amp; flow matching</span>
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/ai-visual-foundations/">Day 0: How Generative AI Makes Images &amp; Video</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>From noise to pixels: diffusion, latent space &amp; flow matching</span>
   </nav>
 
   <div class="l-lesson-layout">
     <aside class="l-sidebar">
       <div class="l-sticky">
-        <a class="l-side-course l-role-txt" href="/learn/ai-visual-foundations/">Stage 1 · How Generative AI Makes Images &amp; Video</a>
+        <a class="l-side-course l-role-txt" href="/learn/ai-visual-foundations/">Stage 1 · Day 0: How Generative AI Makes Images &amp; Video</a>
         <ol class="l-side-nav" data-checklist>
-          <li class="l-side-item is-current" data-lesson-key="ai-visual-foundations/from-noise-to-pixels">
-            <a href="/learn/ai-visual-foundations/from-noise-to-pixels/" aria-current="page">
+          <li class="l-side-item" data-lesson-key="ai-visual-foundations/your-first-prompt">
+            <a href="/learn/ai-visual-foundations/your-first-prompt/" >
               <span class="l-mini-dot num" data-step-num>1</span>
-              <span>From noise to pixels: diffusion &amp; flow matching</span>
+              <span>Day 0: What a visual prompt is (and your first 5-minute test)</span>
+            </a>
+          </li><li class="l-side-item is-current" data-lesson-key="ai-visual-foundations/from-noise-to-pixels">
+            <a href="/learn/ai-visual-foundations/from-noise-to-pixels/" aria-current="page">
+              <span class="l-mini-dot num" data-step-num>2</span>
+              <span>From noise to pixels: diffusion, latent space &amp; flow matching</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/how-models-read-prompts">
             <a href="/learn/ai-visual-foundations/how-models-read-prompts/" >
-              <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Text encoders, tokens, and why word order matters</span>
+              <span class="l-mini-dot num" data-step-num>3</span>
+              <span>Text encoders, tokens, attention budgets, and word order</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/image-vs-video-models">
             <a href="/learn/ai-visual-foundations/image-vs-video-models/" >
-              <span class="l-mini-dot num" data-step-num>3</span>
-              <span>How AI video models add time (and why motion breaks)</span>
-            </a>
-          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/model-families-2026">
-            <a href="/learn/ai-visual-foundations/model-families-2026/" >
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Knowing your tools: Midjourney, Grok Imagine, GPT Image, Imagen &amp; Veo</span>
+              <span>How AI video models add time (space-time patches &amp; temporal physics)</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/ethics-provenance-rights">
             <a href="/learn/ai-visual-foundations/ethics-provenance-rights/" >
@@ -110,18 +110,18 @@
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/ai-visual-foundations/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/ai-visual-foundations/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
-      <p class="l-eyebrow l-role-txt">Lesson 1 of 5 · Novice · 7 min read</p>
-      <h1 class="h1 l-article-h1">From noise to pixels: diffusion &amp; flow matching</h1>
-      <p class="lede">Generative models do not collage existing photos—they iteratively sculpt random static into a new picture guided by your words.</p>
+      <p class="l-eyebrow l-role-txt">Lesson 2 of 5 · Novice · 10 min read</p>
+      <h1 class="h1 l-article-h1">From noise to pixels: diffusion, latent space &amp; flow matching</h1>
+      <p class="lede">Generative models do not collage existing photos—they iteratively sculpt random static into a brand-new image steered by your words.</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>Image models learn the statistical structure of visual concepts during training, then generate brand-new pixels from pure noise.</li><li>Latent diffusion works inside a compressed visual map before decoding back to full resolution, making high-res generation fast.</li><li>Your prompt acts as a steering force at every denoising step—vague steering leaves the model guessing the rest.</li></ul>
+        <ul><li>Image models learn statistical visual patterns during training, then synthesize brand-new pixels from pure random Gaussian noise.</li><li>Latent Diffusion Models (LDMs) denoise inside a compressed mathematical map before decoding to full resolution—making generation fast and scalable.</li><li>Modern Flow Matching + Diffusion Transformers (DiT) follow straighter noise-to-image paths, producing cleaner text, hands, and lighting in fewer steps.</li><li>Coarse layout locks in during early steps, subject geometry in middle steps, and fine micro-texture in final steps.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
@@ -144,24 +144,33 @@
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Not a search engine, not a collage</h2>
-          <p>A common beginner myth is that an AI image generator searches a giant hidden folder of photos and stitches pieces together. In reality, modern image models store compressed mathematical patterns learned from millions of image-caption pairs—how dusk light hits glass, how stone erodes, how a 35mm lens compresses perspective.</p><p>When you submit a prompt, the model starts from a grid of random visual static (Gaussian noise) and removes that noise step by step. At each step, it asks: given this text description, which tiny adjustment makes this grid look slightly closer to a coherent image?</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Not a database, not a collage</h2>
+          <p>A persistent myth is that AI image tools keep a secret warehouse of billions of photos and stitch pieces together like Photoshop. A frontier image model typically weighs only a few gigabytes—far too small to store even a tiny fraction of the images it saw during training. Instead, training compresses visual regularities into neural network weights: how sandstone strata erode under wind, how rim light catches hair, how wet cobblestones stretch neon reflections vertically.</p><p>Training works in reverse. Take a clean training photo paired with a caption, gradually corrupt it with random static until it becomes pure TV snow, and train the neural network to predict the exact noise to subtract at every corruption level. At generation time, you start from brand-new random static (determined by a random seed) and run that denoising prediction loop in reverse—sculpting an original image that never existed before.</p>
+          
+          
           
           <div class="l-callout" data-kind="insight">
             <div class="l-callout-head">
               <span class="l-eyebrow">insight</span>
               
             </div>
-            <p class="l-callout-text">Every word you omit is a decision the model makes by averaging its training data—which is why under-specified prompts produce generic 'default AI' pictures.</p>
+            <p class="l-callout-text">Think of your prompt as a magnetic compass at every denoising step. Strong, specific visual nouns pull the noise smoothly toward one crisp image; vague or conflicting words pull in ten directions at once and leave muddy compromises.</p>
           </div>
         </section><section class="l-sec" id="s-1">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Latent space and flow matching</h2>
-          <p>Denoising millions of raw RGB pixels directly is slow. Latent Diffusion Models (LDMs) first compress images into a smaller mathematical space ('latent space') where edges, lighting, and shapes are represented efficiently. After denoising finishes in latent space, a decoder translates it back into crisp pixels.</p><p>Newer 2024–2026 architectures pair latent space with Flow Matching and Diffusion Transformers (DiT). Instead of a noisy meandering path from static to image, flow matching learns cleaner, straighter trajectories—delivering sharper detail, better text rendering, and stronger prompt adherence in fewer steps.</p>
-          <ul class="l-bullets"><li>Early steps decide the big layout: horizon line, camera distance, major shapes, and overall color palette.</li><li>Middle steps resolve subjects, faces, architectural structure, and lighting direction.</li><li>Final steps refine fine surface textures: rain droplets, skin pores, film grain, and specular highlights.</li></ul>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Latent space, DiT, and flow matching</h2>
+          <p>Denoising every individual RGB pixel in a 1920×1080 image directly requires enormous compute. The 2021 Latent Diffusion breakthrough (Rombach et al.) solved this using a Variational Autoencoder (VAE) that compresses images into a much smaller 'latent space' where semantic shapes, lighting, and color blocks live cleanly. Denoising runs inside that compact latent grid, and the VAE decoder expands the finished latent back into crisp pixels.</p><p>Two architectural leaps since 2023 reshaped modern quality: Diffusion Transformers (DiT) replaced older convolutional U-Nets with scalable transformers that attend globally across the whole frame (solving long-range perspective and symmetry issues), and Flow Matching replaced jittery curved noise schedules with cleaner straight-line trajectories from noise to data—used across modern FLUX, Imagen, Veo, and frontier generators.</p>
+          
+          <div class="l-table-wrap"><table class="l-table">
+    <thead><tr><th>Denoising Phase</th><th>What Locks In</th><th>Which Prompt Roles Matter Most Here</th></tr></thead>
+    <tbody><tr><td class="l-td-lead">Early Steps (0–25%)</td><td>Horizon line, aspect layout, camera distance, major color blocks, silhouette placement</td><td>Camera &amp; framing ('wide elevated', 'top-down'), Place, major Subject mass</td></tr><tr><td class="l-td-lead">Middle Steps (25–70%)</td><td>Subject anatomy, architectural structure, light direction, shadow placement, art medium</td><td>Subject action, Style/Medium, motivated Light &amp; weather</td></tr><tr><td class="l-td-lead">Final Steps (70–100%)</td><td>Micro-texture: skin pores, fabric weave, rain beads, specular highlights, film grain</td><td>Anchor Details ('tortoiseshell spectacles', 'ferry wakes', 'wet glass')</td></tr></tbody>
+  </table></div>
+          
           
         </section><section class="l-sec" id="s-2">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Why this matters for prompting</h2>
-          <p>Because coarse composition locks in during the very first denoising steps, phrases that define framing and scene geometry ('wide aerial view', 'close-up portrait', 'overhead top-down') have massive leverage. If you forget to specify framing, the model picks its most common default—usually a centered eye-level medium shot.</p><p>Look at the Red Mesa plate above: naming the vast red rock desert mesa, dramatic storm clouds, and a specific sun shaft on a distant butte gives the denoising process clear spatial targets from step one.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Why understanding denoising instantly improves your prompts</h2>
+          <p>Look at the Red Mesa plate above. Naming 'vast red rock desert mesa' and 'dramatic storm clouds' steers early denoising steps to carve the grand horizon and heavy upper sky mass. Naming 'sun shaft on distant butte' tells middle steps exactly where to punch a warm spotlight beam across the far rock face. And 'arid scrub' gives final steps fine foreground texture so the desert floor feels grounded rather than smooth plastic.</p>
+          
+          
           
           
         </section>
@@ -169,17 +178,17 @@
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Concept Check: Why did the image come out generic?</h2>
+          <p class="l-eyebrow l-role-txt">Interactive diagnostic lab · +25 XP</p>
+          <h2 class="h2">Concept Check: Why Early Denoising Failed</h2>
         </div>
         <div data-activity-host data-lesson-key="ai-visual-foundations/from-noise-to-pixels"></div>
-        <script type="application/json" data-activity-json>{"type":"fix","title":"Concept Check: Why did the image come out generic?","prompt":"A beginner types: 'cool futuristic city, ultra realistic, best quality, masterpiece'. The model produces a generic shiny skyline with no clear focal point. Based on how diffusion works, why?","options":[{"text":"Quality buzzwords like 'best quality' don't give spatial, lighting, or subject structure for early denoising steps.","correct":true,"explain":"Correct. Early denoising steps lock in layout, camera position, light source, and focal subject. Replacing vague praise with concrete visual anchors (vantage point, weather, architecture, foreground detail) steers those steps directly."},{"text":"The model ran out of stock photos in its database that match the word 'cool'.","correct":false,"explain":"Not quite—diffusion models don't pull stock photos from a database. They sculpt new pixels from noise guided by learned visual patterns."},{"text":"The prompt needs at least 150 words before a diffusion model can generate sharp textures.","correct":false,"explain":"Length alone doesn't fix vagueness. A crisp 25-word prompt with clear framing, light, and subject consistently beats a bloated 150-word list of buzzwords."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Concept Check: Why Early Denoising Failed","prompt":"A beginner prompts 'cool futuristic city, ultra realistic, best quality, 8K masterpiece' and gets a generic glossy skyline with an awkward centered layout. Based on how diffusion denoising phases work, why did this happen?","options":[{"text":"Quality praise ('best quality', '8K masterpiece') gives zero spatial, framing, or lighting targets for early and middle denoising steps, so the model falls back to its generic training average.","correct":true,"explain":"Exact! Early denoising steps decide camera height, horizon, and layout; middle steps decide motivated light and architecture. Concrete framing, place, and light cues directly steer those steps."},{"text":"The model searched its photo archive for 'cool' and ran out of matching city JPEGs.","correct":false,"explain":"Diffusion and flow-matching models synthesize brand-new pixels from noise; they do not retrieve stored JPEGs."},{"text":"Latent space cannot generate detailed architecture unless you write at least 200 words.","correct":false,"explain":"Concise 25-to-45-word prompts with clear framing, light, and architectural nouns routinely produce sharper results than 200-word tag lists."}]}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
         <p class="l-eyebrow">Sources behind this lesson</p>
         <ul>
-          <li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://diffusion.csail.mit.edu/" target="_blank" rel="noopener">Introduction to Flow Matching and Diffusion Models ↗</a> <span class="fine">— MIT CSAIL, 2025</span></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1" target="_blank" rel="noopener">Hugging Face Diffusion Models Course ↗</a> <span class="fine">— Hugging Face, 2024</span></li><li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models (DDPM) ↗</a> <span class="fine">— Ho, Jain &amp; Abbeel, 2020</span></li><li><a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models ↗</a> <span class="fine">— Rombach et al., 2021</span></li><li><a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">Flow Matching for Generative Modeling ↗</a> <span class="fine">— Lipman et al., 2022</span></li>
+          <li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://introtodeeplearning.com/" target="_blank" rel="noopener">MIT 6.S191: Introduction to Deep Learning ↗</a> <span class="fine">— MIT, 2025</span></li><li><a href="https://diffusion.csail.mit.edu/" target="_blank" rel="noopener">Introduction to Flow Matching and Diffusion Models ↗</a> <span class="fine">— MIT CSAIL, 2025</span></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1" target="_blank" rel="noopener">Hugging Face Diffusion Models Course ↗</a> <span class="fine">— Hugging Face, 2024</span></li><li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models (DDPM) ↗</a> <span class="fine">— Ho, Jain &amp; Abbeel, 2020</span></li><li><a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models ↗</a> <span class="fine">— Rombach et al., 2021</span></li><li><a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">Flow Matching for Generative Modeling ↗</a> <span class="fine">— Lipman et al., 2022</span></li>
         </ul>
       </section>
 
@@ -190,13 +199,13 @@
         </div>
         <div class="l-finish-actions">
           <button type="button" class="btn btn-solid" data-complete-btn="ai-visual-foundations/from-noise-to-pixels">Mark lesson complete</button>
-          <a class="btn" href="/learn/ai-visual-foundations/how-models-read-prompts/">Next: Text encoders, tokens, and why word order matters →</a>
+          <a class="btn" href="/learn/ai-visual-foundations/how-models-read-prompts/">Next: Text encoders, tokens, attention budgets, and word order →</a>
         </div>
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <span></span>
-        <a class="panel l-adj-card l-adj-right" href="/learn/ai-visual-foundations/how-models-read-prompts/"><span class="l-eyebrow">Next →</span><strong>Text encoders, tokens, and why word order matters</strong></a>
+        <a class="panel l-adj-card" href="/learn/ai-visual-foundations/your-first-prompt/"><span class="l-eyebrow">← Previous</span><strong>Day 0: What a visual prompt is (and your first 5-minute test)</strong></a>
+        <a class="panel l-adj-card l-adj-right" href="/learn/ai-visual-foundations/how-models-read-prompts/"><span class="l-eyebrow">Next →</span><strong>Text encoders, tokens, attention budgets, and word order</strong></a>
       </nav>
     </article>
 
@@ -204,8 +213,8 @@
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">Not a search engine, not a collage</a></li><li><a href="#s-1">Latent space and flow matching</a></li><li><a href="#s-2">Why this matters for prompting</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">Not a database, not a collage</a></li><li><a href="#s-1">Latent space, DiT, and flow matching</a></li><li><a href="#s-2">Why understanding denoising instantly improves your prompts</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

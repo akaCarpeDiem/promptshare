@@ -15,7 +15,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
-    <title>Text encoders, tokens, and why word order matters · How Generative AI Makes Images &amp; Video — PromptShare Learn</title>
+    <title>Text encoders, tokens, attention budgets, and word order · Day 0: How Generative AI Makes Images &amp; Video — PromptShare Learn</title>
     <meta name="description" content="Your English sentence becomes numerical vectors before a single pixel is drawn. Learn how models parse—and misread—your phrasing." />
     <link rel="canonical" href="https://promptshare.co/learn/ai-visual-foundations/how-models-read-prompts/" />
     <meta name="theme-color" content="#0c0e12" />
@@ -27,25 +27,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/ai-visual-foundations/how-models-read-prompts/" />
-    <meta property="og:title" content="Text encoders, tokens, and why word order matters · How Generative AI Makes Images &amp; Video — PromptShare Learn" />
+    <meta property="og:title" content="Text encoders, tokens, attention budgets, and word order · Day 0: How Generative AI Makes Images &amp; Video — PromptShare Learn" />
     <meta property="og:description" content="Your English sentence becomes numerical vectors before a single pixel is drawn. Learn how models parse—and misread—your phrasing." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Text encoders, tokens, and why word order matters · How Generative AI Makes Images &amp; Video — PromptShare Learn" />
+    <meta name="twitter:title" content="Text encoders, tokens, attention budgets, and word order · Day 0: How Generative AI Makes Images &amp; Video — PromptShare Learn" />
     <meta name="twitter:description" content="Your English sentence becomes numerical vectors before a single pixel is drawn. Learn how models parse—and misread—your phrasing." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Text encoders, tokens, and why word order matters","description":"Your English sentence becomes numerical vectors before a single pixel is drawn. Learn how models parse—and misread—your phrasing.","url":"https://promptshare.co/learn/ai-visual-foundations/how-models-read-prompts/","educationalLevel":"Novice","timeRequired":"PT8M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"How Generative AI Makes Images & Video","url":"https://promptshare.co/learn/ai-visual-foundations/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Text encoders, tokens, attention budgets, and word order","description":"Your English sentence becomes numerical vectors before a single pixel is drawn. Learn how models parse—and misread—your phrasing.","url":"https://promptshare.co/learn/ai-visual-foundations/how-models-read-prompts/","educationalLevel":"Novice","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Day 0: How Generative AI Makes Images & Video","url":"https://promptshare.co/learn/ai-visual-foundations/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,33 +75,33 @@
 </header>
     <div id="root"><main class="wrap l-main" id="main" data-role="detail">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/ai-visual-foundations/">How Generative AI Makes Images &amp; Video</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Text encoders, tokens, and why word order matters</span>
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/ai-visual-foundations/">Day 0: How Generative AI Makes Images &amp; Video</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Text encoders, tokens, attention budgets, and word order</span>
   </nav>
 
   <div class="l-lesson-layout">
     <aside class="l-sidebar">
       <div class="l-sticky">
-        <a class="l-side-course l-role-txt" href="/learn/ai-visual-foundations/">Stage 1 · How Generative AI Makes Images &amp; Video</a>
+        <a class="l-side-course l-role-txt" href="/learn/ai-visual-foundations/">Stage 1 · Day 0: How Generative AI Makes Images &amp; Video</a>
         <ol class="l-side-nav" data-checklist>
-          <li class="l-side-item" data-lesson-key="ai-visual-foundations/from-noise-to-pixels">
-            <a href="/learn/ai-visual-foundations/from-noise-to-pixels/" >
+          <li class="l-side-item" data-lesson-key="ai-visual-foundations/your-first-prompt">
+            <a href="/learn/ai-visual-foundations/your-first-prompt/" >
               <span class="l-mini-dot num" data-step-num>1</span>
-              <span>From noise to pixels: diffusion &amp; flow matching</span>
+              <span>Day 0: What a visual prompt is (and your first 5-minute test)</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/from-noise-to-pixels">
+            <a href="/learn/ai-visual-foundations/from-noise-to-pixels/" >
+              <span class="l-mini-dot num" data-step-num>2</span>
+              <span>From noise to pixels: diffusion, latent space &amp; flow matching</span>
             </a>
           </li><li class="l-side-item is-current" data-lesson-key="ai-visual-foundations/how-models-read-prompts">
             <a href="/learn/ai-visual-foundations/how-models-read-prompts/" aria-current="page">
-              <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Text encoders, tokens, and why word order matters</span>
+              <span class="l-mini-dot num" data-step-num>3</span>
+              <span>Text encoders, tokens, attention budgets, and word order</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/image-vs-video-models">
             <a href="/learn/ai-visual-foundations/image-vs-video-models/" >
-              <span class="l-mini-dot num" data-step-num>3</span>
-              <span>How AI video models add time (and why motion breaks)</span>
-            </a>
-          </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/model-families-2026">
-            <a href="/learn/ai-visual-foundations/model-families-2026/" >
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Knowing your tools: Midjourney, Grok Imagine, GPT Image, Imagen &amp; Veo</span>
+              <span>How AI video models add time (space-time patches &amp; temporal physics)</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="ai-visual-foundations/ethics-provenance-rights">
             <a href="/learn/ai-visual-foundations/ethics-provenance-rights/" >
@@ -110,59 +110,81 @@
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/ai-visual-foundations/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/ai-visual-foundations/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
-      <p class="l-eyebrow l-role-txt">Lesson 2 of 5 · Novice · 8 min read</p>
-      <h1 class="h1 l-article-h1">Text encoders, tokens, and why word order matters</h1>
+      <p class="l-eyebrow l-role-txt">Lesson 3 of 5 · Novice · 10 min read</p>
+      <h1 class="h1 l-article-h1">Text encoders, tokens, attention budgets, and word order</h1>
       <p class="lede">Your English sentence becomes numerical vectors before a single pixel is drawn. Learn how models parse—and misread—your phrasing.</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>Visual models use text encoders (like CLIP, T5, or multimodal LLMs) to turn your words into meaning vectors.</li><li>Concepts placed earlier in a prompt typically receive stronger weight than details buried at the end.</li><li>Contradictory adjectives ('minimalist cluttered street') cancel each other out into muddy compromises.</li></ul>
+        <ul><li>Visual models pass your text through encoders (CLIP, T5, or multimodal LLMs) that map tokens into visual meaning vectors linked to image regions via cross-attention.</li><li>Attention is a finite budget: every filler word or redundant synonym steals weight from your core subject, camera, and lighting cues.</li><li>Front-loading (putting framing, medium, and subject first) anchors the scene before secondary details attach.</li><li>Contradictory descriptors ('minimalist cluttered neon overcast bright sunlight') cancel each other out into muddy compromises.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
     <div class="l-plate-top">
-      <span class="l-eyebrow">Gallery study plate · Image · Midjourney V7</span>
-      <a class="fine" href="/p/seed_cities_q_istanbul_bosphorus">Open full plate →</a>
+      <span class="l-eyebrow">Gallery study plate · Image · Midjourney V8.2</span>
+      <a class="fine" href="/p/seed_street_q_marrakech_souk">Open full plate →</a>
     </div>
     <div class="l-plate-grid">
-      <a class="l-plate-media" href="/p/seed_cities_q_istanbul_bosphorus">
-        <img src="/media/thumbs/images/cities-q-istanbul-bosphorus.webp" alt="Istanbul Bosphorus" width="640" height="360" loading="lazy" decoding="async">
+      <a class="l-plate-media" href="/p/seed_street_q_marrakech_souk">
+        <img src="/media/thumbs/images/street-q-marrakech-souk.webp" alt="Marrakech souk dusk" width="640" height="360" loading="lazy" decoding="async">
         
       </a>
       <div class="l-plate-read">
-        <h3 class="h3">Istanbul Bosphorus</h3>
-        <p class="prompt"><span class="mk" data-role="camera">Wide</span> <span class="mk" data-role="subject">Istanbul skyline along the Bosphorus</span> at <span class="mk" data-role="light">dusk</span> with <span class="mk" data-role="detail">mosque domes and minarets among dense hills</span>, <span class="mk" data-role="detail">ferry wakes on dark water</span>, <span class="mk" data-role="camera">expansive strait city panorama from elevated distance</span> — <span class="mk" data-role="guard">not street level</span>.</p>
-        <ul class="l-plate-notes"><li data-role="subject"><b>Subject:</b> <code class="mono">Istanbul skyline along the Bosphorus</code> — Names the city and the strait, so the picture is built round the waterfront and not a street.</li><li data-role="detail"><b>Detail:</b> <code class="mono">mosque domes and minarets among dense hills</code> — The skyline detail that makes it Istanbul. A lit mosque sits on the ridge with towers either side.</li><li data-role="detail"><b>Detail:</b> <code class="mono">ferry wakes on dark water</code> — A ferry crosses the foreground, and its wake gives the water a line of movement.</li><li data-role="camera"><b>Camera &amp; framing:</b> <code class="mono">expansive strait city panorama from elevated distance</code> — A wide view from across the water and slightly above it.</li></ul>
+        <h3 class="h3">Marrakech souk dusk</h3>
+        <p class="prompt"><span class="mk" data-role="style">Photoreal</span> <span class="mk" data-role="subject">Marrakech souk lane at dusk with hanging lanterns and spice sacks</span>, <span class="mk" data-role="camera">street-level candid</span> — <span class="mk" data-role="guard">not a skyline</span>, <span class="mk" data-role="guard">no readable brand text</span></p>
+        <ul class="l-plate-notes"><li data-role="subject"><b>Subject:</b> <code class="mono">Marrakech souk lane at dusk with hanging lanterns and spice sacks</code> — A covered market street. Pierced metal lanterns hang overhead and sacks line the shop fronts.</li><li data-role="camera"><b>Camera &amp; framing:</b> <code class="mono">street-level candid</code> — Walking height, looking down the lane, as a visitor would see it.</li><li data-role="guard"><b>Guardrail:</b> <code class="mono">not a skyline</code> — Keeps the camera inside the market.</li><li data-role="guard"><b>Guardrail:</b> <code class="mono">no readable brand text</code> — Lets signs appear without real names on them.</li></ul>
       </div>
     </div>
   </aside>
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> From words to visual embeddings</h2>
-          <p>Before generating pixels, a text encoder breaks your prompt into tokens and maps them into a shared meaning space aligned with visual concepts. Older encoders had strict 77-token limits and behaved almost like weighted keyword bags; modern T5 and multimodal LLM encoders understand full natural sentences, spatial prepositions ('under', 'behind', 'reflecting on'), and nuanced tone.</p><p>Even with modern encoders, attention is a finite budget. Every unnecessary filler phrase ('I would really love it if you could please generate a beautiful picture of...') dilutes the signal of the words that actually describe visible reality.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> How cross-attention connects words to pixels</h2>
+          <p>Before denoising begins, a text encoder slices your prompt into tokens (roughly words or word pieces) and converts each token into a high-dimensional vector. During denoising, cross-attention layers let every region of the latent image 'look up' relevant text tokens—for instance, sky pixels attend strongly to 'dusk' and 'storm clouds', while foreground pixels attend to 'hanging lanterns' and 'spice sacks'.</p><p>Older 2022 encoders (like classic CLIP-L) truncated prompts at 77 tokens and struggled with grammar and prepositions ('a red cube on top of a blue sphere' often flipped colors). Modern models pair large language encoders (T5-XXL or native multimodal LLMs) with DiTs—meaning they now genuinely understand natural English sentences, spatial relations ('under', 'behind', 'reflected in'), and nuanced editorial tone.</p>
           
-          <div class="l-callout" data-kind="example">
-            <div class="l-callout-head">
-              <span class="l-eyebrow">Prompt example</span>
-              <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
-            </div>
-            <p class="l-callout-text prompt">Weak: Please create a really amazing and stunning picture of a city in Turkey near water during the evening.
-Strong: Wide Istanbul skyline along the Bosphorus at dusk with mosque domes and minarets among dense hills, ferry wakes on dark water, expansive strait city panorama from elevated distance — not street level.</p>
-          </div>
+          
+          
+          
         </section><section class="l-sec" id="s-1">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Front-loading and semantic weighting</h2>
-          <p>Across Google's Imagen guide, Midjourney's prompt basics, and OpenAI's image docs, one rule shows up everywhere: put your most important visual anchor first. Starting with framing + primary subject + setting immediately sets the anchor before secondary lighting and texture notes attach to it.</p><p>Be especially careful with accidental visual triggers. Words carry visual baggage from captions: writing 'no fog' can accidentally activate 'fog' in encoders that don't handle negation cleanly, and writing 'photorealistic cinematic anime painting' pulls the model in three opposing directions at once.</p>
-          <ul class="l-bullets"><li>Lead with framing + main subject + setting (what the viewer sees first).</li><li>Describe what IS visible rather than abstract feelings ('quiet lonely atmosphere' → 'empty wet sidewalk under one flickering streetlamp').</li><li>Keep every phrase visually consistent with every other phrase.</li></ul>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> The finite attention budget &amp; front-loading rule</h2>
+          <p>Even when an encoder supports 500+ tokens, visual attention is still zero-sum: the more unrelated concepts you cram into one prompt, the weaker each concept's pull becomes. Putting 12 props, 5 lighting moods, and 6 camera adjectives into one prompt guarantees that half of them vanish or bleed together.</p><p>Across Google's Imagen guide, Midjourney's prompt basics, and OpenAI's image docs, the single highest-leverage structural rule is front-loading: place [Medium / Framing] + [Core Subject &amp; Action] + [Place] in the opening clause, then attach [Light &amp; Weather], [1–2 Tactile Details], and [Guardrails].</p>
+          
+          
+          <div class="l-evo" aria-label="Prompt evolution from weak to expert">
+    <div class="l-evo-card" data-tier="weak">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Weak</span>
+        
+      </div>
+      <p class="l-evo-prompt prompt">I would love an amazing, breathtaking, hyperrealistic 8k masterpiece photograph of a super cool street market somewhere in Morocco with lots of neat colorful things and great lighting</p>
+      <p class="l-evo-note fine">Over 60% of the tokens are non-visual filler or hype buzzwords; the model gets almost no usable scene geometry.</p>
+    </div><div class="l-evo-card" data-tier="better">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Better</span>
+        
+      </div>
+      <p class="l-evo-prompt prompt">Photoreal Marrakech souk market lane at dusk with hanging lanterns and spice sacks</p>
+      <p class="l-evo-note fine">Strips all filler and names place, time, and two clear foreground anchors—already 3× cleaner.</p>
+    </div><div class="l-evo-card" data-tier="expert">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Expert</span>
+        <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
+      </div>
+      <p class="l-evo-prompt prompt">Photoreal Marrakech souk lane at dusk with hanging pierced-brass lanterns and burlap spice sacks lining narrow ochre plaster walls, street-level 35mm documentary framing, warm lantern pools against cool twilight shadows, soft distant passerby motion — no watermarks.</p>
+      <p class="l-evo-note fine">Every phrase earns its token budget: concrete materials, motivated warm-vs-cool light, optical framing, and clean crowd handling.</p>
+    </div>
+  </div>
           
         </section><section class="l-sec" id="s-2">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Why concise precision beats keyword stuffing</h2>
-          <p>Early 2022 prompting relied on long comma-separated tag soups ('trending on artstation, octane render, 8k, hyperdetailed, unreal engine 5'). On current models like Midjourney V8.2, Grok Imagine 2.0, GPT Image, and Imagen, those boilerplate tags often push the look toward glossy, synthetic CGI instead of genuine photography or illustration.</p><p>Every word in a strong prompt should earn its seat by naming something a camera or painter could actually depict.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Spotting accidental token conflicts</h2>
+          <p>Many frustrating outputs come from hidden contradictions inside your own prompt. Asking for 'bright noon sun' alongside 'glowing neon reflections', or 'macro close-up' alongside 'expansive sweeping mountain skyline', forces cross-attention to average mutually exclusive camera geometries. Before hitting Generate, scan your prompt for physical consistency: could a real camera actually capture every phrase in this sentence in one single exposure?</p>
+          <ul class="l-bullets"><li>Conflict example 1: 'extreme macro close-up' + 'full-body portrait in a vast cathedral' → pick ONE shot distance.</li><li>Conflict example 2: 'soft overcast daylight' + 'dramatic razor-sharp noir shadows' → overcast scatters light and removes hard shadows.</li><li>Conflict example 3: 'photoreal 35mm documentary photo' + 'cel-shaded anime ink illustration' → commit to ONE visual medium.</li></ul>
+          
           
           
         </section>
@@ -170,17 +192,17 @@ Strong: Wide Istanbul skyline along the Bosphorus at dusk with mosque domes and 
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Interactive Lab: Replace Filler with Visual Signal</h2>
+          <p class="l-eyebrow l-role-txt">Interactive diagnostic lab · +25 XP</p>
+          <h2 class="h2">Spot the Hidden Prompt Contradiction</h2>
         </div>
         <div data-activity-host data-lesson-key="ai-visual-foundations/how-models-read-prompts"></div>
-        <script type="application/json" data-activity-json>{"type":"upgrade","title":"Interactive Lab: Replace Filler with Visual Signal","basePrompt":"A really cool picture of a street market in Morocco that looks awesome and very realistic","steps":[{"label":"Cut filler & set medium","role":"style","phrase":"Photoreal","explain":"Replaces vague praise ('really cool', 'looks awesome') with a single concrete medium anchor."},{"label":"Name specific place & time","role":"setting","phrase":"Marrakech souk lane at dusk","explain":"Grounds architecture, materials, and natural sky tone in one concise phrase."},{"label":"Add concrete foreground details","role":"detail","phrase":"with hanging lanterns and spice sacks","explain":"Gives the encoder unmistakable warm light sources, textures, and color accents."},{"label":"Lock camera perspective","role":"camera","phrase":"street-level 35mm documentary framing, shallow depth of field","explain":"Places the viewer inside the lane rather than floating overhead."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Spot the Hidden Prompt Contradiction","prompt":"You prompt: 'Wide aerial drone panorama, extreme macro close-up of a frost-rimmed spiderweb on dry grass at sunrise, soft overcast fog, harsh dramatic midday shadows.' The output looks weirdly warped and muddy. Why?","options":[{"text":"It contains two direct physical contradictions: 'wide aerial drone panorama' fights 'extreme macro close-up', and 'sunrise / soft overcast fog' fights 'harsh dramatic midday shadows'.","correct":true,"explain":"Spot on! Always run the 'one real camera, one moment in time' test: pick one lens scale (macro) and one coherent light condition (golden sunrise backlight)."},{"text":"Spiderwebs are impossible for diffusion text encoders to tokenize.","correct":false,"explain":"Spiderwebs render crisply (see PromptShare's Frost Spiderweb plate!) when camera scale and lighting agree."},{"text":"The prompt needs more hype adjectives like 'ultra sharp 8K' to resolve the fog.","correct":false,"explain":"Buzzwords cannot reconcile incompatible camera distances and contradictory times of day."}]}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
         <p class="l-eyebrow">Sources behind this lesson</p>
         <ul>
-          <li><a href="https://introtodeeplearning.com/" target="_blank" rel="noopener">MIT 6.S191: Introduction to Deep Learning ↗</a> <span class="fine">— MIT, 2025</span></li><li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Prompt Engineering Overview &amp; Best Practices ↗</a> <span class="fine">— Anthropic</span></li><li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide" target="_blank" rel="noopener">Vertex AI Imagen Image Generation Prompt Guide ↗</a> <span class="fine">— Google Cloud</span></li><li><a href="https://docs.midjourney.com/docs/prompt-basics" target="_blank" rel="noopener">Midjourney Documentation: Prompt Basics ↗</a> <span class="fine">— Midjourney</span></li>
+          <li><a href="https://introtodeeplearning.com/" target="_blank" rel="noopener">MIT 6.S191: Introduction to Deep Learning ↗</a> <span class="fine">— MIT, 2025</span></li><li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Prompt Engineering Overview &amp; Best Practices ↗</a> <span class="fine">— Anthropic</span></li><li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide" target="_blank" rel="noopener">Vertex AI Imagen Image Generation Prompt Guide ↗</a> <span class="fine">— Google Cloud</span></li><li><a href="https://docs.midjourney.com/docs/prompt-basics" target="_blank" rel="noopener">Midjourney Documentation: Prompt Basics ↗</a> <span class="fine">— Midjourney</span></li><li><a href="https://arxiv.org/abs/2208.01626" target="_blank" rel="noopener">Prompt-to-Prompt Image Editing with Cross Attention Control ↗</a> <span class="fine">— Hertz et al., 2022</span></li>
         </ul>
       </section>
 
@@ -191,13 +213,13 @@ Strong: Wide Istanbul skyline along the Bosphorus at dusk with mosque domes and 
         </div>
         <div class="l-finish-actions">
           <button type="button" class="btn btn-solid" data-complete-btn="ai-visual-foundations/how-models-read-prompts">Mark lesson complete</button>
-          <a class="btn" href="/learn/ai-visual-foundations/image-vs-video-models/">Next: How AI video models add time (and why motion breaks) →</a>
+          <a class="btn" href="/learn/ai-visual-foundations/image-vs-video-models/">Next: How AI video models add time (space-time patches &amp; temporal physics) →</a>
         </div>
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <a class="panel l-adj-card" href="/learn/ai-visual-foundations/from-noise-to-pixels/"><span class="l-eyebrow">← Previous</span><strong>From noise to pixels: diffusion &amp; flow matching</strong></a>
-        <a class="panel l-adj-card l-adj-right" href="/learn/ai-visual-foundations/image-vs-video-models/"><span class="l-eyebrow">Next →</span><strong>How AI video models add time (and why motion breaks)</strong></a>
+        <a class="panel l-adj-card" href="/learn/ai-visual-foundations/from-noise-to-pixels/"><span class="l-eyebrow">← Previous</span><strong>From noise to pixels: diffusion, latent space &amp; flow matching</strong></a>
+        <a class="panel l-adj-card l-adj-right" href="/learn/ai-visual-foundations/image-vs-video-models/"><span class="l-eyebrow">Next →</span><strong>How AI video models add time (space-time patches &amp; temporal physics)</strong></a>
       </nav>
     </article>
 
@@ -205,8 +227,8 @@ Strong: Wide Istanbul skyline along the Bosphorus at dusk with mosque domes and 
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">From words to visual embeddings</a></li><li><a href="#s-1">Front-loading and semantic weighting</a></li><li><a href="#s-2">Why concise precision beats keyword stuffing</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">How cross-attention connects words to pixels</a></li><li><a href="#s-1">The finite attention budget &amp; front-loading rule</a></li><li><a href="#s-2">Spotting accidental token conflicts</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

@@ -15,8 +15,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
-    <title>Preventing color bleed and controlling multi-subject scenes · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems — PromptShare Learn</title>
-    <meta name="description" content="Why 'a woman in a red coat beside a man in a blue hat' turns into two people wearing purple—and how experts partition scenes." />
+    <title>Attribute binding: stopping color &amp; texture bleed in complex scenes · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems — PromptShare Learn</title>
+    <meta name="description" content="Understand cross-attention leakage from Prompt-to-Prompt research—and master spatial partitioning, color budgeting, and regional masking." />
     <link rel="canonical" href="https://promptshare.co/learn/expert-prompt-craft/attribute-binding-and-multi-subject/" />
     <meta name="theme-color" content="#0c0e12" />
     <meta name="color-scheme" content="light dark" />
@@ -27,25 +27,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/expert-prompt-craft/attribute-binding-and-multi-subject/" />
-    <meta property="og:title" content="Preventing color bleed and controlling multi-subject scenes · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems — PromptShare Learn" />
-    <meta property="og:description" content="Why 'a woman in a red coat beside a man in a blue hat' turns into two people wearing purple—and how experts partition scenes." />
+    <meta property="og:title" content="Attribute binding: stopping color &amp; texture bleed in complex scenes · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems — PromptShare Learn" />
+    <meta property="og:description" content="Understand cross-attention leakage from Prompt-to-Prompt research—and master spatial partitioning, color budgeting, and regional masking." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Preventing color bleed and controlling multi-subject scenes · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems — PromptShare Learn" />
-    <meta name="twitter:description" content="Why 'a woman in a red coat beside a man in a blue hat' turns into two people wearing purple—and how experts partition scenes." />
+    <meta name="twitter:title" content="Attribute binding: stopping color &amp; texture bleed in complex scenes · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems — PromptShare Learn" />
+    <meta name="twitter:description" content="Understand cross-attention leakage from Prompt-to-Prompt research—and master spatial partitioning, color budgeting, and regional masking." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Preventing color bleed and controlling multi-subject scenes","description":"Why 'a woman in a red coat beside a man in a blue hat' turns into two people wearing purple—and how experts partition scenes.","url":"https://promptshare.co/learn/expert-prompt-craft/attribute-binding-and-multi-subject/","educationalLevel":"Expert","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Expert Craft: Debugging, Multi-Shot Directing & Systems","url":"https://promptshare.co/learn/expert-prompt-craft/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Attribute binding: stopping color & texture bleed in complex scenes","description":"Understand cross-attention leakage from Prompt-to-Prompt research—and master spatial partitioning, color budgeting, and regional masking.","url":"https://promptshare.co/learn/expert-prompt-craft/attribute-binding-and-multi-subject/","educationalLevel":"Expert","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Expert Craft: Debugging, Multi-Shot Directing & Systems","url":"https://promptshare.co/learn/expert-prompt-craft/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,53 +75,53 @@
 </header>
     <div id="root"><main class="wrap l-main" id="main" data-role="camera">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/expert-prompt-craft/">Expert Craft: Debugging, Multi-Shot Directing &amp; Systems</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Preventing color bleed and controlling multi-subject scenes</span>
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/expert-prompt-craft/">Expert Craft: Debugging, Multi-Shot Directing &amp; Systems</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Attribute binding: stopping color &amp; texture bleed in complex scenes</span>
   </nav>
 
   <div class="l-lesson-layout">
     <aside class="l-sidebar">
       <div class="l-sticky">
-        <a class="l-side-course l-role-txt" href="/learn/expert-prompt-craft/">Stage 6 · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems</a>
+        <a class="l-side-course l-role-txt" href="/learn/expert-prompt-craft/">Stage 8 · Expert Craft: Debugging, Multi-Shot Directing &amp; Systems</a>
         <ol class="l-side-nav" data-checklist>
           <li class="l-side-item" data-lesson-key="expert-prompt-craft/systematic-debugging">
             <a href="/learn/expert-prompt-craft/systematic-debugging/" >
               <span class="l-mini-dot num" data-step-num>1</span>
-              <span>Diagnostic playbook: fixing the 10 most common image &amp; video flaws</span>
+              <span>The 12-flaw diagnostic playbook for images &amp; video</span>
             </a>
           </li><li class="l-side-item is-current" data-lesson-key="expert-prompt-craft/attribute-binding-and-multi-subject">
             <a href="/learn/expert-prompt-craft/attribute-binding-and-multi-subject/" aria-current="page">
               <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Preventing color bleed and controlling multi-subject scenes</span>
+              <span>Attribute binding: stopping color &amp; texture bleed in complex scenes</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="expert-prompt-craft/cross-model-translation">
             <a href="/learn/expert-prompt-craft/cross-model-translation/" >
               <span class="l-mini-dot num" data-step-num>3</span>
-              <span>Cross-model translation: adapting one brief across model families</span>
+              <span>Cross-model translation: one creative brief, five native dialects</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="expert-prompt-craft/directing-multi-shot-sequences">
             <a href="/learn/expert-prompt-craft/directing-multi-shot-sequences/" >
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Storyboarding a cohesive 4-shot AI sequence</span>
+              <span>Storyboarding cohesive multi-shot AI films (World Bibles &amp; continuity)</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="expert-prompt-craft/llms-as-prompt-copilots">
             <a href="/learn/expert-prompt-craft/llms-as-prompt-copilots/" >
               <span class="l-mini-dot num" data-step-num>5</span>
-              <span>Using LLMs as visual prompt co-pilots &amp; reusable systems</span>
+              <span>LLMs as visual prompt co-pilots, critique rubrics &amp; scalable systems</span>
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/expert-prompt-craft/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/expert-prompt-craft/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
       <p class="l-eyebrow l-role-txt">Lesson 2 of 5 · Expert · 10 min read</p>
-      <h1 class="h1 l-article-h1">Preventing color bleed and controlling multi-subject scenes</h1>
-      <p class="lede">Why 'a woman in a red coat beside a man in a blue hat' turns into two people wearing purple—and how experts partition scenes.</p>
+      <h1 class="h1 l-article-h1">Attribute binding: stopping color &amp; texture bleed in complex scenes</h1>
+      <p class="lede">Understand cross-attention leakage from Prompt-to-Prompt research—and master spatial partitioning, color budgeting, and regional masking.</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>Attribute binding failure happens when cross-attention leaks colors or textures from Subject A onto Subject B.</li><li>Partition multi-subject frames explicitly using spatial zones ('on the left', 'in the right foreground', 'further back').</li><li>Limit distinct hero subjects in a single text-only prompt to 2–3 max; for complex casts, generate elements or use regional editing.</li></ul>
+        <ul><li>Attribute binding failure happens when cross-attention maps let color or material adjectives from Subject A leak onto Subject B.</li><li>Partition multi-subject scenes into explicit spatial zones ('On the left...', 'On the right...', 'In the foreground...').</li><li>Keep competing bright colors disciplined (1 bold accent + neutrals beats 4 bright primaries).</li><li>For 3+ strictly specified subjects, switch to multimodal LLM-backed models (GPT Image/Gemini), regional prompting in ComfyUI, or surgical inpainting.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
@@ -144,38 +144,58 @@
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Why attribute bleed happens</h2>
-          <p>In cross-attention layers, every pixel attends to tokens across your whole prompt. When you write 'a tall chef in a red apron handing a green ceramic bowl to a baker in a yellow hat', strong color tokens ('red', 'green', 'yellow') often leak across adjacent objects—giving the baker a red hat or painting the bowl yellow.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Why cross-attention bleeds adjectives across subjects</h2>
+          <p>Prompt-to-Prompt research (Hertz et al., 2022) visualized how every word casts a spatial attention map across the image during denoising. Strong visual adjectives like 'crimson', 'emerald', 'golden', or 'striped' cast wide clouds of attention—when two subjects stand close together, their attention maps overlap, bleeding a red coat onto a neighboring hat or mixing blue and red into purple.</p>
           
+          
+          <div class="l-evo" aria-label="Prompt evolution from weak to expert">
+    <div class="l-evo-card" data-tier="weak">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Weak</span>
+        
+      </div>
+      <p class="l-evo-prompt prompt">A chef in a red apron and green hat talking to a baker in a blue vest and yellow scarf holding a purple tray</p>
+      <p class="l-evo-note fine">Five bright primary/secondary color adjectives competing across two adjacent people—guaranteed color soup.</p>
+    </div><div class="l-evo-card" data-tier="better">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Better</span>
+        
+      </div>
+      <p class="l-evo-prompt prompt">On the left, a chef in a dark red canvas apron; on the right, a baker in a cream linen shirt holding a wooden tray</p>
+      <p class="l-evo-note fine">Spatial left/right partitioning + one bold color (dark red) balanced against quiet neutrals (cream, wood).</p>
+    </div><div class="l-evo-card" data-tier="expert">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Expert</span>
+        <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
+      </div>
+      <p class="l-evo-prompt prompt">Eye-level 35mm documentary photograph inside a warm morning bakery: on the left side of the frame, an older chef in a dark burgundy canvas apron dusting flour across a timber counter; on the right side, a young baker in a plain cream linen shirt lifting a tray of golden sourdough loaves; soft overcast window light from behind, shallow depth of field.</p>
+      <p class="l-evo-note fine">Clean spatial zones, tight adjective attachment, restrained color budget (burgundy + neutral cream/wood/gold), and natural action.</p>
+    </div>
+  </div>
           
         </section><section class="l-sec" id="s-1">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> 4 techniques to lock attribute binding</h2>
-          <p>Use clear spatial separation and disciplined color budgets:</p>
-          <ul class="l-bullets"><li>Spatial anchoring — Assign explicit screen zones: 'On the left side of the frame, ... On the right side, ...'.</li><li>Keep modifiers attached tightly — Write 'a dark-green glass bottle' instead of separating 'a bottle ... colored dark green'.</li><li>Limit bold competing colors — One bold accent color against neutral tones rarely bleeds; four bright primaries almost always bleed.</li><li>Use multimodal/LLM-backed models (GPT Image, Gemini) or regional inpainting when exact multi-subject color separation is mission-critical.</li></ul>
-          <div class="l-callout" data-kind="example">
-            <div class="l-callout-head">
-              <span class="l-eyebrow">Prompt example</span>
-              <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
-            </div>
-            <p class="l-callout-text prompt">Bleed-prone: A man in a crimson coat and a woman in an emerald coat holding a yellow umbrella and blue bag.
-Bleed-proof: Two commuters waiting at a dusk tram stop: on the left, a man in a charcoal wool coat holding a single warm-amber umbrella; on the right, a woman in a pale cream trench coat glancing down the tracks.</p>
-          </div>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> When to graduate from text to regional control</h2>
+          <p>Text-only prompting handles 1–2 distinct hero subjects cleanly. The moment a brief requires 4 distinct characters each wearing exact brand colors, stop fighting attention bleed in plain text: either generate the scene on GPT Image/Gemini with numbered spatial instructions, use regional latent masking in ComfyUI, or generate neutral outfits first and recolor each subject cleanly via regional inpainting.</p>
+          
+          
+          
+          
         </section>
       </div>
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Eliminate Multi-Subject Color Bleed</h2>
+          <p class="l-eyebrow l-role-txt">Interactive diagnostic lab · +25 XP</p>
+          <h2 class="h2">Eliminate Cross-Attention Color Bleed</h2>
         </div>
         <div data-activity-host data-lesson-key="expert-prompt-craft/attribute-binding-and-multi-subject"></div>
-        <script type="application/json" data-activity-json>{"type":"fix","title":"Eliminate Multi-Subject Color Bleed","prompt":"Your prompt 'a golden retriever and a black cat wearing a red collar and blue bandana sitting together' keeps putting a red bandana on the cat and turning the dog partly black. How do you rewrite it?","options":[{"text":"Partition left/right cleanly and simplify competing bright color modifiers: 'On the left, a golden retriever wearing a plain red leather collar; on the right, a sleek black cat sitting quietly on a wooden porch step, soft afternoon light.'","correct":true,"explain":"Yes! Spatial left/right separation plus cutting redundant competing color accessories stops cross-attention color bleed immediately."},{"text":"List five more colors for their eyes, ears, and background pillows so every detail is nailed down.","correct":false,"explain":"Adding more color words increases cross-attention leakage between nearby subjects."},{"text":"Keep the same wording and add 'strictly no color bleeding' at the end.","correct":false,"explain":"Models don't interpret meta-instructions like 'no color bleeding' reliably—spatial partitioning and simpler color budgets solve the underlying attention overlap."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Eliminate Cross-Attention Color Bleed","prompt":"Your prompt 'a golden retriever and a black cat wearing a red collar and blue bandana sitting together on a green bench' keeps giving the cat a red bandana and tinting the dog partly black. Which rewrite cleanly stops the bleed?","options":[{"text":"'On the left, a golden retriever wearing a plain red leather collar; on the right, a sleek black cat resting quietly beside it on a weathered cedar porch bench, soft afternoon light.'","correct":true,"explain":"Yes! Explicit left/right spatial partitioning plus cutting redundant competing color modifiers ('blue bandana', 'green bench' → weathered cedar) eliminates cross-attention bleed cleanly."},{"text":"Add 'strictly zero color bleeding between animals' to the end of the original prompt.","correct":false,"explain":"Negative meta-instructions don't separate overlapping cross-attention maps."},{"text":"Add three more bright colors for the eyes, leash, and porch pillows.","correct":false,"explain":"More competing bright color tokens increase attribute leakage."}]}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
         <p class="l-eyebrow">Sources behind this lesson</p>
         <ul>
-          <li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models ↗</a> <span class="fine">— Rombach et al., 2021</span></li><li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li><li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide" target="_blank" rel="noopener">Vertex AI Imagen Image Generation Prompt Guide ↗</a> <span class="fine">— Google Cloud</span></li>
+          <li><a href="https://arxiv.org/abs/2208.01626" target="_blank" rel="noopener">Prompt-to-Prompt Image Editing with Cross Attention Control ↗</a> <span class="fine">— Hertz et al., 2022</span></li><li><a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">6.S087: Foundation Models and Generative AI (MIT OpenCourseWare) ↗</a> <span class="fine">— MIT OpenCourseWare, 2024</span></li><li><a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models ↗</a> <span class="fine">— Rombach et al., 2021</span></li><li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li><li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide" target="_blank" rel="noopener">Vertex AI Imagen Image Generation Prompt Guide ↗</a> <span class="fine">— Google Cloud</span></li>
         </ul>
       </section>
 
@@ -186,13 +206,13 @@ Bleed-proof: Two commuters waiting at a dusk tram stop: on the left, a man in a 
         </div>
         <div class="l-finish-actions">
           <button type="button" class="btn btn-solid" data-complete-btn="expert-prompt-craft/attribute-binding-and-multi-subject">Mark lesson complete</button>
-          <a class="btn" href="/learn/expert-prompt-craft/cross-model-translation/">Next: Cross-model translation: adapting one brief across model families →</a>
+          <a class="btn" href="/learn/expert-prompt-craft/cross-model-translation/">Next: Cross-model translation: one creative brief, five native dialects →</a>
         </div>
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <a class="panel l-adj-card" href="/learn/expert-prompt-craft/systematic-debugging/"><span class="l-eyebrow">← Previous</span><strong>Diagnostic playbook: fixing the 10 most common image &amp; video flaws</strong></a>
-        <a class="panel l-adj-card l-adj-right" href="/learn/expert-prompt-craft/cross-model-translation/"><span class="l-eyebrow">Next →</span><strong>Cross-model translation: adapting one brief across model families</strong></a>
+        <a class="panel l-adj-card" href="/learn/expert-prompt-craft/systematic-debugging/"><span class="l-eyebrow">← Previous</span><strong>The 12-flaw diagnostic playbook for images &amp; video</strong></a>
+        <a class="panel l-adj-card l-adj-right" href="/learn/expert-prompt-craft/cross-model-translation/"><span class="l-eyebrow">Next →</span><strong>Cross-model translation: one creative brief, five native dialects</strong></a>
       </nav>
     </article>
 
@@ -200,8 +220,8 @@ Bleed-proof: Two commuters waiting at a dusk tram stop: on the left, a man in a 
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">Why attribute bleed happens</a></li><li><a href="#s-1">4 techniques to lock attribute binding</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">Why cross-attention bleeds adjectives across subjects</a></li><li><a href="#s-1">When to graduate from text to regional control</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

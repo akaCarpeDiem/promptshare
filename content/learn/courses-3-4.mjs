@@ -1,12 +1,12 @@
 /**
- * Courses 3 & 4: Intermediate
- *   3. Photography, Lighting & Visual Direction
- *   4. AI Video Prompting & Motion Direction
+ * Deep-Dive Courses 3 & 4 (Intermediate)
+ *   Stage 3: Composition, Photography, Lighting & Visual Direction
+ *   Stage 4: AI Video Prompting & Motion Direction
  */
 
 export const courses34 = [
   /* ===================================================================== */
-  /* COURSE 3: PHOTOGRAPHY, LIGHTING & VISUAL DIRECTION                    */
+  /* STAGE 3: COMPOSITION, PHOTOGRAPHY, LIGHTING & VISUAL DIRECTION        */
   /* ===================================================================== */
   {
     slug: "photography-lighting-style",
@@ -14,303 +14,322 @@ export const courses34 = [
     level: "intermediate",
     levelLabel: "Intermediate",
     roleAccent: "light",
-    title: "Photography, Lighting & Visual Direction",
-    tagline: "Speak the real visual vocabulary of cinematographers and art directors.",
+    title: "Composition, Photography, Lighting & Style",
+    tagline: "Direct composition, optics, motivated light, color, and physical art mediums.",
     description:
-      "Generative models learned from millions of real photographs, film stills, and art books—which means real camera, lens, lighting, and medium terminology gives you razor-sharp control. Synthesized from Google's Imagen guide, Midjourney docs, and OpenAI's image guide.",
+      "Generative models learned visual grammar from millions of real photographs, cinema frames, and fine-art books. Compiled from Google's Vertex AI Imagen guide, Midjourney documentation, OpenAI's image guide, and real PromptShare plates, this course teaches the cinematography and art-direction vocabulary that separates amateur renders from gallery-grade frames.",
     outcomes: [
-      "Control composition with real shot scales, camera angles, and focal lengths.",
-      "Shape emotion using motivated light sources, time of day, and color contrast.",
-      "Add physical depth using weather, haze, and reflective surfaces.",
-      "Direct non-photorealistic art mediums and fix hard subjects like faces, hands, and text.",
+      "Compose intentional frames using rule of thirds, leading lines, negative space, and foreground/background depth.",
+      "Select exact shot scales, camera angles, and lens focal lengths (14mm to 200mm) for emotional impact.",
+      "Direct motivated light sources, time-of-day color contrast, and disciplined 2–3 color palettes.",
+      "Command non-photorealistic art mediums and solve the hardest subjects: faces, hands, and legible text.",
     ],
     modules: [
       {
-        slug: "camera-angles-and-framing",
-        title: "Shot scale, vantage point, and lens focal length",
-        summary: "Where you put the camera decides how the viewer feels. Learn the exact camera phrases models respond to reliably.",
-        minutes: 9,
-        plateId: "seed_street_q_marrakech_souk",
+        slug: "composition-and-visual-grammar",
+        title: "Composition & visual grammar: framing, depth layers & negative space",
+        summary: "Why some AI images feel instantly balanced and intentional while others feel cramped—mastering spatial arrangement.",
+        minutes: 10,
+        plateId: "seed_landscapes_q_red_mesa",
         sources: ["google-imagen-guide", "midjourney-basics", "openai-image-gen"],
         keyTakeaways: [
-          "Always think in three camera levers: Shot Scale (how close), Vantage Angle (how high/low), and Lens Focal Length (perspective compression).",
-          "Wide lenses (24mm–35mm) immerse you in a place; telephoto lenses (85mm–200mm) isolate subjects and melt backgrounds into soft bokeh.",
-          "Changing vantage point ('elevated overlook', 'low-angle', 'top-down overhead') instantly breaks boring eye-level defaults.",
+          "Without compositional direction, image models center your subject stiffly dead-middle every time.",
+          "Explicitly cueing rule of thirds, off-center placement, leading lines, or negative space breaks boring symmetry.",
+          "The 3-plane depth recipe (Foreground anchor → Midground subject → Background horizon) turns flat images into 3D windows.",
+          "Figure-ground contrast (bright subject against dark backdrop, or dark silhouette against bright sky) ensures instant readability.",
         ],
         sections: [
           {
-            heading: "Shot scale: how much world do we see?",
+            heading: "Breaking the dead-center default",
             body: [
-              "If you don't name a shot scale, image models default to a medium centered frame. Explicitly naming shot distance controls the balance between subject and environment:",
+              "Generate ten unguided prompts ('a lone tree', 'a train', 'a portrait') and nine will place the hero dead center. Centering works beautifully for monumental architectural symmetry (like a cathedral aisle or throne hall), but for storytelling, landscapes, and editorial layouts, intentional composition transforms the entire mood.",
             ],
-            bullets: [
-              "Extreme wide / establishing shot — Subject is tiny; landscape or architecture dominates.",
-              "Wide shot — Full subject plus rich surrounding context (great for streets, cities, interiors).",
-              "Medium shot — Waist-up or mid-scale; balances character expression with setting.",
-              "Close-up / tight portrait — Face or key object fills the frame; intimacy and emotion.",
-              "Extreme macro — Water droplets, frost on a spiderweb, fabric weave, tiny mechanical gears.",
-            ],
+            table: {
+              headers: ["Compositional Cue", "Visual Effect", "Prompt Phrasing Example"],
+              rows: [
+                ["Rule of thirds / off-center", "Dynamic tension, editorial balance, natural eye movement", "subject positioned in the right third looking left across open harbor"],
+                ["Leading lines", "Pulls the viewer's eye straight to the hero subject", "wet tram rails and glowing shopfronts converging toward a lone figure"],
+                ["Negative space", "Calm monumentality; leaves clean room for titles/posters", "minimalist solitary silhouette against expansive open pale-grey sky"],
+                ["Foreground framing", "Voyeuristic depth and sense of 'being inside the scene'", "framed through weathered wooden doorway / out-of-focus pine branches in foreground"],
+                ["Figure-ground contrast", "Instant silhouette clarity even at thumbnail size", "dark astronaut silhouette framed directly inside bright magenta nebula arch"],
+              ],
+            },
           },
           {
-            heading: "Focal length and optical behavior",
+            heading: "The 3-plane depth stack",
             body: [
-              "Because photo captions routinely include lens metadata (EXIF tags like 24mm, 35mm, 50mm, 85mm, 200mm), models have deep intuition for focal lengths. Calling '35mm documentary lens' produces authentic street perspective with deep context; calling '85mm portrait lens, shallow depth of field' gently flatters facial proportions and separates the subject from soft background bokeh.",
-              "Pair lens choice with camera height: a low angle looking upward makes architecture or a leaping figure feel heroic; a top-down bird's-eye angle turns crowds, umbrellas, or koi ponds into graphic patterns.",
+              "Great cinematography stacks three depth planes along the Z-axis: a Foreground element near the lens (arid desert scrub, rain-beaded window, passing ferry wake), a Midground hero (red rock mesa, commuter, illuminated mosque domes), and a Background horizon (storm clouds, distant mountain ridge, twilight sky). Naming just one element per plane gives the model unmistakable 3D spatial hierarchy.",
             ],
             callout: {
-              type: "example",
-              text: "Compare:\n• Elevated wide 24mm panorama → monumental city scale (Istanbul Bosphorus).\n• Street-level 35mm documentary → immersive 'you are there' presence (Marrakech souk).\n• 85mm f/1.8 tight portrait → intimate human focus with creamy bokeh (Amber spectacles).",
+              type: "tip",
+              text: "Thumbnail squint test: shrink your generated image mentally to phone-card size. If you can still read the main silhouette in 0.5 seconds, your figure-ground contrast succeeded.",
             },
+          },
+        ],
+        activity: {
+          type: "upgrade",
+          title: "Composition Lab: Turn a Centered Snapshot into 3-Plane Cinema",
+          basePrompt: "A train crossing a bridge in the mountains",
+          steps: [
+            {
+              label: "Add foreground framing for depth",
+              role: "detail",
+              phrase: "framed past dark dew-covered pine boughs in the lower-left foreground",
+              explain: "Immediately establishes a near plane that pushes the bridge backward into deep space.",
+            },
+            {
+              label: "Use leading lines & off-center placement",
+              role: "camera",
+              phrase: "wide elevated three-quarter composition, curved stone viaduct arcing diagonally from lower right into the misty midground",
+              explain: "Diagonal leading lines inject movement and break dull flat horizontal symmetry.",
+            },
+            {
+              label: "Place the hero with warm-vs-cool contrast",
+              role: "subject",
+              phrase: "a dark vintage passenger train with warm amber lit windows crossing the stone arch",
+              explain: "Warm lit windows pop immediately against cool slate mountain mist.",
+            },
+            {
+              label: "Anchor distant atmospheric background",
+              role: "light",
+              phrase: "layered blue-grey alpine peaks fading into cool dawn mist behind",
+              explain: "Completes the 3-plane stack with natural aerial perspective.",
+            },
+          ],
+        },
+      },
+      {
+        slug: "camera-angles-and-framing",
+        title: "Shot scale, camera angles & lens focal length (14mm to 200mm)",
+        summary: "Where you place the camera and which glass you put on it determines emotional intimacy, scale, and distortion.",
+        minutes: 10,
+        plateId: "seed_street_q_marrakech_souk",
+        sources: ["google-imagen-guide", "midjourney-basics", "openai-image-gen"],
+        keyTakeaways: [
+          "Control optics through three levers: Shot Scale (distance), Camera Angle (elevation), and Focal Length (perspective compression).",
+          "Wide lenses (14mm–28mm) exaggerate depth and grandeur; 35mm–50mm feels human and documentary; 85mm–200mm isolates subjects with creamy bokeh.",
+          "Non-eye-level angles (low-angle, elevated overlook, top-down bird's-eye) immediately distinguish directed frames from phone snapshots.",
+        ],
+        sections: [
+          {
+            heading: "Focal length optical reference table",
+            body: [
+              "Because millions of training photographs carry lens EXIF captions, naming an actual focal length is one of the highest-precision levers in visual prompting:",
+            ],
+            table: {
+              headers: ["Lens / Focal Length", "Perspective Behavior", "Best Visual Use Cases"],
+              rows: [
+                ["14mm–24mm Ultra-Wide", "Dramatic converging lines, vast sky/interiors, strong foreground exaggeration", "Cathedrals, sweeping cityscapes, towering cliffs, dramatic low-angle architecture"],
+                ["35mm Documentary", "Natural wide context with authentic 'you are standing right here' feel", "Street photography (Marrakech souk, Tokyo crosswalk), environmental portraits, cafes"],
+                ["50mm Standard", "Matches natural human field of view; zero distortion, honest restraint", "Quiet editorial scenes, workshops, tabletops, natural everyday moments"],
+                ["85mm Portrait", "Flattering facial compression, soft background separation (bokeh)", "Editorial close-ups (Amber Spectacles, Freckles Soft Light), expressive character studies"],
+                ["135mm–200mm Telephoto", "Flattens distance so distant mountains or moons loom huge behind the subject", "Layered mountain ridges, wildlife, compressed busy streets, dramatic silhouettes"],
+                ["100mm Macro", "Razor-thin focus plane revealing invisible surface geometry", "Frost spiderwebs, water droplets, mechanical gears, eyes, botanical textures"],
+              ],
+            },
+          },
+          {
+            heading: "Shot scale & vantage angle psychology",
+            body: [
+              "Combine focal length with vertical camera height to direct emotion: a low-angle shot looking up gives power and awe (great for leaping couriers, tall redwoods, or lighthouses); a high elevated overlook grants calm mastery and geographic clarity (Istanbul Bosphorus); a top-down bird's-eye angle transforms rain umbrellas, koi ponds, or crowded crosswalks into striking abstract geometry.",
+            ],
           },
         ],
         activity: {
           type: "classify",
-          title: "Match Camera Phrases to Visual Jobs",
-          instruction: "Inspect these framing and photography cues and assign each phrase's role.",
+          title: "Dissect Optical & Framing Cues",
+          instruction: "Assign each phrase from a Marrakech street brief to its exact prompt role.",
           items: [
-            { phrase: "street-level 35mm documentary", role: "camera", explain: "Sets Camera height, focal length, and candid visual framing." },
-            { phrase: "Marrakech souk lane", role: "setting", explain: "Establishes the architectural Place and cultural backdrop." },
-            { phrase: "hanging lanterns and spice sacks", role: "detail", explain: "Concrete foreground Details that create depth and scale." },
-            { phrase: "warm dusk glow", role: "light", explain: "Sets Light & weather—mixing twilight sky with warm lantern light." },
+            { phrase: "street-level 35mm documentary framing", role: "camera", explain: "Combines vertical camera height, focal length, and candid lens perspective." },
+            { phrase: "Marrakech souk lane", role: "setting", explain: "Grounds the physical Place and architectural texture." },
+            { phrase: "hanging pierced-brass lanterns and spice sacks", role: "detail", explain: "Foreground tactile Details creating layered depth." },
+            { phrase: "warm amber lantern light against cool dusk sky", role: "light", explain: "Motivated two-tone Lighting contrast." },
           ],
         },
       },
       {
-        slug: "lighting-as-storytelling",
-        title: "Directing light: time of day, direction, and motivation",
-        summary: "Light is 70% of what makes an image look cinematic instead of flat. Learn to name light sources, direction, and contrast.",
-        minutes: 9,
+        slug: "lighting-and-color-direction",
+        title: "Motivated lighting, time of day & disciplined color palettes",
+        summary: "Light and color carry 70% of emotional weight. Replace generic 'cinematic lighting' with real physical sources and coherent palettes.",
+        minutes: 11,
         plateId: "seed_portrait_freckles_auburn",
         sources: ["google-imagen-guide", "midjourney-basics", "openai-image-gen"],
         keyTakeaways: [
-          "Great lighting prompts specify three things: Quality (soft vs. hard), Direction (side, back, rim, overhead), and Motivation (what real object emits the light).",
-          "Warm-vs-cool contrast (warm indoor lamps against cool blue dusk) creates instant cinematic separation.",
-          "'Soft overcast' and 'north-facing window light' beat generic 'cinematic lighting' for believable realism.",
+          "Specify light along three axes: Quality (soft vs. hard), Direction (side, back, top, rim), and Physical Source (window, lamp, overcast sky, low sun).",
+          "Warm-vs-cool contrast (warm indoor tungsten lamps against cool blue-hour dusk) is the single most reliable recipe for dimensional separation.",
+          "Naming a disciplined 2-to-3 color palette prevents 'rainbow clutter' and gives both photos and illustrations gallery-grade cohesion.",
         ],
         sections: [
           {
-            heading: "Motivated light beats 'cinematic lighting'",
+            heading: "Lighting setups every visual pro knows by heart",
             body: [
-              "Writing 'cinematic lighting' is shorthand that often triggers predictable neon-teal-and-orange drama. Instead, name the physical source of the light—what cinematographers call motivated lighting: 'warm reading lamps between tall bookshelves', 'cool overcast daylight through a tall studio window', 'golden sun shaft breaking through storm clouds'.",
-              "When the model knows *where* light comes from, shadows, skin reflections, and highlights all align coherently across the entire frame.",
+              "Instead of hoping 'cinematic lighting' produces what's in your head, direct the exact light physics:",
             ],
-            bullets: [
-              "Golden hour — Low, warm directional sun, long soft shadows, rich amber highlights.",
-              "Blue hour / dusk — Deep twilight cobalt sky that makes warm windows, lanterns, and headlights pop.",
-              "Soft overcast — Giant natural softbox; zero harsh shadows, subtle true-to-life colors (ideal for portraits and nature).",
-              "Chiaroscuro / hard side light — Deep shadows and carved highlights for moody drama.",
-              "Backlight / rim light — Bright glowing outline around hair, dust, fog, or silhouettes.",
-            ],
+            table: {
+              headers: ["Lighting Phrase", "Shadow & Contrast Character", "Emotional Mood & Best Fit"],
+              rows: [
+                ["Golden hour backlight", "Low warm amber sun, glowing rim edges, long soft shadows", "Nostalgic, heroic, glowing fabric/dust/hair (Scarf in Desert Wind)"],
+                ["Blue hour / dusk", "Deep cobalt twilight sky + warm glowing practical lamps/windows", "Intimate, atmospheric cities & harbors (Istanbul Bosphorus, Marrakech)"],
+                ["Soft overcast daylight", "Giant sky softbox; gentle wrap, zero harsh shadows, honest color", "Editorial portraits, nature macro, calm documentary realism"],
+                ["North-facing window side light", "Directional soft falloff across one side of face/object into rich shadow", "Classic painterly portraits, workshops (Potter by the Window)"],
+                ["Chiaroscuro / hard rim light", "Deep blacks with sharp carved highlight edges", "Dramatic noir, dance studios (Dancer in Chalk Cloud), sculpture"],
+                ["Practical tungsten + neon bounce", "Multiple localized colored sources reflecting off wet floors/glass", "Night streets, cyberpunk markets, commuter train windows"],
+              ],
+            },
           },
           {
-            heading: "Using light to separate subject from background",
+            heading: "Disciplined color palettes & color temperature",
             body: [
-              "Look at the Freckles Soft Light portrait above: soft diffused light wraps gently across the face without blown-out highlights, preserving natural skin tone and subtle hair sheen. Whenever your subject blends into the background, add a subtle rim light or place a brighter/darker light zone behind them.",
+              "Watch how color grading works in cinema: almost every memorable frame restricts itself to one dominant neutral field (deep charcoal, warm parchment, slate blue, damp concrete) plus 1–2 deliberate color accents (burnt amber lanterns, muted terracotta, emerald aurora). Explicitly naming your palette—'muted slate-blue shadows with warm ochre and rust accents'—unifies clothing, architecture, and sky automatically.",
+            ],
+            evolution: [
+              {
+                tier: "Weak",
+                prompt: "A portrait of a woman with freckles, nice lighting, colorful background",
+                note: "Flat unmotivated light + 'colorful background' creates distracting multicolored clutter behind the face.",
+              },
+              {
+                tier: "Better",
+                prompt: "Editorial portrait of a young woman with natural freckles and auburn hair in soft daylight",
+                note: "Locks soft diffused light and natural hair/skin harmony.",
+              },
+              {
+                tier: "Expert",
+                prompt: "Editorial 85mm magazine portrait of a young woman with natural freckles and soft auburn waves, gentle diffused north-facing window light wrapping across her cheek, muted sage-grey studio backdrop harmonizing with warm copper hair tones, subtle natural highlight rolloff.",
+                note: "Motivated directional light + complementary muted backdrop palette keeps 100% of attention on eyes and natural skin texture.",
+              },
             ],
           },
         ],
         activity: {
           type: "upgrade",
-          title: "Lighting Lab: Transform Flat Daylight into Cinema",
-          basePrompt: "A wooden workshop with a potter shaping clay",
+          title: "Lighting & Color Lab: Turn Flat Daylight into Motivated Cinema",
+          basePrompt: "A potter working inside a wooden workshop",
           steps: [
             {
-              label: "Name the motivated light source",
+              label: "Add motivated directional light source",
               role: "light",
-              phrase: "directional late-afternoon sunlight streaming through a tall dusty workshop window",
-              explain: "Replaces flat even illumination with a clear physical beam and direction.",
+              phrase: "warm late-afternoon sunlight slanting through a tall dusty workshop window",
+              explain: "Replaces flat even illumination with clear directional shadows and highlight modeling.",
             },
             {
-              label: "Add shadow & air interplay",
+              label: "Layer air & light interaction",
               role: "detail",
-              phrase: "floating clay dust motes caught in the sunbeam, deep warm shadows in the back shelves",
-              explain: "Makes the light beam visibly tangible and creates foreground-to-background separation.",
+              phrase: "fine airborne clay dust glowing inside the angled sunbeam, cool shadowed shelves behind",
+              explain: "Makes light physically visible in the air while deepening warm-vs-cool background separation.",
             },
             {
-              label: "Lock photographic exposure & lens",
+              label: "Lock earthy 2-tone palette & lens",
               role: "camera",
-              phrase: "50mm natural-light editorial photograph, gentle highlight rolloff",
-              explain: "Prevents harsh clipped whites and anchors realistic camera response.",
+              phrase: "50mm natural-light editorial photograph, muted terracotta and weathered timber palette",
+              explain: "Harmonizes clay, wood, and light temperature with authentic optical restraint.",
             },
           ],
         },
       },
       {
-        slug: "atmosphere-and-weather",
-        title: "Fog, rain, reflections, and air that create depth",
-        summary: "Flat images lack air between foreground and background. Weather and reflective surfaces add instant 3D dimensionality.",
-        minutes: 8,
-        plateId: "seed_cyberpunk_q_bio_market",
-        sources: ["google-imagen-guide", "midjourney-basics", "google-veo-guide"],
-        keyTakeaways: [
-          "Aerial perspective (mist, haze, falling rain, rising steam) separates foreground, midground, and background planes.",
-          "Wet surfaces (rain-slicked asphalt, calm harbor water, glossy stone) double your light sources through reflections.",
-          "Weather should reinforce the story—not obscure your subject unless mystery is the point.",
-        ],
-        sections: [
-          {
-            heading: "Painting the air between objects",
-            body: [
-              "In photography and landscape painting, depth comes from aerial perspective: distant objects grow slightly lower in contrast and cooler in tone because of the air, humidity, or mist between them and the lens.",
-              "Adding a single atmospheric cue—'morning lake mist', 'light drizzle', 'rising food-stall steam', 'distant heat shimmer'—immediately pushes background hills or buildings backward while snapping your foreground subject forward.",
-            ],
-          },
-          {
-            heading: "Reflections as free secondary light",
-            body: [
-              "Examine PromptShare's night street and cyberpunk plates (like Bio-Lamp Market and Tokyo Crosswalk): adding 'wet asphalt reflections' or 'rain-beaded glass' transforms empty dark floors and windows into colorful mirrors that tie the whole color palette together.",
-            ],
-            callout: {
-              type: "tip",
-              text: "Try pairing any dusk or night scene with one reflective surface ('wet cobblestones', 'calm dark water', 'rain-streaked train window')—it reliably doubles visual richness.",
-            },
-          },
-        ],
-        activity: {
-          type: "fix",
-          title: "Diagnose Flat Depth in a Night Street Scene",
-          prompt: "Your night alley image looks like a flat black wall with floating bright signs and a dull grey road. Which single atmospheric addition adds the most 3D depth?",
-          options: [
-            {
-              text: "Add 'light rain mist catching lantern glow in the air and wet asphalt mirroring the signs in stretched reflections'.",
-              correct: true,
-              explain: "Correct! Mist creates layered distance down the alley, and wet pavement pulls the colorful sign light down into the dark foreground.",
-            },
-            {
-              text: "Add 'bright studio flash from the camera' to light up the whole alley evenly.",
-              correct: false,
-              explain: "Direct camera flash flattens depth and kills night atmosphere.",
-            },
-            {
-              text: "Add 'very deep 3D depth effect' to the end of the prompt.",
-              correct: false,
-              explain: "Abstract labels like '3D depth effect' rarely work as well as real physical cues like mist, rim light, and wet reflections.",
-            },
-          ],
-        },
-      },
-      {
-        slug: "mediums-and-art-direction",
-        title: "Beyond photorealism: comic, anime, painting, and tactile craft",
-        summary: "Direct non-photorealistic art by naming physical materials, line weight, color palette, and era—not living artists.",
-        minutes: 9,
+        slug: "atmosphere-mediums-and-craft",
+        title: "Atmosphere, weather & non-photorealistic art direction",
+        summary: "Use mist, rain, and wet reflections to sculpt 3D air—and command comics, painting, anime, and tactile craft by physical materials.",
+        minutes: 11,
         plateId: "seed_comic_q_rooftop_courier",
         sources: ["midjourney-basics", "google-imagen-guide", "openai-image-gen"],
         keyTakeaways: [
-          "Put the artistic medium at the very start of the prompt so the model doesn't default to photography.",
-          "Describe physical art properties: line weight, paper texture, brushwork, shading method (cel-shading, cross-hatching, halftone dots), and a 2–3 color palette.",
-          "Never mix conflicting medium signals ('photoreal oil painting anime 3D render') unless you intentionally want a bizarre hybrid.",
+          "Airborne weather (mist, haze, rain, steam, snow) creates aerial perspective that separates foreground from background.",
+          "Wet surfaces (rain-slicked asphalt, calm water, beaded glass) double motivated lighting via reflections.",
+          "For non-photorealistic art, put the physical medium FIRST and specify line weight, surface grain, shading technique, and palette.",
+          "Never stack opposing mediums ('photoreal anime oil painting 3D render')—commit to one craft tradition.",
         ],
         sections: [
           {
-            heading: "Lead with the physical medium",
+            heading: "Sculpting the air with weather & reflections",
             body: [
-              "When you want illustration, animation, or fine art, open with the medium in the first five words—just as Rooftop Courier Leap opens with 'comic book splash panel'. If you describe a scene first and tack 'watercolor' onto the very end, the model often renders a photograph with a weak watercolor filter slapped over it.",
-            ],
-            bullets: [
-              "Graphic & Comic: 'bold ink linework, dramatic heavy black shadows, subtle halftone paper grain, limited purple and sunset-orange palette'.",
-              "Traditional Painting: 'thick impasto oil brushwork on textured linen canvas, visible palette-knife edges, muted earth tones'.",
-              "Anime & Animation: 'hand-painted cel animation background, soft gouache clouds, crisp character linework, warm twilight lighting'.",
-              "Tactile / Craft: 'stop-motion felt and clay miniature, visible wool fibers, shallow tilt-shift macro lens'.",
+              "Real outdoor spaces are never vacuum-clear. Humidity, distant haze, rising food-stall steam, light drizzle, or coastal spray soften distant contrast and cool far shadows—creating instant three-dimensional depth. Pair night or dusk atmosphere with one reflective surface ('wet cobblestones', 'rain-streaked glass', 'dark harbor water') and empty dark shadows come alive with stretched color reflections.",
             ],
           },
           {
-            heading: "Locking a disciplined color palette",
+            heading: "Physical craft vocabulary for illustration, comic & anime",
             body: [
-              "Amateurs let the model choose every color randomly, producing rainbow chaos. Art directors name a tight 2-to-3 color scheme: 'muted slate blue and rust ochre with small amber lantern accents'. Notice how coherent color direction immediately makes illustrated plates feel like frames from a real graphic novel or feature film.",
+              "When leaving photography behind, open the prompt within the first five words with the physical craft medium—just as PromptShare's Rooftop Courier Leap opens with 'comic book splash panel'. Then specify its real-world artistic mechanics:",
             ],
+            table: {
+              headers: ["Art Direction", "Physical Craft Cues Models Understand", "Common Pitfall to Avoid"],
+              rows: [
+                ["Comic / Graphic Novel", "bold hand-inked outlines, heavy black spot-shadows, subtle halftone print grain, limited 2-tone palette", "Adding 'photoreal' at the end (turns ink into glossy 3D plastic)"],
+                ["Traditional Painting", "visible impasto oil brushwork on woven linen canvas, palette-knife texture, muted earth pigments", "Asking for 'digital art smooth finish' (erases real brush texture)"],
+                ["Hand-Painted Anime", "traditional cel-shaded character linework, lush hand-painted gouache sky/clouds, warm twilight glow", "Generic 'anime girl 8k' (triggers over-saturated generic mobile-game art)"],
+                ["Tactile Miniature / Craft", "stop-motion wool felt and hand-sculpted polymer clay diorama, visible fibers, macro tilt-shift lens", "Forgetting macro scale cues (loses the miniature handcrafted charm)"],
+                ["Editorial Risograph / Print", "2-color risograph print on textured cream cotton paper, slight ink misregistration, stippled shading", "Requesting 8 bright colors (breaks authentic print simplicity)"],
+              ],
+            },
           },
         ],
         activity: {
-          type: "upgrade",
-          title: "Style Translation: Turn a Plain Subject into a Graphic Novel Panel",
-          basePrompt: "A courier jumping between city rooftops at sunset",
-          steps: [
-            {
-              label: "Lead with bold physical medium",
-              role: "style",
-              phrase: "Dynamic comic book splash panel, heavy black ink linework and subtle halftone grain",
-              explain: "Commits the entire image to authentic printed-comic craft from token one.",
-            },
-            {
-              label: "Specify original silhouette & action",
-              role: "subject",
-              phrase: "an original masked courier in a wind-whipped patchwork trench coat leaping mid-air between rooftop water towers",
-              explain: "Gives unmistakable kinetic silhouette and original costume detail.",
-            },
-            {
-              label: "Lock a 2-tone palette & backlight",
-              role: "light",
-              phrase: "deep violet shadows against burnt-amber sunset sky backlight",
-              explain: "Creates striking figure-ground readability with cohesive art direction.",
-            },
-            {
-              label: "Add dynamic comic camera angle",
-              role: "camera",
-              phrase: "dramatic low-angle diagonal tilt looking up past city rooflines",
-              explain: "Amplifies height and momentum.",
-            },
-          ],
+          type: "write",
+          title: "Live Prompt Coach: Direct a Non-Photorealistic Illustrated Scene",
+          brief: "Write a cohesive non-photorealistic prompt (comic panel, gouache illustration, or cel anime) depicting a lantern-lit night street market in light rain. Lead with the physical medium, set camera framing, motivated light, wet reflections/detail, and a clean guardrail.",
+          placeholder: "Example: Hand-painted cel animation wide street view of a quiet rain-slicked market lane...",
+          targetRoles: ["style", "subject", "setting", "camera", "light", "detail", "guard"],
+          reference: "Hand-painted gouache and ink graphic novel illustration, street-level wide view of a quiet rain-slicked night market lane, a hooded courier pausing beside steaming noodle stalls, warm amber paper-lantern glow reflecting across wet cobblestones in a restrained indigo and ochre palette, visible textured paper grain — no text, no watermarks.",
+          referenceWhy: "Opens immediately with physical craft ('gouache and ink'), commits to one tight 2-tone palette, layers rain reflections for depth, and avoids any conflicting 'photoreal' words.",
         },
       },
       {
         slug: "portraits-hands-and-text",
-        title: "Mastering the hardest image subjects: faces, hands, and text",
-        summary: "Concrete techniques to get natural human expressions, believable hands, and crisp spelled-out typography.",
+        title: "Mastering the hardest image subjects: faces, hands, crowds & typography",
+        summary: "Practical field recipes to eliminate uncanny faces, mangled hands, melted background crowds, and alien sign gibberish.",
         minutes: 10,
         plateId: "seed_portraits_q_amber_spectacles",
-        sources: ["openai-image-gen", "google-imagen-guide", "google-gemini-image", "midjourney-basics"],
+        sources: ["openai-image-gen", "google-imagen-guide", "google-gemini-image", "midjourney-basics", "bfl-flux-docs"],
         keyTakeaways: [
-          "Direct gaze, micro-expression, and age/features naturally ('woman in her sixties with silver braids, calm focus') instead of generic 'stunning person'.",
-          "Give hands a clear, simple physical job ('holding a ceramic mug with both hands') rather than vague waving or complex interlocking fingers.",
-          "For legible text, keep strings short (1–5 words), enclose exact words in quotation marks, and specify where and how the lettering is printed.",
+          "Describe real human age, authentic texture, and natural off-camera gaze to escape uncanny mannequin symmetry.",
+          "Give hands simple, grounded physical jobs anchored to solid props ('hands resting on a ceramic mug', 'fingers shaping clay').",
+          "Protect distant crowds with optical cues ('shallow depth of field, soft background passerby motion, no readable faces').",
+          "For crisp text, quote exact short strings (1–5 words), name the physical lettering medium, and suppress unintended extra signs.",
         ],
         sections: [
           {
-            heading: "Natural portraits without uncanny valley",
+            heading: "Human authenticity: faces, gaze & crowds",
             body: [
-              "Models trained on glossy beauty photography default to symmetrical twenty-something fashion models staring straight into the camera. To get human authenticity, specify age range, natural imperfections, and an active gaze direction ('looking slightly off-camera toward the window', 'glancing down at the workbench').",
-              "Also keep crowd sizes realistic: if a scene has distant people, add 'soft background passerby motion' or 'no readable faces' so the model doesn't try—and fail—to draw 40 tiny crisp faces.",
+              "Unprompted portraits collapse into one narrow stereotype: twenty-something symmetrical model staring blankly dead-center. Breaking that mold takes just three small specifics: realistic age ('in her sixties', 'late forties'), one grounded personal feature ('silver braids', 'amber tortoiseshell spectacles', 'weathered hands'), and an active gaze ('looking down at the ledger', 'glancing slightly off-camera toward the window').",
+              "When photographing busy streets or cafés, never leave dozens of midground faces sharp—models waste capacity drawing tiny distorted eyes. Adding 'shallow depth of field, gentle motion blur on distant passersby, no readable faces' mimics authentic street photography and keeps focus razor-sharp on your hero.",
             ],
           },
           {
-            heading: "Solving hands and physical interaction",
+            heading: "Hands & legible typography playbook",
             body: [
-              "Hands fail when prompts leave them ambiguous or ask for awkward geometry (playing intricate chords while holding two objects). Give hands clear, common poses anchored to a simple prop: 'resting hands on a wooden table', 'holding a clear umbrella handle', 'fingers shaping clay on a wheel'.",
+              "Hands and text used to be AI's biggest tell; on modern models (GPT Image, Imagen, FLUX, Grok Imagine 2.0, Midjourney V8.2) both work cleanly when you follow clear physical rules:",
             ],
-          },
-          {
-            heading: "Rendering legible typography cleanly",
-            body: [
-              "Modern models (GPT Image, Google Imagen/Gemini, Grok Imagine 2.0, Midjourney V8.2) can render clean English text when prompted methodically:",
-            ],
-            bullets: [
-              "Put the exact wording in quotes: a hand-painted wooden café sign reading \"OPEN DAILY\".",
-              "Keep it short—1 to 5 words render reliably; paragraphs still degrade.",
-              "Specify the physical typography material ('embossed gold serif lettering on navy linen', 'weathered neon tube sign', 'chalkboard hand lettering').",
-              "If you DON'T want text on books, storefronts, or posters, explicitly add 'no text, no readable signs' as a guardrail.",
-            ],
+            table: {
+              headers: ["Hard Subject", "Why It Fails", "Reliable Pro Fix"],
+              rows: [
+                ["Hands & fingers", "Ambiguous floating gestures or intertwined fingers between two people", "Anchor hands to one simple prop ('holding a ceramic cup with both hands', 'one hand resting on a wooden rail')."],
+                ["Short signage / titles", "Unquoted vague descriptions ('a sign with the shop name')", "Quote 1–4 exact words + lettering material: painted green wooden sign reading \"HEARTH BAKERY\" in cream serif letters."],
+                ["Long dense menus / body copy", "Small 40-word paragraphs still warp letterforms", "Generate clean negative space ('blank chalkboard', 'open sky third') and typeset body copy cleanly in Figma/Photoshop."],
+                ["Unwanted garbled background text", "Books, storefronts, and posters spawn pseudo-letters automatically", "Add targeted guardrail: 'no readable text, no logos, no watermarks'."],
+              ],
+            },
           },
         ],
         activity: {
           type: "fix",
-          title: "Troubleshoot Garbled Sign Text",
-          prompt: "You prompted 'a cozy bakery storefront with a sign showing the shop name, menu items, hours, and phone number' and got illegible alien gibberish. How do you fix it?",
+          title: "Fix Garbled Storefront Signage & Crowd Faces",
+          prompt: "You prompted 'a busy historic bakery street with a detailed window menu listing 12 pastries and prices, sharp focus on all 30 shoppers'. The menu turned into gibberish and background shoppers have melted faces. What is the strongest fix?",
           options: [
             {
-              text: "Quote one short sign string and specify its lettering style: 'a painted green wooden storefront sign reading \"HEARTH BAKERY\" in clean cream serif letters, no other text'.",
+              text: "Quote ONE short storefront sign + name its material, and soften background crowds optically: 'Street-level 35mm photo of a historic bakery facade with a painted navy wood sign reading \"HEARTH BAKERY\" in clean gold serif letters, warm loaves glowing inside glass, shallow depth of field with soft passerby motion and no readable background faces, no other text.'",
               correct: true,
-              explain: "Exact! Quoting 1–3 words, naming the physical sign medium, and suppressing extra miniature text gives crisp, reliable typography.",
+              explain: "Exact! Short quoted signage + physical lettering material + optical background blur solves both typography and crowd-face distortion in one clean pass.",
             },
             {
-              text: "Add 'perfect English spelling, zero typos, ultra sharp font' without specifying what the sign says.",
+              text: "Type all 12 pastries, descriptions, and prices inside the prompt and add 'ultra sharp 8K focus front to back'.",
               correct: false,
-              explain: "If you don't tell the model the exact quoted words, it still has to invent fake text.",
+              explain: "Dense small text still garbles, and front-to-back sharp focus forces the model to render dozens of tiny distorted background faces.",
             },
             {
-              text: "Type out a full 40-word menu with 12 prices inside the prompt.",
+              text: "Add 'perfect English spelling and realistic human faces' without changing the scene complexity.",
               correct: false,
-              explain: "Long dense blocks of small text still break down in image generators; keep rendered copy short and add fine body text in a design tool afterward.",
+              explain: "Meta-instructions like 'perfect spelling' don't tell the model what letters to draw or solve crowd resolution limits.",
             },
           ],
         },
@@ -319,7 +338,7 @@ export const courses34 = [
   },
 
   /* ===================================================================== */
-  /* COURSE 4: AI VIDEO PROMPTING & MOTION DIRECTION                       */
+  /* STAGE 4: AI VIDEO PROMPTING & MOTION DIRECTION                        */
   /* ===================================================================== */
   {
     slug: "video-prompting-fundamentals",
@@ -328,99 +347,117 @@ export const courses34 = [
     levelLabel: "Intermediate",
     roleAccent: "motion",
     title: "AI Video Prompting & Motion Direction",
-    tagline: "Direct time, camera movement, physics, and sound like a film director.",
+    tagline: "Direct camera paths, physical timing, focus pulls, and native sound like a filmmaker.",
     description:
-      "Video prompting is a distinct craft from still imagery. Synthesizing Google's Veo Prompt Guide, Runway's Gen-3/Gen-4 guides, xAI's Grok Imagine Video docs, and real PromptShare video plates, this course teaches you how to turn static ideas into smooth, physically believable cinema.",
+      "Video prompting is cinematography over time. Synthesizing Google's Vertex AI Veo guide, Runway's Gen-3/Gen-4 prompting guides, xAI's Grok Imagine Video docs, and real 60fps PromptShare video plates, this course gives you complete mastery over single-shot structure, camera language, primary/secondary physics, rack focus, and native-audio soundscapes.",
     outcomes: [
-      "Structure every 5–10 second clip around one continuous shot and one clear physical beat.",
-      "Direct purposeful camera moves (dolly, tracking, crane, orbit, locked-off) without motion conflicts.",
-      "Layer primary subject action with subtle environmental motion that sells realism.",
-      "Control pacing, physical plausibility, and native ambient/dialogue audio cues.",
+      "Build every 5–10s clip around a clean single-shot, single-beat filmmaking formula.",
+      "Command all 8 essential camera moves and speed qualifiers without conflicting trajectories.",
+      "Combine restrained primary subject motion with rich directional secondary physics (wind, water, steam, rain).",
+      "Direct physical weight, rack focus depth transitions, and 3-layer native-audio soundscapes cleanly.",
     ],
     modules: [
       {
         slug: "thinking-in-shots-not-scripts",
-        title: "One shot, one clear beat: the golden rule of AI video",
-        summary: "Why directors think in 5-to-8-second camera shots—and the 4-part formula that keeps clips coherent from first frame to last.",
-        minutes: 9,
+        title: "One shot, one beat: the 4-part AI video shot formula",
+        summary: "Why filmmakers write camera shots instead of screenplays—and how to structure start state → smooth motion → settle.",
+        minutes: 10,
         plateId: "seed_video_portraits_potter_window",
         sources: ["google-veo-guide", "runway-prompting", "xai-docs", "google-gemini-video"],
         keyTakeaways: [
-          "Every video generation is a single continuous camera shot lasting ~5–10 seconds, not a multi-cut scene.",
-          "Use the 4-part Video Shot Formula: [Camera Move & Framing] + [Subject & Action] + [Place & Light] + [Secondary Motion / Pacing].",
-          "Describe a clean beginning state and one smooth evolution ('looks up from the wheel and smiles faintly').",
+          "Every video generation is ONE continuous 5–10 second camera shot, never a multi-cut scene.",
+          "Use the 4-Part Video Formula: [Camera Move & Scale] + [Subject & Single Action] + [Place & Motivated Light] + [Secondary Motion & Pacing].",
+          "Describe a grounded starting pose and one continuous physical evolution—avoid time-skip words like 'then suddenly' or 'cuts to'.",
         ],
         sections: [
           {
-            heading: "The 4-part video shot formula",
+            heading: "Anatomy of a clean 6-second video shot",
             body: [
-              "Across Google's Veo prompt guide and Runway's official prompting framework, the cleanest video prompts share one simple anatomy: Camera movement + Subject action + Setting & light + Environmental physics.",
-              "Study the Potter by the Window plate above (Grok Imagine Video 1.5). It never tries to show the potter mixing clay, throwing a vase, firing a kiln, and selling it. Instead, it commits to ONE quiet cinematic beat: a gentle slow push-in as a woman in her sixties looks up from her wheel toward soft window light.",
+              "Across Google's Veo Prompt Guide and Runway's filmmaking documentation, successful AI clips share one disciplined blueprint: establish the camera trajectory first, anchor one subject performing one clear physical beat, place them inside motivated lighting, and layer subtle environmental motion.",
+              "Inspect the Potter by the Window plate above (Grok Imagine Video 1.5). It never tries to narrate an entire afternoon of pottery. It commits to one calm, evocative beat: a gentle slow push-in as a silver-braided woman looks up from shaping wet clay toward soft window light.",
             ],
-            callout: {
-              type: "example",
-              text: "[Camera] Gentle cinematic slow push-in\n[Subject + Action] on a woman in her sixties with silver braids, she looks up from shaping wet clay on a wheel\n[Place + Light] beside a sunlit workshop window\n[Secondary Motion] fine dust motes drifting slowly through the sunbeam.",
-            },
+            evolution: [
+              {
+                tier: "Weak",
+                prompt: "A potter makes a vase, puts it in a kiln, then opens a shop and sells it to a happy customer, cinematic video",
+                note: "Compresses 4 separate scenes and hours of time into 6 seconds—guaranteeing chaotic morphing.",
+              },
+              {
+                tier: "Better",
+                prompt: "Slow push-in on an older woman shaping clay on a pottery wheel beside a sunny window",
+                note: "Locks onto one continuous camera move and one single beat.",
+              },
+              {
+                tier: "Expert",
+                prompt: "Gentle cinematic slow push-in on a woman in her sixties with silver braids shaping wet terracotta clay on a spinning wheel beside a tall dusty workshop window; she pauses slightly and glances up toward the soft afternoon sunbeam as fine clay dust motes drift slowly through the air, natural quiet workshop ambience, no background music.",
+                note: "Complete 4-part shot: smooth camera speed, restrained micro-action, motivated light, floating secondary particles, and grounded sound.",
+              },
+            ],
           },
           {
-            heading: "Start state → motion → settle",
+            heading: "Start state → continuous evolution",
             body: [
-              "Because video models predict continuous trajectories, giving a clear visual anchor for where the subject starts and what single motion unfolds across the clip prevents sudden jumps. Avoid vague time-skip verbs ('suddenly transforms', 'later that night', 'cuts to').",
+              "Think in continuous present-tense verbs ('glides', 'ripples', 'drifts', 'lifts', 'turns slowly'). Present participles tell space-time attention that motion unfolds steadily across every frame rather than snapping abruptly at second 3.",
             ],
           },
         ],
         activity: {
           type: "classify",
-          title: "Dissect a Real PromptShare Video Shot",
-          instruction: "Classify each phrase from a cinematic video shot into its functional role.",
+          title: "Dissect a PromptShare Cinematic Video Shot",
+          instruction: "Classify each phrase from a library ladder video prompt into its functional role.",
           items: [
-            { phrase: "Slow crane down from tall shelves", role: "camera", explain: "Defines the continuous Camera movement path across the shot." },
-            { phrase: "a reader on a rolling ladder turns a page", role: "motion", explain: "The primary Subject Action / Motion unfolding during the clip." },
-            { phrase: "quiet wooden library", role: "setting", explain: "Grounds the architectural Place and acoustic mood." },
-            { phrase: "warm brass reading lamps", role: "light", explain: "Provides motivated warm practical Lighting against dark shelves." },
-            { phrase: "dust motes floating in golden beams", role: "detail", explain: "Subtle secondary atmospheric Detail that makes the slow camera glide feel three-dimensional." },
+            { phrase: "Slow crane down from tall wooden shelves", role: "camera", explain: "Establishes ONE vertical Camera trajectory and gentle speed." },
+            { phrase: "a reader on a rolling ladder turns a yellowed page", role: "motion", explain: "The single restrained Primary Motion beat unfolding during the shot." },
+            { phrase: "quiet wood-paneled library", role: "setting", explain: "Anchors the architectural Place and acoustic space." },
+            { phrase: "warm brass reading lamps", role: "light", explain: "Motivated warm practical Lighting against deep mahogany shadows." },
+            { phrase: "fine dust motes drifting in amber beams", role: "detail", explain: "Secondary atmospheric Detail selling 3D parallax as the crane descends." },
           ],
         },
       },
       {
         slug: "camera-movement-language",
-        title: "Directing the camera: dolly, tracking, crane, orbit, and locked-off",
-        summary: "Learn real cinematography camera moves—and why combining two conflicting moves ruins clips.",
-        minutes: 10,
+        title: "Directing the camera: all 8 cinema moves & speed control",
+        summary: "Master exact cinematography movement terminology—and learn why pairing speed qualifiers prevents blurry whip-pans.",
+        minutes: 11,
         plateId: "seed_video_portraits_violinist_backstage",
         sources: ["google-veo-guide", "runway-prompting", "xai-docs"],
         keyTakeaways: [
-          "Specify ONE clear camera trajectory per clip ('slow dolly push-in', 'lateral tracking shot', 'slow descending aerial', 'locked-off tripod').",
-          "A locked-off static camera is often the strongest choice when the subject or weather provides rich internal movement.",
-          "Include speed modifiers ('gentle', 'slow', 'steady')—without them, video models often whip the camera too fast and blur details.",
+          "Use exact cinematography verbs (locked-off, dolly push-in, pull-back, lateral track, crane, pan, tilt, orbit)—never vague 'camera moves around'.",
+          "Always qualify speed ('gentle', 'slow', 'steady', 'unhurried') to minimize motion blur and geometric distortion.",
+          "Never combine two incompatible camera trajectories in one prompt.",
+          "A locked-off static camera is often the highest-fidelity choice when weather, firelight, or cloth already animates the frame.",
         ],
         sections: [
           {
-            heading: "The 7 camera moves every video pro uses",
+            heading: "The 8 essential AI video camera moves",
             body: [
-              "Video models were trained on film clips annotated with standard cinematography terminology. Using exact camera terms gives dramatically smoother motion than saying 'camera moves around nicely':",
+              "Every modern video model understands real cinema camera verbs because film datasets are tagged with them. Keep this reference table handy:",
             ],
-            bullets: [
-              "Locked-off / static tripod — Camera stays completely still; ideal for portraits, rain, firelight, and calm contemplation.",
-              "Slow push-in (dolly in) — Camera glides forward toward the subject; builds intimacy or tension.",
-              "Slow pull-back (dolly out) — Camera retreats to reveal the wider world around a subject.",
-              "Lateral tracking / trucking — Camera moves sideways parallel to a walking subject, train, or street.",
-              "Crane up / crane down — Vertical sweep from high shelves down to a person (see Reader on the Library Ladder) or rising over a skyline.",
-              "Orbit / arc — Camera circles smoothly around a focal subject (see Violinist Backstage: 'over-the-shoulder shot that slowly circles to the front').",
-              "Handheld documentary — Subtle organic micro-shake for grounded street realism.",
-            ],
+            table: {
+              headers: ["Camera Move", "Physical Path", "Best Narrative Effect", "Example Phrasing"],
+              rows: [
+                ["Locked-off / Static", "Zero camera movement (tripod)", "Maximum sharpness, calm contemplation, lets weather/subject shine", "locked-off static overhead frame"],
+                ["Slow Push-in (Dolly In)", "Camera glides smoothly forward", "Builds intimacy, focus, or quiet tension", "gentle cinematic slow push-in toward the subject"],
+                ["Slow Pull-back (Dolly Out)", "Camera retreats backward", "Reveals wider scale, isolation, or surprise context", "slow steady pull-back revealing the vast misty valley"],
+                ["Lateral Tracking / Truck", "Camera slides sideways parallel to subject", "Follows walking, cycling, trains, or layered parallax", "smooth eye-level lateral tracking shot beside the tram"],
+                ["Crane Up / Crane Down", "Vertical lift or descent", "Connects grand architecture to a human moment (Library Ladder)", "slow crane down from tall shelves to the reader"],
+                ["Orbit / Arc", "Camera circles around focal subject", "Heroic 3D reveal (Violinist Backstage)", "slow over-the-shoulder arc circling gently to the front"],
+                ["Pan / Tilt", "Fixed tripod rotating left/right or up/down", "Surveying horizons or tall towers without moving base", "slow steady upward tilt along rain-slicked neon tower"],
+                ["Subtle Handheld", "Organic gentle micro-breath", "Grounded documentary street realism", "subtle naturalistic handheld 35mm documentary camera"],
+              ],
+            },
           },
           {
-            heading: "Never mix contradictory camera instructions",
+            heading: "Avoiding the #1 camera bug: trajectory collision",
             body: [
-              "One of the most frequent video prompting bugs is asking for two incompatible moves ('locked-off tripod static shot with sweeping aerial drone orbit'). When you give conflicting motion vectors, the video warps or jitters. Pick ONE camera verb and qualify its speed ('slow', 'gentle', 'steady').",
+              "Never write 'static locked-off camera with sweeping aerial orbit' or 'fast zoom in while pulling back'. Contradictory motion vectors tear the 3D scene apart, causing rubbery horizon warping. Choose ONE trajectory, ONE direction, and ONE calm speed modifier.",
             ],
           },
         ],
         activity: {
           type: "builder",
           title: "Interactive Video Director's Slate",
-          instruction: "Assemble a conflict-free cinematic video prompt by choosing Framing, Camera Move, Subject Action, Lighting, and Pacing.",
+          instruction: "Build a conflict-free cinematic video prompt by choosing one coherent option per cinematography track.",
           slots: [
             {
               label: "Shot Scale",
@@ -428,28 +465,28 @@ export const courses34 = [
               options: ["Wide establishing shot", "Medium eye-level shot", "Top-down macro view", "Low-angle portrait"],
             },
             {
-              label: "Camera Movement",
+              label: "Single Camera Trajectory",
               role: "motion",
-              options: ["locked-off static frame", "gentle slow push-in", "smooth lateral tracking shot", "slow 90-degree orbit"],
+              options: ["locked-off static frame", "gentle slow push-in", "smooth lateral tracking shot", "slow 90-degree arc orbit"],
             },
             {
-              label: "Subject & Primary Beat",
+              label: "Subject & Single Action Beat",
               role: "subject",
               options: [
-                "a fisherwoman steadies an oar in a wooden skiff",
-                "a tea master pours steaming matcha into a ceramic bowl",
-                "mechanical chrome koi glide silently under dark water",
-                "a traveler gazes out a night commuter train window",
+                "a fisherwoman steadies a wooden oar in a misty skiff",
+                "a tea master whisks steaming matcha inside a quiet tatami room",
+                "mirror-chrome mechanical koi glide silently across dark stone water",
+                "a commuter watches passing city reflections through a night train window",
               ],
             },
             {
-              label: "Light & Atmosphere",
+              label: "Motivated Light & Air",
               role: "light",
               options: [
-                "soft morning lake mist at dawn",
-                "warm paper-lantern indoor light",
-                "cool blue hour city neon reflections",
-                "golden-hour low sun backlight",
+                "cool morning mist breaking at pale dawn",
+                "warm amber paper-lantern glow against soft shadows",
+                "deep blue-hour twilight with wet neon reflections",
+                "golden-hour low sun backlighting drifting dust motes",
               ],
             },
           ],
@@ -457,177 +494,170 @@ export const courses34 = [
       },
       {
         slug: "subject-and-environmental-motion",
-        title: "Primary vs. secondary motion: making frames feel alive",
-        summary: "Why tiny physical movements—wind in a scarf, steam rising, ripples on water—sell realism better than frantic action.",
-        minutes: 9,
+        title: "Primary vs. secondary motion: making shots breathe naturally",
+        summary: "Why restrained human motion paired with rich environmental physics (wind, water, steam, rain) beats frantic action every time.",
+        minutes: 10,
         plateId: "seed_video_portraits_desert_wind_scarf",
         sources: ["google-veo-guide", "runway-prompting", "xai-docs"],
         keyTakeaways: [
-          "Separate Primary Motion (what the main subject does) from Secondary Motion (wind, cloth, hair, water, rain, steam, light flicker).",
-          "Restrained primary motion + rich secondary motion delivers the highest visual fidelity and lowest morphing risk.",
-          "Anchor secondary motion to a real cause ('desert wind lifting a linen scarf', 'raindrops rippling across a clear umbrella').",
+          "Primary Motion = what your hero does; Secondary Motion = how air, cloth, hair, water, rain, steam, or shadows react.",
+          "Restrained primary motion keeps faces and hands rock-solid while rich secondary physics delivers unmistakable cinematic realism.",
+          "Give secondary motion a clear physical cause and direction ('desert wind rippling a crimson scarf steadily left to right').",
         ],
         sections: [
           {
-            heading: "Why subtle motion looks more cinematic than chaos",
+            heading: "The secret behind PromptShare's most lifelike video plates",
             body: [
-              "Newcomers often prompt explosive stunts—martial arts fights, juggling, fast parkour—and get rubbery limbs and flickering artifacts. Experienced AI video directors know a cinematography secret: controlled primary motion paired with lush environmental secondary motion looks indistinguishable from real cinema.",
-              "Look at PromptShare's Scarf in the Desert Wind and Under a Clear Umbrella plates. In both clips, the human subject stays composed while wind, sand grains, or falling raindrops carry continuous, natural physics across the frame.",
+              "Compare two video prompts: Prompt A asks for a complex kung-fu fight with spinning kicks; Prompt B (Scarf in the Desert Wind above) keeps a woman standing poised on a red dune as warm golden wind lifts her crimson scarf and sweeps fine sand grains across the ridge. Prompt A invites limb morphing and flicker; Prompt B looks like an A24 feature film shot on 65mm.",
+              "Secondary motion works because wind, smoke, rain, ripples, and drifting shadows follow continuous fluid patterns that space-time transformers render extraordinarily well.",
             ],
             bullets: [
-              "Cloth & hair: 'linen scarf fluttering steadily in desert wind', 'stray hairs lifting gently in harbor breeze'.",
-              "Water & weather: 'raindrops sliding down clear umbrella plastic', 'gentle ripples widening across dark harbor water'.",
-              "Air & light: 'steam curling upward from a fresh cup of tea', 'passing city lights gliding across train window glass'.",
+              "Fabric & hair: 'woven linen scarf rippling steadily in coastal wind', 'loose stray hairs lifting gently across her cheek'.",
+              "Fluids & weather: 'raindrops beading and rolling down clear umbrella canopy', 'gentle wakes widening across glassy dark water'.",
+              "Heat & particles: 'delicate steam curling upward from hot tea', 'sparks and chalk dust drifting slowly downward', 'passing headlights sweeping across train window glass'.",
             ],
           },
           {
-            heading: "Giving motion a clear direction",
+            heading: "Locking motion direction",
             body: [
-              "Adding directional cues ('drifting left to right', 'rising gently', 'rippling outward') helps space-time attention stay locked to one coherent vector instead of oscillating back and forth.",
+              "Without a directional cue, wind or waves sometimes slosh indecisively back and forth. Adding a subtle directional anchor ('drifting left to right', 'rising gently', 'rippling outward from the oar') aligns every moving particle along one coherent vector.",
             ],
           },
         ],
         activity: {
           type: "upgrade",
-          title: "Layer Primary & Secondary Motion",
-          basePrompt: "A woman standing in the desert at sunset",
+          title: "Motion Layering Lab: Add Living Physics to a Static Desert Frame",
+          basePrompt: "A woman standing on a desert sand dune at sunset",
           steps: [
             {
-              label: "Set low-angle framing & slow-motion speed",
+              label: "Set low-angle framing & slow-motion timing",
               role: "camera",
               phrase: "Low-angle slow-motion portrait",
-              explain: "Gives heroic composition and tells the video model to render graceful fluid timing.",
+              explain: "Gives heroic composition and fluid high-frame-rate timing.",
             },
             {
               label: "Add restrained primary subject motion",
               role: "subject",
-              phrase: "a woman in her twenties slowly turns her face toward the horizon",
-              explain: "One smooth, physically simple human action minimizes facial distortion.",
+              phrase: "a woman in her twenties slowly turns her gaze toward the horizon",
+              explain: "Simple, natural facial motion keeps likeness rock-solid.",
             },
             {
-              label: "Layer vivid secondary wind physics",
+              label: "Layer directional secondary wind physics",
               role: "motion",
-              phrase: "her crimson woven scarf ripples steadily across frame in the warm wind, fine sand grains skimming dune crests",
-              explain: "Continuous cloth and particle motion sells high-budget cinema realism.",
+              phrase: "her crimson woven scarf ripples steadily left to right in the warm wind while fine sand grains skim across dune crests",
+              explain: "Continuous directional cloth and sand physics makes every second feel alive.",
             },
             {
-              label: "Motivate warm golden backlight",
+              label: "Motivate golden rim backlight",
               role: "light",
-              phrase: "golden-hour sun backlighting the translucent fabric edge",
-              explain: "Rim light makes the moving fabric and airborne sand glow.",
+              phrase: "low golden-hour sun backlighting translucent fabric edges",
+              explain: "Rim light makes the moving scarf and airborne sand particles glow vividly.",
             },
           ],
         },
       },
       {
-        slug: "pacing-physics-and-time",
-        title: "Controlling speed, slow motion, and physical plausibility",
-        summary: "How temporal cues ('slow motion', 'unhurried', 'steady pace') prevent jitter, unnatural acceleration, and broken gravity.",
-        minutes: 8,
+        slug: "pacing-physics-and-rack-focus",
+        title: "Pacing, physical contact, gravity & rack-focus depth transitions",
+        summary: "Prevent weightless 'ice-skating' physics, stabilize fast action with slow-motion cues, and use optical rack focus to guide attention.",
+        minutes: 10,
         plateId: "seed_video_portraits_rain_umbrella_top",
         sources: ["google-veo-guide", "runway-prompting", "xai-docs", "dit"],
         keyTakeaways: [
-          "Explicitly pace the clip ('unhurried', 'slow-motion 120fps feel', 'steady calm rhythm') so the model doesn't rush movement.",
-          "Anchor objects to real physical weight and contact ('boots pressing into wet snow', 'heavy wooden oars displacing water').",
-          "Avoid asking for physics-breaking rapid collisions or instant transformations unless you want surreal morphing.",
+          "Calm speed qualifiers ('gentle', 'unhurried', 'slow-motion') shrink inter-frame displacement, yielding visibly sharper frames.",
+          "Sell gravity and mass by naming observable surface interactions: splashes, ripples, footprints, fabric tension, condensation.",
+          "Rack focus (shifting focus smoothly from a near object to a background subject) adds authentic cinema storytelling without destabilizing camera geometry.",
         ],
         sections: [
           {
-            heading: "Why pacing words stabilize video",
+            heading: "Eliminating weightless AI physics",
             body: [
-              "Many video models default to slightly hurried motion to 'prove' something is happening within 5 seconds. Adding deliberate pacing language—'slow, unhurried', 'gentle drift', 'smooth slow-motion'—gives each frame smaller inter-frame displacement, which directly reduces blur, flicker, and warping.",
+              "Nothing breaks immersion faster than a boat gliding over mirror-flat water with zero wake, or boots walking across snow leaving no tracks. Video models don't run a rigid-body game physics engine—they render *visual evidence* of physics when you name the point of contact:",
             ],
-            callout: {
-              type: "insight",
-              text: "Notice how PromptShare's cleanest video plates—Potter by the Window, Fisherwoman in the Morning Mist, Ice Station on Europa—almost all open with 'Gentle cinematic slow...' or 'Slow wide push...'. Calm pacing is a cheat code for visual sharpness.",
+            table: {
+              headers: ["Weightless Glitches", "Observable Contact Cue That Fixes It"],
+              rows: [
+                ["Boat sliding like glass over water", "wooden hull parting dark water with soft widening V-shaped ripples and oar splashes"],
+                ["Walking feet skating on pavement", "rain-soaked boots stepping steadily across glistening wet cobblestones, tiny puddle ripples"],
+                ["Rain falling 'in front of' objects without hitting them", "raindrops pattering, beading, and streaming off a clear plastic umbrella canopy"],
+                ["Chalk/smoke freezing unnaturally", "fine chalk cloud expanding outward on impact, then drifting softly downward in slow motion"],
+              ],
             },
           },
           {
-            heading: "Selling gravity, mass, and contact",
+            heading: "Directing attention with rack focus",
             body: [
-              "When AI video looks fake, it's usually because objects feel weightless—feet skate across pavement or boats glide without ripples. Adding one contact cue ('water ripples trailing the wooden hull', 'chalk powder hanging then drifting downward', 'raindrops beading and rolling off clear plastic') tells the model to enforce real-world physical coupling.",
+              "Instead of swinging the camera wildly to reveal a second subject, borrow a classic film-director technique: rack focus. Keep the camera locked-off or gliding slowly while shifting the focal plane from foreground to background: 'Starts in crisp focus on raindrops beading on a café window, then smoothly racks focus through the glass onto a quiet reader turning a page inside.' Because camera geometry stays calm, models execute rack focus with extraordinary elegance.",
             ],
           },
         ],
         activity: {
           type: "fix",
-          title: "Fix Unnatural Video Speed & Weightlessness",
-          prompt: "Your clip of a wooden rowboat crossing a foggy morning lake looks rushed, and the boat seems to slide over the water like ice without disturbing the surface. What is the best prompt adjustment?",
+          title: "Fix Weightless Boat Physics & Rushed Speed",
+          prompt: "Your 6-second clip of a wooden skiff crossing a foggy morning lake plays too frantically and the boat glides without disturbing the water. What is the strongest prompt rewrite?",
           options: [
             {
-              text: "Add explicit calm pacing and water-contact physics: 'Gentle slow drift beside a weathered wooden rowboat gliding across a misty lake at dawn, oars dipping steadily and leaving soft widening ripples across dark glassy water.'",
+              text: "'Gentle slow drift beside a weathered wooden skiff gliding calmly across a misty lake at dawn; wooden oars dip steadily into glassy dark water, leaving soft widening ripples trailing behind the hull.'",
               correct: true,
-              explain: "Yes! Slow pacing reduces abrupt motion, while naming oar contact and widening ripples anchors believable fluid physics.",
+              explain: "Spot on! Calm pacing stabilizes frame sharpness, while explicitly naming oar dips and trailing hull ripples locks believable water physics.",
             },
             {
-              text: "Add 'ultra realistic physics engine simulation' at the end of the prompt.",
+              text: "Add 'realistic fluid simulation engine, 100% accurate Newton gravity' at the end.",
               correct: false,
-              explain: "Video generators respond to visible physical phenomena (ripples, wake, splash, spray), not software labels like 'physics engine'.",
+              explain: "Video models respond to visible contact cues (ripples, splashes, wake), not engineering labels.",
             },
             {
-              text: "Tell the camera to zoom in and out rapidly to distract from the water.",
+              text: "Tell the camera to zoom in and out rapidly so viewers don't notice the flat water.",
               correct: false,
-              explain: "Rapid camera motion introduces extra blur and instability rather than fixing surface contact.",
+              explain: "Erratic zooming introduces blur and nausea without solving the missing water contact.",
             },
           ],
         },
       },
       {
         slug: "audio-and-soundscape-cues",
-        title: "Prompting sound, dialogue, and ambience in native-audio video",
-        summary: "Modern video models like Veo and Grok Imagine Video can generate synchronized sound. Learn how to direct audio cleanly.",
-        minutes: 9,
+        title: "Native-audio video: directing ambience, Foley & dialogue cleanly",
+        summary: "Modern video models like Veo and Grok Imagine Video generate synchronized audio. Learn the 3-layer sound formula.",
+        minutes: 10,
         plateId: "seed_video_cyberpunk_hologram_tea_ceremony",
         sources: ["google-veo-guide", "google-gemini-video", "xai-docs"],
         keyTakeaways: [
-          "Design video audio in 3 clean layers: Ambient Bed (room/weather tone), Specific Foley (key physical sound), and Optional Short Dialogue.",
-          "Keep spoken dialogue concise (under ~12–15 words per 6-second clip) so lip sync and cadence stay natural.",
-          "Explicitly specify 'no background music' when you want crisp diegetic sound realism.",
+          "Structure video audio in 3 deliberate layers: (1) Ambient Room/Weather Bed, (2) Visible Diegetic Foley, (3) Optional Short Spoken Dialogue.",
+          "Keep spoken lines concise (~8–14 words max for a 6–8s clip) and describe vocal delivery ('speaks softly', 'calm low voice').",
+          "Explicitly add 'no background music' whenever you want grounded acoustic realism instead of generic synth swells.",
         ],
         sections: [
           {
             heading: "The 3-layer soundscape formula",
             body: [
-              "Just as visual clutter wrecks an image, audio clutter wrecks a video clip. Google's Veo video prompting guide recommends describing sound with the same concrete discipline as visuals—naming the exact acoustic space and physical sounds visible on screen:",
+              "Google's official Veo prompting guide treats audio with the exact same discipline as camera and lighting. Never leave sound to chance when generating native-audio video—otherwise models default to generic cinematic trailer booms or muddy background chatter:",
             ],
-            bullets: [
-              "Ambient bed — Quiet background texture: 'soft steady rain on glass', 'distant harbor foghorn and lapping water', 'quiet tatami room ambience'.",
-              "Diegetic Foley — Sounds tied to visible actions: 'gentle bamboo whisk tapping ceramic bowl', 'soft footsteps on wet cobblestones', 'distant train rumble'.",
-              "Spoken dialogue (optional) — Put exact short words in quotes and describe vocal tone: 'She speaks softly: \"Wait until the fog clears.\"'",
-            ],
-            callout: {
-              type: "warning",
-              text: "Unless you actually want a movie trailer soundtrack, add 'no background music' or 'natural diegetic sound only'—many native-audio models otherwise inject generic synth swells.",
+            table: {
+              headers: ["Audio Layer", "Purpose", "Clean Prompt Examples"],
+              rows: [
+                ["1. Ambient Bed", "Sets the physical acoustic space and quiet floor", "quiet tatami room tone; gentle steady rain pattering on glass; distant harbor foghorn"],
+                ["2. Diegetic Foley", "Ties crisp sound directly to visible on-screen motion", "soft bamboo whisk tapping ceramic bowl; slow footsteps on wet gravel; turning yellowed pages"],
+                ["3. Concise Dialogue (optional)", "Natural lip-synced speech without rushed cadence", "She speaks quietly without raising her eyes: \"Wait until the mist lifts.\""],
+                ["4. Audio Guardrail", "Prevents unwanted music scores or crowd babble", "natural diegetic sound only, no background music, no narration"],
+              ],
             },
           },
           {
-            heading: "Matching acoustic mood to visual style",
+            heading: "Syncing acoustic restraint with visual tone",
             body: [
-              "Study the Tea Ceremony with a Hologram plate above: pairing minimalist quiet visuals with subtle ceramic clinks, soft pouring water, and a faint warm electronic hum sells futuristic serenity far better than loud sci-fi sound effects.",
+              "Look at the Tea Ceremony with a Hologram plate above. Pairing minimalist tatami visuals with soft pouring tea, gentle ceramic clinks, and the faintest warm electrical hum sells quiet futuristic awe far more convincingly than loud laser sound effects.",
             ],
           },
         ],
         activity: {
-          type: "fix",
-          title: "Fix Cluttered AI Video Audio",
-          prompt: "Your 6-second native-audio video of a quiet bookstore aisle came out with booming orchestral trailer music and garbled overlapping voices. How should you refine the audio section of the prompt?",
-          options: [
-            {
-              text: "Specify clean diegetic layers + music guardrail: 'Audio: quiet bookstore room tone, soft turning of paper pages, gentle rain against front glass, hushed distant footsteps, no background music.'",
-              correct: true,
-              explain: "Perfect. Naming the room tone, specific visible Foley sounds, and 'no background music' produces immersive, grounded audio.",
-            },
-            {
-              text: "Write 'add amazing cinematic movie sound effects and epic audio'.",
-              correct: false,
-              explain: "'Epic' and 'cinematic movie sound' are exactly what trigger unwanted trailer booms and generic scores.",
-            },
-            {
-              text: "Include a 50-word monologue for a background shopper to read during the 6-second clip.",
-              correct: false,
-              explain: "50 words cannot fit naturally into 6 seconds and causes rushed, garbled speech synthesis.",
-            },
-          ],
+          type: "write",
+          title: "Live Prompt Coach: Direct a Complete Audio-Visual Video Shot",
+          brief: "Write a complete 6-second native-audio video prompt for a quiet rain-soaked night train ride or harbor pier at dusk. Include Camera movement, Subject action, Place, motivated Light, secondary weather/motion Detail, AND clean diegetic audio with a 'no background music' guardrail.",
+          placeholder: "Gentle locked-off eye-level shot through a rain-streaked night train window...",
+          targetRoles: ["camera", "motion", "subject", "setting", "light", "detail", "guard"],
+          mode: "video",
+          reference: "Gentle locked-off eye-level shot through a rain-streaked commuter train window at night, a traveler in a charcoal wool coat gazes quietly outside as warm city lights glide slowly across dark glass, raindrops sliding down the pane; natural diegetic sound of steady rhythmic rail clatter and soft rain on glass, no background music.",
+          referenceWhy: "One calm static camera, subtle passing-light secondary motion, tactile rain-on-glass detail, and crisp two-layer diegetic audio with zero trailer music.",
         },
       },
     ],

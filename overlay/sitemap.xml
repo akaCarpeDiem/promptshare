@@ -1310,6 +1310,10 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://promptshare.co/learn/ai-visual-foundations/your-first-prompt/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://promptshare.co/learn/ai-visual-foundations/from-noise-to-pixels/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
@@ -1319,10 +1323,6 @@
   </url>
   <url>
     <loc>https://promptshare.co/learn/ai-visual-foundations/image-vs-video-models/</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://promptshare.co/learn/ai-visual-foundations/model-families-2026/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
@@ -1358,19 +1358,19 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://promptshare.co/learn/photography-lighting-style/composition-and-visual-grammar/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://promptshare.co/learn/photography-lighting-style/camera-angles-and-framing/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://promptshare.co/learn/photography-lighting-style/lighting-as-storytelling/</loc>
+    <loc>https://promptshare.co/learn/photography-lighting-style/lighting-and-color-direction/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://promptshare.co/learn/photography-lighting-style/atmosphere-and-weather/</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://promptshare.co/learn/photography-lighting-style/mediums-and-art-direction/</loc>
+    <loc>https://promptshare.co/learn/photography-lighting-style/atmosphere-mediums-and-craft/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
@@ -1394,7 +1394,7 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://promptshare.co/learn/video-prompting-fundamentals/pacing-physics-and-time/</loc>
+    <loc>https://promptshare.co/learn/video-prompting-fundamentals/pacing-physics-and-rack-focus/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
@@ -1423,6 +1423,54 @@
   </url>
   <url>
     <loc>https://promptshare.co/learn/advanced-control-workflows/structural-control-and-references/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/platform-and-open-weights/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/platform-and-open-weights/midjourney-deep-dive/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/platform-and-open-weights/grok-imagine-deep-dive/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/platform-and-open-weights/openai-gpt-image-and-sora/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/platform-and-open-weights/google-imagen-and-veo/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/platform-and-open-weights/open-weights-flux-loras-comfyui/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/post-production-and-pipelines/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/post-production-and-pipelines/upscaling-and-detail-recovery/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/post-production-and-pipelines/fixing-video-flicker-and-artifacts/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/post-production-and-pipelines/color-matching-and-editing-cuts/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/post-production-and-pipelines/sound-design-and-final-mix/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/post-production-and-pipelines/commercial-client-workflows/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
@@ -1470,7 +1518,19 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://promptshare.co/learn/quiz/platform-and-open-weights/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/quiz/post-production-and-pipelines/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://promptshare.co/learn/quiz/expert-prompt-craft/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://promptshare.co/learn/quiz/expert-capstone/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3NENPL8C1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3NENPL8C1E');
+</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059575347806121"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow" />
+    <title>Upscaling &amp; detail recovery without hallucinated artifacts · Finishing, Post-Production &amp; Client Pipelines — PromptShare Learn</title>
+    <meta name="description" content="Why naive 4× upscaling ruins faces and textures—and how to choose pixel upscalers vs. low-denoise latent refinement." />
+    <link rel="canonical" href="https://promptshare.co/learn/post-production-and-pipelines/upscaling-and-detail-recovery/" />
+    <meta name="theme-color" content="#0c0e12" />
+    <meta name="color-scheme" content="light dark" />
+    <script>try{var t=localStorage.getItem("ps-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PromptShare" />
+    <meta property="og:url" content="https://promptshare.co/learn/post-production-and-pipelines/upscaling-and-detail-recovery/" />
+    <meta property="og:title" content="Upscaling &amp; detail recovery without hallucinated artifacts · Finishing, Post-Production &amp; Client Pipelines — PromptShare Learn" />
+    <meta property="og:description" content="Why naive 4× upscaling ruins faces and textures—and how to choose pixel upscalers vs. low-denoise latent refinement." />
+    <meta property="og:image" content="https://promptshare.co/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Upscaling &amp; detail recovery without hallucinated artifacts · Finishing, Post-Production &amp; Client Pipelines — PromptShare Learn" />
+    <meta name="twitter:description" content="Why naive 4× upscaling ruins faces and textures—and how to choose pixel upscalers vs. low-denoise latent refinement." />
+    <meta name="twitter:image" content="https://promptshare.co/og.png" />
+    <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/data.js" />
+    <link rel="modulepreload" href="/app/ui.js" />
+    <link rel="modulepreload" href="/app/card.js" />
+    <link rel="modulepreload" href="/app/carousel.js" />
+    <link rel="modulepreload" href="/app/marks.js" />
+    <link rel="modulepreload" href="/app/roles.js" />
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Upscaling & detail recovery without hallucinated artifacts","description":"Why naive 4× upscaling ruins faces and textures—and how to choose pixel upscalers vs. low-denoise latent refinement.","url":"https://promptshare.co/learn/post-production-and-pipelines/upscaling-and-detail-recovery/","educationalLevel":"Expert","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Finishing, Post-Production & Client Pipelines","url":"https://promptshare.co/learn/post-production-and-pipelines/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+  </head>
+  <body data-shell="page" data-page="learn">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="PromptShare home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ps-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee9ff"/><stop offset="1" stop-color="#c4a6ff"/></linearGradient></defs><rect x="3.2" y="6.4" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M8.2 14.8h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M20.2 12.2 23.4 14.8 20.2 17.4" fill="none" stroke="#8ee9ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.4" y="24.8" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M30.6 33.2h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M27.8 30.6 24.6 33.2l3.2 2.6" fill="none" stroke="#c4a6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PromptShare</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/images/">Images</a>
+      <a href="/videos/">Videos</a>
+      <a href="/games/">Games</a>
+      <a href="/words/">Words</a>
+      <a href="/learn/">Learn</a>
+    </nav>
+    <div class="top-tools">
+      <form class="search" role="search" action="/search/" method="get">
+        <label class="sr" for="q">Search prompts</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search prompts" autocomplete="off" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <button type="button" class="icon-btn theme-btn" aria-label="Switch colour mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+    <div id="root"><main class="wrap l-main" id="main" data-role="detail">
+  <nav class="crumbs" aria-label="Where you are">
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/post-production-and-pipelines/">Finishing, Post-Production &amp; Client Pipelines</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Upscaling &amp; detail recovery without hallucinated artifacts</span>
+  </nav>
+
+  <div class="l-lesson-layout">
+    <aside class="l-sidebar">
+      <div class="l-sticky">
+        <a class="l-side-course l-role-txt" href="/learn/post-production-and-pipelines/">Stage 7 · Finishing, Post-Production &amp; Client Pipelines</a>
+        <ol class="l-side-nav" data-checklist>
+          <li class="l-side-item is-current" data-lesson-key="post-production-and-pipelines/upscaling-and-detail-recovery">
+            <a href="/learn/post-production-and-pipelines/upscaling-and-detail-recovery/" aria-current="page">
+              <span class="l-mini-dot num" data-step-num>1</span>
+              <span>Upscaling &amp; detail recovery without hallucinated artifacts</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="post-production-and-pipelines/fixing-video-flicker-and-artifacts">
+            <a href="/learn/post-production-and-pipelines/fixing-video-flicker-and-artifacts/" >
+              <span class="l-mini-dot num" data-step-num>2</span>
+              <span>Fixing video flicker, frame rates &amp; localized temporal glitches</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="post-production-and-pipelines/color-matching-and-editing-cuts">
+            <a href="/learn/post-production-and-pipelines/color-matching-and-editing-cuts/" >
+              <span class="l-mini-dot num" data-step-num>3</span>
+              <span>Color-matching &amp; cutting multiple AI clips into one cohesive film</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="post-production-and-pipelines/sound-design-and-final-mix">
+            <a href="/learn/post-production-and-pipelines/sound-design-and-final-mix/" >
+              <span class="l-mini-dot num" data-step-num>4</span>
+              <span>Sound design &amp; final audio mix: making AI video feel 10× more real</span>
+            </a>
+          </li><li class="l-side-item" data-lesson-key="post-production-and-pipelines/commercial-client-workflows">
+            <a href="/learn/post-production-and-pipelines/commercial-client-workflows/" >
+              <span class="l-mini-dot num" data-step-num>5</span>
+              <span>Commercial client workflows: briefs, versioning, disclosure &amp; delivery</span>
+            </a>
+          </li>
+        </ol>
+        <a class="l-side-quiz" href="/learn/quiz/post-production-and-pipelines/">Course quiz (8 Q) →</a>
+      </div>
+    </aside>
+
+    <article class="l-article">
+      <p class="l-eyebrow l-role-txt">Lesson 1 of 5 · Expert · 10 min read</p>
+      <h1 class="h1 l-article-h1">Upscaling &amp; detail recovery without hallucinated artifacts</h1>
+      <p class="lede">Why naive 4× upscaling ruins faces and textures—and how to choose pixel upscalers vs. low-denoise latent refinement.</p>
+
+      <section class="panel l-takeaways" aria-label="Key takeaways">
+        <p class="l-eyebrow l-role-txt">Key takeaways</p>
+        <ul><li>Pixel upscalers (ESRGAN / Lanczos / Topaz-style) enlarge cleanly without altering likeness, while diffusion/tiled upscalers invent crisp new micro-texture.</li><li>Denoise strength is the critical dial on diffusion upscaling: 0.15–0.30 sharpens real grain safely; above 0.45 starts mutating eyes, teeth, and lettering.</li><li>Always inspect upscales at 100% zoom on eyes, hands, text, and straight architectural lines before exporting.</li></ul>
+      </section>
+
+      <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
+    <div class="l-plate-top">
+      <span class="l-eyebrow">Gallery study plate · Image · Midjourney V8.2</span>
+      <a class="fine" href="/p/seed_portraits_q_amber_spectacles">Open full plate →</a>
+    </div>
+    <div class="l-plate-grid">
+      <a class="l-plate-media" href="/p/seed_portraits_q_amber_spectacles">
+        <img src="/media/thumbs/images/port-q-amber-spectacles.webp" alt="Amber spectacles" width="640" height="360" loading="lazy" decoding="async">
+        
+      </a>
+      <div class="l-plate-read">
+        <h3 class="h3">Amber spectacles</h3>
+        <p class="prompt"><span class="mk" data-role="camera">Editorial close-up portrait</span> of <span class="mk" data-role="subject">an adult with amber tortoiseshell spectacles and soft freckles</span>, <span class="mk" data-role="light">window light</span>, <span class="mk" data-role="style">beauty photography</span>, <span class="mk" data-role="guard">adults only</span></p>
+        <ul class="l-plate-notes"><li data-role="camera"><b>Camera &amp; framing:</b> <code class="mono">Editorial close-up portrait</code> — A tight crop from brow to chin.</li><li data-role="subject"><b>Subject:</b> <code class="mono">an adult with amber tortoiseshell spectacles and soft freckles</code> — The glasses are the feature. Their warm colour is the main colour in the frame.</li><li data-role="light"><b>Light &amp; weather:</b> <code class="mono">window light</code> — Soft daylight from the front and side.</li><li data-role="guard"><b>Guardrail:</b> <code class="mono">adults only</code> — States that the sitter is an adult.</li></ul>
+      </div>
+    </div>
+  </aside>
+
+      <div class="l-sections">
+        <section class="l-sec" id="s-0">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Pixel upscaling vs. diffusion (latent) upscaling</h2>
+          <p>Most image models output natively around 1024px–1536px on the long edge—plenty for web cards, too soft for 4K hero banners or large print posters. Knowing which upscaling method to reach for saves you from rubbery over-sharpened ruins:</p>
+          
+          <div class="l-table-wrap"><table class="l-table">
+    <thead><tr><th>Upscale Method</th><th>How It Works</th><th>Strengths</th><th>Danger Zone</th></tr></thead>
+    <tbody><tr><td class="l-td-lead">Pixel / GAN Upscaler (e.g., 4x-UltraSharp, Real-ESRGAN)</td><td>Predicts sharp pixel edges directly without re-running diffusion</td><td>100% faithful to faces, typography, logos, and exact linework; very fast</td><td>Can look slightly waxy/vectorized on soft film grain if over-applied</td></tr><tr><td class="l-td-lead">Low-Denoise Diffusion / Tiled Upscaler</td><td>Enlarges image, adds subtle noise (0.18–0.30), re-denoises in tiles</td><td>Recovers genuine woven fabric, stone pores, foliage, and fine hair strands</td><td>Denoise &gt; 0.45 hallucinates extra eyes, warped teeth, or seams between tiles</td></tr><tr><td class="l-td-lead">Hybrid Pro Pass (Best of Both)</td><td>2× clean pixel upscale → gentle 0.22 tiled diffusion polish → subtle film grain pass</td><td>Razor-sharp organic texture while keeping facial identity 100% locked</td><td>Requires checking tile overlap &amp; blending mask around typography</td></tr></tbody>
+  </table></div>
+          
+          
+        </section><section class="l-sec" id="s-1">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> The subtle film-grain finishing trick</h2>
+          <p>Even great upscales can look slightly too clinically smooth compared to real cinema cameras. Adding a whisper of fine monochromatic film grain (2–4% opacity) at final resolution ties slightly different micro-textures together and makes editorial stills feel authentically photographed.</p>
+          
+          
+          
+          
+        </section>
+      </div>
+
+      <section class="panel l-activity" id="activity">
+        <div class="l-act-head">
+          <p class="l-eyebrow l-role-txt">Interactive diagnostic lab · +25 XP</p>
+          <h2 class="h2">Rescue an Over-Hallucinated Diffusion Upscale</h2>
+        </div>
+        <div data-activity-host data-lesson-key="post-production-and-pipelines/upscaling-and-detail-recovery"></div>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Rescue an Over-Hallucinated Diffusion Upscale","prompt":"You ran a 4× tiled diffusion upscale at denoise strength `0.65` on a portrait wearing tortoiseshell glasses. The glasses frame warped into weird organic ridges and the eyes changed identity. How do you fix the upscale?","options":[{"text":"Drop diffusion upscale denoise strength to `0.20–0.28` (or use a clean 2× pixel upscaler first followed by a very light 0.20 detail pass) so original facial geometry and eyeglass frames remain locked.","correct":true,"explain":"Spot on! Denoise 0.65 lets the diffusion model redraw half the image from scratch. Keeping denoise at 0.20–0.28 enhances natural micro-texture while locking likeness and glasses geometry."},{"text":"Raise denoise strength to `0.95` so the model has full freedom to redraw better glasses.","correct":false,"explain":"0.95 practically ignores the original image and generates a brand-new person."},{"text":"Run a sharpening filter 6 times in a row until the ridges turn crisp.","correct":false,"explain":"Sharpening warped geometry just creates harsh glowing artifacts."}]}</script>
+      </section>
+
+      <section class="l-sources-box" id="sources">
+        <p class="l-eyebrow">Sources behind this lesson</p>
+        <ul>
+          <li><a href="https://docs.comfy.org/" target="_blank" rel="noopener">ComfyUI Official Documentation ↗</a> <span class="fine">— ComfyUI</span></li><li><a href="https://huggingface.co/docs/diffusers/index" target="_blank" rel="noopener">Hugging Face Diffusers Documentation ↗</a> <span class="fine">— Hugging Face</span></li><li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li>
+        </ul>
+      </section>
+
+      <section class="panel l-finish">
+        <div>
+          <h2 class="h3">Finished this lesson?</h2>
+          <p class="fine">Mark it complete to save your progress (+40 XP) in this browser.</p>
+        </div>
+        <div class="l-finish-actions">
+          <button type="button" class="btn btn-solid" data-complete-btn="post-production-and-pipelines/upscaling-and-detail-recovery">Mark lesson complete</button>
+          <a class="btn" href="/learn/post-production-and-pipelines/fixing-video-flicker-and-artifacts/">Next: Fixing video flicker, frame rates &amp; localized temporal glitches →</a>
+        </div>
+      </section>
+
+      <nav class="l-adj" aria-label="Adjacent lessons">
+        <span></span>
+        <a class="panel l-adj-card l-adj-right" href="/learn/post-production-and-pipelines/fixing-video-flicker-and-artifacts/"><span class="l-eyebrow">Next →</span><strong>Fixing video flicker, frame rates &amp; localized temporal glitches</strong></a>
+      </nav>
+    </article>
+
+    <aside class="l-toc" aria-label="On this page">
+      <div class="l-sticky">
+        <p class="l-eyebrow">On this page</p>
+        <ul>
+          <li><a href="#s-0">Pixel upscaling vs. diffusion (latent) upscaling</a></li><li><a href="#s-1">The subtle film-grain finishing trick</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main></div>
+    <noscript><p class="wrap fine" style="padding-block:16px">PromptShare needs JavaScript to draw the gallery. The <a href="/about/">About</a> page and the policy pages work without it.</p></noscript>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ps-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee9ff"/><stop offset="1" stop-color="#c4a6ff"/></linearGradient></defs><rect x="3.2" y="6.4" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M8.2 14.8h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M20.2 12.2 23.4 14.8 20.2 17.4" fill="none" stroke="#8ee9ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.4" y="24.8" width="28.4" height="16.8" rx="5.2" fill="#1c1e2c" stroke="url(#ps-mark)" stroke-width="1.7"/><path d="M30.6 33.2h9.2" fill="none" stroke="#f4f1ff" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/><path d="M27.8 30.6 24.6 33.2l3.2 2.6" fill="none" stroke="#c4a6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PromptShare</span></a>
+      <p>An educational gallery of AI-generated images, videos and games, each shown with the prompt that made it. Not a generator, not a model vendor, not a marketplace. Notes are PromptShare's interpretations, not professional advice.</p>
+    </div>
+    <nav aria-label="Browse">
+      <h2>Browse</h2>
+      <ul><li><a href="/images/">Images</a></li><li><a href="/videos/">Videos</a></li><li><a href="/games/">Games</a></li><li><a href="/words/">Words</a></li><li><a href="/learn/">Learn</a></li></ul>
+    </nav>
+    <nav aria-label="About">
+      <h2>About</h2>
+      <ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li></ul>
+    </nav>
+  </div>
+</footer>
+  </body>
+</html>

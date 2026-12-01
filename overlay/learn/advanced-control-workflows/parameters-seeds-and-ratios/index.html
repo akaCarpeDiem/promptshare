@@ -15,8 +15,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
-    <title>Aspect ratios, seeds, guidance scale (CFG), and stylization · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn</title>
-    <meta name="description" content="Understand the hidden knobs under the hood—so you compose for the frame and balance prompt strictness against polish." />
+    <title>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn</title>
+    <meta name="description" content="Understand the mathematical controls behind generation so you stop guessing and run real controlled experiments." />
     <link rel="canonical" href="https://promptshare.co/learn/advanced-control-workflows/parameters-seeds-and-ratios/" />
     <meta name="theme-color" content="#0c0e12" />
     <meta name="color-scheme" content="light dark" />
@@ -27,25 +27,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/advanced-control-workflows/parameters-seeds-and-ratios/" />
-    <meta property="og:title" content="Aspect ratios, seeds, guidance scale (CFG), and stylization · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
-    <meta property="og:description" content="Understand the hidden knobs under the hood—so you compose for the frame and balance prompt strictness against polish." />
+    <meta property="og:title" content="Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
+    <meta property="og:description" content="Understand the mathematical controls behind generation so you stop guessing and run real controlled experiments." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aspect ratios, seeds, guidance scale (CFG), and stylization · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
-    <meta name="twitter:description" content="Understand the hidden knobs under the hood—so you compose for the frame and balance prompt strictness against polish." />
+    <meta name="twitter:title" content="Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
+    <meta name="twitter:description" content="Understand the mathematical controls behind generation so you stop guessing and run real controlled experiments." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Aspect ratios, seeds, guidance scale (CFG), and stylization","description":"Understand the hidden knobs under the hood—so you compose for the frame and balance prompt strictness against polish.","url":"https://promptshare.co/learn/advanced-control-workflows/parameters-seeds-and-ratios/","educationalLevel":"Advanced","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Advanced Control, Consistency & Hybrid Workflows","url":"https://promptshare.co/learn/advanced-control-workflows/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Aspect ratios, seeds, Classifier-Free Guidance (CFG) & stylization","description":"Understand the mathematical controls behind generation so you stop guessing and run real controlled experiments.","url":"https://promptshare.co/learn/advanced-control-workflows/parameters-seeds-and-ratios/","educationalLevel":"Advanced","timeRequired":"PT11M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Control, Consistency & Hybrid Workflows","url":"https://promptshare.co/learn/advanced-control-workflows/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,53 +75,53 @@
 </header>
     <div id="root"><main class="wrap l-main" id="main" data-role="style">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/advanced-control-workflows/">Advanced Control, Consistency &amp; Hybrid Workflows</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Aspect ratios, seeds, guidance scale (CFG), and stylization</span>
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/advanced-control-workflows/">Control, Consistency &amp; Hybrid Workflows</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</span>
   </nav>
 
   <div class="l-lesson-layout">
     <aside class="l-sidebar">
       <div class="l-sticky">
-        <a class="l-side-course l-role-txt" href="/learn/advanced-control-workflows/">Stage 5 · Advanced Control, Consistency &amp; Hybrid Workflows</a>
+        <a class="l-side-course l-role-txt" href="/learn/advanced-control-workflows/">Stage 5 · Control, Consistency &amp; Hybrid Workflows</a>
         <ol class="l-side-nav" data-checklist>
           <li class="l-side-item" data-lesson-key="advanced-control-workflows/image-to-video-pipeline">
             <a href="/learn/advanced-control-workflows/image-to-video-pipeline/" >
               <span class="l-mini-dot num" data-step-num>1</span>
-              <span>Image-first video: why pros generate the keyframe before animating</span>
+              <span>Image-first video: why pros lock the keyframe before animating</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/character-and-style-consistency">
             <a href="/learn/advanced-control-workflows/character-and-style-consistency/" >
               <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Keeping characters, outfits, and worlds consistent across shots</span>
+              <span>Character, wardrobe &amp; world consistency across multiple shots</span>
             </a>
           </li><li class="l-side-item is-current" data-lesson-key="advanced-control-workflows/parameters-seeds-and-ratios">
             <a href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/" aria-current="page">
               <span class="l-mini-dot num" data-step-num>3</span>
-              <span>Aspect ratios, seeds, guidance scale (CFG), and stylization</span>
+              <span>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/editing-inpainting-and-extension">
             <a href="/learn/advanced-control-workflows/editing-inpainting-and-extension/" >
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Surgical fixes: inpainting, outpainting, and first/last frame bridging</span>
+              <span>Surgical fixes: inpainting, outpainting &amp; first/last frame bridging</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/structural-control-and-references">
             <a href="/learn/advanced-control-workflows/structural-control-and-references/" >
               <span class="l-mini-dot num" data-step-num>5</span>
-              <span>Depth maps, pose references, ControlNet, and layout control</span>
+              <span>Spatial conditioning: ControlNet (depth, edge, pose) &amp; IP-Adapter</span>
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/advanced-control-workflows/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/advanced-control-workflows/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
-      <p class="l-eyebrow l-role-txt">Lesson 3 of 5 · Advanced · 10 min read</p>
-      <h1 class="h1 l-article-h1">Aspect ratios, seeds, guidance scale (CFG), and stylization</h1>
-      <p class="lede">Understand the hidden knobs under the hood—so you compose for the frame and balance prompt strictness against polish.</p>
+      <p class="l-eyebrow l-role-txt">Lesson 3 of 5 · Advanced · 11 min read</p>
+      <h1 class="h1 l-article-h1">Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</h1>
+      <p class="lede">Understand the mathematical controls behind generation so you stop guessing and run real controlled experiments.</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>Aspect ratio changes composition—never generate a square 1:1 image and crop it to 16:9 cinema.</li><li>Classifier-Free Guidance (CFG) controls how tightly the model obeys your prompt versus staying natural; too low drifts off-topic, too high burns colors and contrast.</li><li>Seeds fix the starting noise pattern so you can run controlled A/B tests changing one single phrase at a time.</li></ul>
+        <ul><li>Aspect ratio dictates how the model composes negative space, horizon height, and eye lines—never generate 1:1 and crop to 16:9.</li><li>Classifier-Free Guidance (CFG) scales how strongly denoising obeys your text versus staying inside natural image statistics.</li><li>Too-low CFG drifts off-prompt; too-high CFG produces 'deep-fried' oversaturation, crispy halos, and crushed blacks.</li><li>Locking a random seed lets you run true scientific A/B tests changing one single phrase at a time.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
@@ -144,18 +144,27 @@
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Composing for aspect ratio</h2>
-          <p>A 16:9 widescreen frame invites sweeping horizontal motion, wide skylines, and two-person dialogue blocking. A 9:16 vertical frame favors towering architecture, tall waterfalls, and full-body portraits. Always pick the target aspect ratio BEFORE generating so the model arranges negative space, horizon lines, and eye lines for that exact canvas.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Composing intentionally for every aspect ratio</h2>
+          <p>Every aspect ratio creates a different visual stage:</p>
+          
+          <div class="l-table-wrap"><table class="l-table">
+    <thead><tr><th>Aspect Ratio</th><th>Best Visual Fit</th><th>Compositional Habit</th></tr></thead>
+    <tbody><tr><td class="l-td-lead">16:9 / 21:9 Widescreen</td><td>Cinema stills, landscapes, cityscapes, video plates, two-person scenes</td><td>Use horizontal leading lines, rule-of-thirds offsets, and sweeping environmental depth.</td></tr><tr><td class="l-td-lead">3:2 / 4:3 Editorial</td><td>Classic 35mm photography, magazine features, balanced portraits</td><td>Versatile all-rounder with natural documentary proportions.</td></tr><tr><td class="l-td-lead">1:1 Square</td><td>Icons, album covers, centered product/graphic design</td><td>Works well for strong geometric symmetry and tight focal objects.</td></tr><tr><td class="l-td-lead">4:5 / 2:3 Portrait</td><td>Editorial vertical portraits, book covers, tall doorways</td><td>Gives breathing room above the head and integrates wardrobe naturally.</td></tr><tr><td class="l-td-lead">9:16 Vertical</td><td>Mobile video, waterfalls, tall canyons, towering architecture</td><td>Stack vertical foreground-to-sky layers; avoid wide horizontal pan moves.</td></tr></tbody>
+  </table></div>
           
           
         </section><section class="l-sec" id="s-1">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Classifier-Free Guidance (CFG) and stylization</h2>
-          <p>Under the hood of diffusion models lies Classifier-Free Guidance (Ho &amp; Salimans, 2022). During denoising, the model predicts the image *with* your prompt and *without* your prompt, then pushes further in the prompt's direction multiplied by the guidance scale:</p>
-          <ul class="l-bullets"><li>Low guidance (or low --stylize) — Natural, subtle, restrained, faithful to literal wording (great for documentary realism).</li><li>Balanced guidance — Clean alignment with crisp lighting and coherent anatomy (best default for 90% of work).</li><li>Over-cranked guidance — 'Deep-fried' look: oversaturated neon edges, harsh clipped shadows, and brittle textures.</li></ul>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> How Classifier-Free Guidance (CFG) works under the hood</h2>
+          <p>Introduced by Ho &amp; Salimans (2022), Classifier-Free Guidance runs two noise predictions at each step: one conditioned on your prompt and one unconditioned (empty prompt). It then extrapolates along the difference vector multiplied by the guidance scale `w`.</p><p>At low guidance (`1.5–3.5` on modern flow-matching models like FLUX, or low `--stylize` in Midjourney), outputs stay restrained, photographic, and subtle. At excessive guidance (`12–20+` on older diffusion models), extrapolation overshoots realistic pixel bounds—burning saturation, creating harsh halo edges around silhouettes, and crushing shadows into muddy black.</p>
+          
+          
+          
           
         </section><section class="l-sec" id="s-2">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Using seeds for scientific prompt testing</h2>
-          <p>Remember Course 1: generation starts from random noise. A seed number locks that exact initial static grid. On models supporting seeds (Midjourney `--seed`, Imagen/FLUX/open diffusion APIs), locking the seed while swapping ONE phrase (`dusk` → `soft overcast`) shows you the exact isolated effect of that word.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">03</span> Scientific prompt iteration with fixed seeds</h2>
+          <p>Because denoising starts from a pseudo-random noise grid keyed by a `seed` integer, locking the seed holds initial layout nearly steady while you test ONE phrase change (`dusk` → `soft overcast`, or `35mm` → `85mm`). Whenever a platform exposes seed control, use it to prove whether a phrase actually helped.</p>
+          
+          
           
           
         </section>
@@ -163,17 +172,17 @@
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Parameter Troubleshooting</h2>
+          <p class="l-eyebrow l-role-txt">Interactive diagnostic lab · +25 XP</p>
+          <h2 class="h2">Diagnose Deep-Fried CFG Artifacts</h2>
         </div>
         <div data-activity-host data-lesson-key="advanced-control-workflows/parameters-seeds-and-ratios"></div>
-        <script type="application/json" data-activity-json>{"type":"fix","title":"Parameter Troubleshooting","prompt":"You cranked the guidance scale (CFG) to maximum trying to force a model to include every detail of your prompt, and now the image has crunchy oversaturated halos and harsh fried shadows. Why?","options":[{"text":"Excessive Classifier-Free Guidance overshoots the natural image distribution, creating contrast clipping and oversaturated color artifacts. Lower CFG back into the balanced zone and simplify the prompt.","correct":true,"explain":"Spot on! High CFG pushes denoising trajectories outside natural pixel statistics. Simplifying competing details + using moderate guidance gives far cleaner fidelity."},{"text":"The aspect ratio needs to be changed to 1:1 square.","correct":false,"explain":"Aspect ratio affects composition, not CFG oversaturation artifacts."},{"text":"The seed number was too small—picking a 9-digit seed fixes color clipping.","correct":false,"explain":"Seed numbers are just random-number initializers; larger numbers aren't higher quality."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Diagnose Deep-Fried CFG Artifacts","prompt":"You increased guidance scale (CFG) way above default because the model missed one minor background lamp in your prompt. Now the entire image has oversaturated neon skin, crunchy halo edges, and crushed black shadows. What happened and how do you fix it?","options":[{"text":"Over-cranked CFG extrapolated denoising beyond natural image distributions. Return CFG to the model's balanced sweet spot, simplify competing details, and move the lamp phrase closer to the front of the prompt.","correct":true,"explain":"Exact! Guidance scale cannot force an overcrowded prompt cleanly—balanced CFG plus clearer front-loaded phrasing gives both prompt obedience and natural tonal range."},{"text":"Switch aspect ratio from 16:9 to 1:1 square to repair color clipping.","correct":false,"explain":"Aspect ratio changes composition, not CFG oversaturation."},{"text":"Pick a much larger random seed number like 999999999.","correct":false,"explain":"Seed numbers are arbitrary random initializers—larger numbers do not reduce CFG clipping."}]}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
         <p class="l-eyebrow">Sources behind this lesson</p>
         <ul>
-          <li><a href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">Classifier-Free Diffusion Guidance ↗</a> <span class="fine">— Ho &amp; Salimans, 2022</span></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1" target="_blank" rel="noopener">Hugging Face Diffusion Models Course ↗</a> <span class="fine">— Hugging Face, 2024</span></li><li><a href="https://docs.midjourney.com/docs/parameter-list" target="_blank" rel="noopener">Midjourney Documentation: Parameter List ↗</a> <span class="fine">— Midjourney</span></li><li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide" target="_blank" rel="noopener">Vertex AI Imagen Image Generation Prompt Guide ↗</a> <span class="fine">— Google Cloud</span></li>
+          <li><a href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">Classifier-Free Diffusion Guidance ↗</a> <span class="fine">— Ho &amp; Salimans, 2022</span></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1" target="_blank" rel="noopener">Hugging Face Diffusion Models Course ↗</a> <span class="fine">— Hugging Face, 2024</span></li><li><a href="https://docs.midjourney.com/docs/parameter-list" target="_blank" rel="noopener">Midjourney Documentation: Parameter List ↗</a> <span class="fine">— Midjourney</span></li><li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide" target="_blank" rel="noopener">Vertex AI Imagen Image Generation Prompt Guide ↗</a> <span class="fine">— Google Cloud</span></li><li><a href="https://docs.bfl.ai/" target="_blank" rel="noopener">Black Forest Labs Documentation (FLUX Prompting &amp; Editing) ↗</a> <span class="fine">— Black Forest Labs</span></li>
         </ul>
       </section>
 
@@ -184,13 +193,13 @@
         </div>
         <div class="l-finish-actions">
           <button type="button" class="btn btn-solid" data-complete-btn="advanced-control-workflows/parameters-seeds-and-ratios">Mark lesson complete</button>
-          <a class="btn" href="/learn/advanced-control-workflows/editing-inpainting-and-extension/">Next: Surgical fixes: inpainting, outpainting, and first/last frame bridging →</a>
+          <a class="btn" href="/learn/advanced-control-workflows/editing-inpainting-and-extension/">Next: Surgical fixes: inpainting, outpainting &amp; first/last frame bridging →</a>
         </div>
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <a class="panel l-adj-card" href="/learn/advanced-control-workflows/character-and-style-consistency/"><span class="l-eyebrow">← Previous</span><strong>Keeping characters, outfits, and worlds consistent across shots</strong></a>
-        <a class="panel l-adj-card l-adj-right" href="/learn/advanced-control-workflows/editing-inpainting-and-extension/"><span class="l-eyebrow">Next →</span><strong>Surgical fixes: inpainting, outpainting, and first/last frame bridging</strong></a>
+        <a class="panel l-adj-card" href="/learn/advanced-control-workflows/character-and-style-consistency/"><span class="l-eyebrow">← Previous</span><strong>Character, wardrobe &amp; world consistency across multiple shots</strong></a>
+        <a class="panel l-adj-card l-adj-right" href="/learn/advanced-control-workflows/editing-inpainting-and-extension/"><span class="l-eyebrow">Next →</span><strong>Surgical fixes: inpainting, outpainting &amp; first/last frame bridging</strong></a>
       </nav>
     </article>
 
@@ -198,8 +207,8 @@
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">Composing for aspect ratio</a></li><li><a href="#s-1">Classifier-Free Guidance (CFG) and stylization</a></li><li><a href="#s-2">Using seeds for scientific prompt testing</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">Composing intentionally for every aspect ratio</a></li><li><a href="#s-1">How Classifier-Free Guidance (CFG) works under the hood</a></li><li><a href="#s-2">Scientific prompt iteration with fixed seeds</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

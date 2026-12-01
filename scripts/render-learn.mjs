@@ -1,12 +1,14 @@
 /**
- * Static HTML generator for PromptShare Learn (/learn/*).
- * Called by scripts/build-site.mjs so every course, lesson, quiz, and source
- * page renders cleanly into overlay/learn/ using PromptShare's exact design system.
+ * Static HTML generator for PromptShare Learn (/learn/*) — Deep-Dive Edition.
+ * Renders 8 courses, 40 lessons (with reference tables, Bad->Better->Expert prompt
+ * evolutions, embedded gallery plates, and 5 interactive lab types), 8 course quizzes,
+ * 1 Final Expert Capstone Exam, and the Sources bibliography page.
  */
 import {
   learnCourses,
   learnQuizzes,
   QUIZ_BY_SLUG,
+  capstoneExam,
   learnSources,
   SOURCE_KINDS,
   resolveSources,
@@ -14,6 +16,7 @@ import {
   TOTAL_LESSONS,
   TOTAL_MINUTES,
   TOTAL_QUIZZES,
+  TOTAL_QUESTIONS,
   usesForSource,
 } from "../content/learn/index.mjs";
 import { ROLES, ROLE } from "../overlay/app/roles.js";
@@ -70,6 +73,32 @@ function plateStudyHtml(plate, esc, thumbOf) {
   </aside>`;
 }
 
+function tableHtml(table, esc) {
+  if (!table || !table.headers?.length) return "";
+  return `<div class="l-table-wrap"><table class="l-table">
+    <thead><tr>${table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${(table.rows || []).map((row) => `<tr>${row.map((cell, ci) => `<td${ci === 0 ? ' class="l-td-lead"' : ""}>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+function evolutionHtml(evo, esc) {
+  if (!Array.isArray(evo) || !evo.length) return "";
+  return `<div class="l-evo" aria-label="Prompt evolution from weak to expert">
+    ${evo
+      .map(
+        (step) => `<div class="l-evo-card" data-tier="${esc(step.tier.toLowerCase())}">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">${esc(step.tier)}</span>
+        ${step.tier.toLowerCase() === "expert" ? `<button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>` : ""}
+      </div>
+      <p class="l-evo-prompt prompt">${esc(step.prompt)}</p>
+      <p class="l-evo-note fine">${esc(step.note)}</p>
+    </div>`,
+      )
+      .join("")}
+  </div>`;
+}
+
 function ldScript(obj) {
   return `\n    <script type="application/ld+json">${safeJson(obj)}</script>`;
 }
@@ -77,13 +106,14 @@ function ldScript(obj) {
 export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole }) {
   const createdUrls = [];
   const totalHours = (TOTAL_MINUTES / 60).toFixed(1).replace(/\.0$/, "");
+  const allQuizzes = [...learnQuizzes, ...(capstoneExam ? [capstoneExam] : [])];
 
   /* ------------------------------------------------------ 1. /learn/ Hub */
   const hubLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "PromptShare Learn — AI Image & Video Prompting Courses",
-    description: `${learnCourses.length} structured courses and ${TOTAL_LESSONS} interactive lessons from absolute beginner to expert in AI image and video prompting.`,
+    name: "PromptShare Learn — Complete AI Image & Video Prompting Masterclass",
+    description: `${learnCourses.length} deep-dive courses, ${TOTAL_LESSONS} lessons with interactive labs and a live prompt coach, and ${TOTAL_QUESTIONS} graded questions from Day-0 novice to expert.`,
     numberOfItems: learnCourses.length,
     itemListElement: learnCourses.map((c, i) => ({
       "@type": "ListItem",
@@ -112,18 +142,18 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
       path: "/learn/",
       bodyAttrs: ' data-page="learn"',
       title: "Learn AI Image & Video Prompting — PromptShare",
-      description: `${learnCourses.length} free courses, ${TOTAL_LESSONS} lessons with interactive labs, and ${TOTAL_QUIZZES} graded quizzes taking you from complete novice to expert in AI image and video prompting.`,
+      description: `${learnCourses.length} free deep-dive courses, ${TOTAL_LESSONS} lessons with interactive labs and live prompt coaching, and ${TOTAL_QUESTIONS} graded questions taking you from absolute novice to expert.`,
       extraHead: ldScript(hubLd),
       root: `<main class="wrap l-main" id="main">
   <section class="l-hero">
     <div class="l-hero-copy">
-      <p class="l-eyebrow">Learn · ${learnCourses.length} courses · ${TOTAL_LESSONS} lessons · ${TOTAL_QUIZZES} quizzes · Free</p>
-      <h1 class="display l-display">From curious novice to visual director.</h1>
-      <p class="lede">Structured, hands-on courses built to take you from zero to expert in generative AI image and video prompting. About ${totalHours} hours end to end—pairing real PromptShare plates with interactive labs, exercises, and graded quizzes.</p>
-      <p class="fine l-method-note">Compiled and synthesized from free public courses, official guides, and research by <strong>MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, and Hugging Face</strong>—removing duplicate overlap into one cohesive curriculum. <a href="/learn/sources/">See all ${learnSources.length} sources →</a></p>
+      <p class="l-eyebrow">Learn · ${learnCourses.length} courses · ${TOTAL_LESSONS} deep lessons · ${TOTAL_QUESTIONS} quiz questions · Free</p>
+      <h1 class="display l-display">From absolute novice to visual director.</h1>
+      <p class="lede">A complete, end-to-end masterclass in generative AI image and video prompting. About ${totalHours} hours from Day 0 to expert—combining real PromptShare plates, reference tables, Bad → Better → Expert walkthroughs, hands-on labs, a live prompt coach, and graded exams.</p>
+      <p class="fine l-method-note">Compiled and synthesized from free public courses, official guides, and foundational papers by <strong>MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, Black Forest Labs (FLUX), ComfyUI, and Hugging Face</strong>—stripping out overlapping repetition into one cohesive curriculum. <a href="/learn/sources/">See all ${learnSources.length} sources →</a></p>
       <div class="hero-go">
-        <a class="btn btn-solid" href="/learn/${learnCourses[0].slug}/">Start from zero</a>
-        <a class="btn" href="#courses">Browse all courses</a>
+        <a class="btn btn-solid" href="/learn/${learnCourses[0].slug}/">Start from Day 0</a>
+        <a class="btn" href="#courses">Browse all ${learnCourses.length} courses</a>
         <a class="btn" href="/learn/sources/">Sources (${learnSources.length})</a>
       </div>
     </div>
@@ -142,7 +172,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         </div>
         <div class="l-dash-stats">
           <div><b class="num" data-sum-done>0</b><span>of ${TOTAL_LESSONS} lessons</span></div>
-          <div><b class="num" data-sum-quizzes>0</b><span>of ${TOTAL_QUIZZES} quizzes</span></div>
+          <div><b class="num" data-sum-quizzes>0</b><span>of ${TOTAL_QUIZZES} exams</span></div>
           <div><b class="num" data-sum-xp>0</b><span>XP · <em data-sum-rank>Novice</em></span></div>
         </div>
       </div>
@@ -150,7 +180,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
     </div>
   </section>
 
-  <section class="l-journey" aria-label="Learning roadmap">
+  <section class="l-journey" aria-label="8-stage learning roadmap">
     <ol class="l-stages">
       ${learnCourses
         .map(
@@ -168,8 +198,8 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
 
   <section class="l-band" id="courses">
     <div class="row-head">
-      <h2 class="h2">Courses: Novice to Expert</h2>
-      <span class="fine num">${learnCourses.length} stages · ${TOTAL_MINUTES} min total</span>
+      <h2 class="h2">Curriculum: Day 0 Novice to Expert</h2>
+      <span class="fine num">${learnCourses.length} courses · ${TOTAL_LESSONS} lessons · ${TOTAL_MINUTES} min total</span>
     </div>
     <div class="l-course-grid">
       ${learnCourses
@@ -190,7 +220,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
               ${c.outcomes.slice(0, 3).map((o) => `<li>${esc(o)}</li>`).join("")}
             </ul>
             <div class="l-course-foot">
-              <span class="fine num">${c.modules.length} lessons · ${mins} min · 1 quiz</span>
+              <span class="fine num">${c.modules.length} lessons · ${mins} min · 8-Q quiz</span>
               <a class="l-open" href="/learn/${c.slug}/">Open course →</a>
             </div>
           </article>`;
@@ -201,8 +231,8 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
 
   <section class="l-band" id="quizzes">
     <div class="row-head">
-      <h2 class="h2">Course Quizzes</h2>
-      <span class="fine">6 scenario questions each · 70% to pass · best score saved</span>
+      <h2 class="h2">Course Quizzes &amp; Expert Capstone Exam</h2>
+      <span class="fine">8 scenario questions per course (70% to pass) + 20-question Final Capstone (80% to pass)</span>
     </div>
     <div class="l-quiz-grid">
       ${learnQuizzes
@@ -219,13 +249,25 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         })
         .join("")}
     </div>
+    ${
+      capstoneExam
+        ? `<a class="panel l-capstone" href="/learn/quiz/${capstoneExam.slug}/" data-role="camera">
+      <div class="l-capstone-copy">
+        <p class="l-eyebrow l-role-txt">Final Certification Assessment · 20 Questions · 80% to pass · +200 XP</p>
+        <h3 class="h2">${esc(capstoneExam.title)} →</h3>
+        <p class="fine">${esc(capstoneExam.description)}</p>
+      </div>
+      <span class="l-qbadge num" data-quiz-best="${capstoneExam.slug}">Not attempted</span>
+    </a>`
+        : ""
+    }
   </section>
 
   <section class="l-band l-info-row">
     <a class="panel l-info-card" href="/learn/sources/">
       <span class="l-eyebrow">Transparent bibliography</span>
       <h2 class="h2">Sources &amp; how we compiled Learn →</h2>
-      <p class="fine">All ${learnSources.length} free public courses, official guides, papers, and standards from MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, and Hugging Face—mapped directly to the lessons they inform.</p>
+      <p class="fine">All ${learnSources.length} free public courses, official guides, open-weights docs, papers, and standards from MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, Black Forest Labs (FLUX), ComfyUI, and Hugging Face.</p>
     </a>
     <a class="panel l-info-card" href="/words/">
       <span class="l-eyebrow">Companion reference</span>
@@ -286,7 +328,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
     <div class="panel l-path-stat">
       ${ringSvg({ size: 78, stroke: 5, label: `0/${c.modules.length}`, role: c.roleAccent, extraAttrs: `data-course-ring data-keys="${esc(keys)}"` })}
       <div class="l-path-nums">
-        <div><b class="num">${c.modules.length}</b><span>lessons &amp; labs</span></div>
+        <div><b class="num">${c.modules.length}</b><span>deep lessons</span></div>
         <div><b class="num">${mins}</b><span>minutes total</span></div>
       </div>
     </div>
@@ -328,7 +370,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
           ? `<div class="panel l-side-box">
         <p class="l-eyebrow">Course assessment</p>
         <h3 class="h3" style="margin-top:6px">${esc(quiz.title)} Quiz</h3>
-        <p class="fine" style="margin-top:4px">${quiz.questions.length} scenario questions with explanations.</p>
+        <p class="fine" style="margin-top:4px">${quiz.questions.length} scenario questions with detailed explanations.</p>
         <div class="l-side-quiz-row">
           <span class="l-qbadge num" data-quiz-best="${quiz.slug}">Not attempted</span>
           <a class="btn btn-solid btn-sm" href="/learn/quiz/${quiz.slug}/">Take quiz →</a>
@@ -340,7 +382,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         <p class="l-eyebrow">Sources compiled (${courseSources.length})</p>
         <ul class="l-src-mini">
           ${courseSources
-            .slice(0, 6)
+            .slice(0, 7)
             .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher)}: ${esc(s.title)} ↗</a></li>`)
             .join("")}
         </ul>
@@ -351,7 +393,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
 
   <nav class="l-adj" aria-label="Adjacent courses">
     ${prev ? `<a class="panel l-adj-card" href="/learn/${prev.slug}/"><span class="l-eyebrow">← Stage ${prev.stage}</span><strong>${esc(prev.title)}</strong></a>` : `<span></span>`}
-    ${next ? `<a class="panel l-adj-card l-adj-right" href="/learn/${next.slug}/"><span class="l-eyebrow">Stage ${next.stage} →</span><strong>${esc(next.title)}</strong></a>` : `<span></span>`}
+    ${next ? `<a class="panel l-adj-card l-adj-right" href="/learn/${next.slug}/"><span class="l-eyebrow">Stage ${next.stage} →</span><strong>${esc(next.title)}</strong></a>` : capstoneExam ? `<a class="panel l-adj-card l-adj-right" href="/learn/quiz/${capstoneExam.slug}/"><span class="l-eyebrow">Final Exam →</span><strong>${esc(capstoneExam.title)}</strong></a>` : `<span></span>`}
   </nav>
 </main>`,
       }),
@@ -393,6 +435,17 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         isPartOf: { "@type": "Course", name: c.title, url: `${ORIGIN}/learn/${c.slug}/` },
         provider: { "@type": "Organization", name: "PromptShare", url: ORIGIN },
       };
+
+      const actKindLabel =
+        m.activity?.type === "write"
+          ? "Live prompt coach sandbox · +25 XP"
+          : m.activity?.type === "classify"
+            ? "Interactive role dissector · +25 XP"
+            : m.activity?.type === "upgrade"
+              ? "Interactive prompt upgrade lab · +25 XP"
+              : m.activity?.type === "builder"
+                ? "Interactive director builder · +25 XP"
+                : "Interactive diagnostic lab · +25 XP";
 
       write(
         `learn/${c.slug}/${m.slug}/index.html`,
@@ -446,6 +499,8 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
           <h2 class="h2"><span class="l-sec-num num l-role-txt">${String(si + 1).padStart(2, "0")}</span> ${esc(s.heading)}</h2>
           ${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}
           ${s.bullets ? `<ul class="l-bullets">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+          ${tableHtml(s.table, esc)}
+          ${evolutionHtml(s.evolution, esc)}
           ${
             s.callout
               ? `<div class="l-callout" data-kind="${esc(s.callout.type)}">
@@ -466,7 +521,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         m.activity
           ? `<section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
+          <p class="l-eyebrow l-role-txt">${actKindLabel}</p>
           <h2 class="h2">${esc(m.activity.title)}</h2>
         </div>
         <div data-activity-host data-lesson-key="${esc(key)}"></div>
@@ -512,7 +567,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         <p class="l-eyebrow">On this page</p>
         <ul>
           ${m.sections.map((s, si) => `<li><a href="#s-${si}">${esc(s.heading)}</a></li>`).join("")}
-          ${m.activity ? `<li><a href="#activity">Interactive activity</a></li>` : ""}
+          ${m.activity ? `<li><a href="#activity">Interactive lab</a></li>` : ""}
           ${srcs.length ? `<li><a href="#sources">Sources</a></li>` : ""}
         </ul>
       </div>
@@ -525,27 +580,41 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
     });
   });
 
-  /* --------------------------------------------------- 4. Course Quizzes */
-  learnQuizzes.forEach((q) => {
-    const ci = learnCourses.findIndex((c) => c.slug === q.courseSlug);
-    const c = learnCourses[ci];
-    const nextCourse = learnCourses[ci + 1];
-    const nextHref = nextCourse ? `/learn/${nextCourse.slug}/` : "/learn/";
-    const nextLabel = nextCourse ? `Next stage: ${nextCourse.title}` : "Back to Learn hub";
+  /* ---------------------------------------- 4. Course Quizzes & Capstone */
+  allQuizzes.forEach((q) => {
+    const ci = q.courseSlug ? learnCourses.findIndex((c) => c.slug === q.courseSlug) : -1;
+    const c = ci >= 0 ? learnCourses[ci] : null;
+    const nextCourse = ci >= 0 ? learnCourses[ci + 1] : null;
+    const nextHref = q.isCapstone
+      ? "/learn/"
+      : nextCourse
+        ? `/learn/${nextCourse.slug}/`
+        : capstoneExam
+          ? `/learn/quiz/${capstoneExam.slug}/`
+          : "/learn/";
+    const nextLabel = q.isCapstone
+      ? "Return to Learn hub"
+      : nextCourse
+        ? `Next stage: ${nextCourse.title}`
+        : capstoneExam
+          ? "Take the Final Expert Capstone Exam"
+          : "Back to Learn hub";
+
+    const passText = q.isCapstone ? "80% to pass" : "70% to pass";
 
     write(
       `learn/quiz/${q.slug}/index.html`,
       page({
         path: `/learn/quiz/${q.slug}/`,
         bodyAttrs: ' data-page="learn"',
-        title: `${q.title} Quiz — PromptShare Learn`,
+        title: `${q.title} — PromptShare Learn`,
         description: q.description,
         root: `<main class="wrap l-main l-quiz-wrap" id="main" data-role="${c?.roleAccent || "camera"}">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a>${chevron}${c ? `<a href="/learn/${c.slug}/">${esc(c.title)}</a>${chevron}` : ""}<span>Quiz</span>
+    <a href="/learn/">Learn</a>${chevron}${c ? `<a href="/learn/${c.slug}/">${esc(c.title)}</a>${chevron}` : ""}<span>${q.isCapstone ? "Final Capstone Exam" : "Quiz"}</span>
   </nav>
   <header class="ph">
-    <p class="l-eyebrow l-role-txt">Stage ${c?.stage || ""} Quiz · ${q.questions.length} Questions · 70% to pass</p>
+    <p class="l-eyebrow l-role-txt">${q.isCapstone ? "Final Certification Exam" : `Stage ${c?.stage || ""} Quiz`} · ${q.questions.length} Questions · ${passText}</p>
     <h1 class="h1">${esc(q.title)}</h1>
     <p class="lede">${esc(q.description)}</p>
   </header>
@@ -564,7 +633,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
       path: "/learn/sources/",
       bodyAttrs: ' data-page="learn"',
       title: "Learn Sources & Course Methodology — PromptShare",
-      description: `All ${learnSources.length} free public courses, official guides, research papers, and standards from MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, and Hugging Face compiled into PromptShare Learn.`,
+      description: `All ${learnSources.length} free public courses, official guides, open-weights docs, research papers, and standards compiled into PromptShare Learn.`,
       root: `<main class="wrap l-main l-sources-page" id="main">
   <nav class="crumbs" aria-label="Where you are">
     <a href="/learn/">Learn</a>${chevron}<span>Sources</span>
@@ -572,7 +641,7 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
   <header class="ph">
     <p class="l-eyebrow">${learnSources.length} free public sources · ${learnCourses.length} courses · ${TOTAL_LESSONS} lessons</p>
     <h1 class="h1">Where our courses come from.</h1>
-    <p class="lede">PromptShare compiled and synthesized these free public resources from MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, Hugging Face, and foundational research papers—removing overlapping repetition so you can learn the strongest techniques across every source inside one cohesive Beginner-to-Expert curriculum.</p>
+    <p class="lede">PromptShare compiled and synthesized these free public resources from MIT, Anthropic, OpenAI, Google, xAI (Grok), Midjourney, Runway, Black Forest Labs (FLUX), ComfyUI, Hugging Face, and foundational research papers—removing overlapping repetition so you can learn the strongest techniques across every source inside one cohesive Day-0-to-Expert curriculum.</p>
     <p class="fine" style="margin-top:10px;max-width:68ch">Every lesson is original instructional writing by PromptShare backed by official public documentation and peer-reviewed papers. Every source below is free to open directly if you want to inspect claims at the source or go even deeper.</p>
   </header>
 

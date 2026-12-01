@@ -15,8 +15,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
-    <title>Keeping characters, outfits, and worlds consistent across shots · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn</title>
-    <meta name="description" content="Combine repeatable visual anchors, reference images, and palette locks so Shot 4 looks like it belongs with Shot 1." />
+    <title>Character, wardrobe &amp; world consistency across multiple shots · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn</title>
+    <meta name="description" content="Combine locked text anchor blocks, neutral turnaround sheets, and visual references (--sref, IP-Adapter, multi-image conditioning)." />
     <link rel="canonical" href="https://promptshare.co/learn/advanced-control-workflows/character-and-style-consistency/" />
     <meta name="theme-color" content="#0c0e12" />
     <meta name="color-scheme" content="light dark" />
@@ -27,25 +27,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/advanced-control-workflows/character-and-style-consistency/" />
-    <meta property="og:title" content="Keeping characters, outfits, and worlds consistent across shots · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
-    <meta property="og:description" content="Combine repeatable visual anchors, reference images, and palette locks so Shot 4 looks like it belongs with Shot 1." />
+    <meta property="og:title" content="Character, wardrobe &amp; world consistency across multiple shots · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
+    <meta property="og:description" content="Combine locked text anchor blocks, neutral turnaround sheets, and visual references (--sref, IP-Adapter, multi-image conditioning)." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Keeping characters, outfits, and worlds consistent across shots · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
-    <meta name="twitter:description" content="Combine repeatable visual anchors, reference images, and palette locks so Shot 4 looks like it belongs with Shot 1." />
+    <meta name="twitter:title" content="Character, wardrobe &amp; world consistency across multiple shots · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
+    <meta name="twitter:description" content="Combine locked text anchor blocks, neutral turnaround sheets, and visual references (--sref, IP-Adapter, multi-image conditioning)." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Keeping characters, outfits, and worlds consistent across shots","description":"Combine repeatable visual anchors, reference images, and palette locks so Shot 4 looks like it belongs with Shot 1.","url":"https://promptshare.co/learn/advanced-control-workflows/character-and-style-consistency/","educationalLevel":"Advanced","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Advanced Control, Consistency & Hybrid Workflows","url":"https://promptshare.co/learn/advanced-control-workflows/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Character, wardrobe & world consistency across multiple shots","description":"Combine locked text anchor blocks, neutral turnaround sheets, and visual references (--sref, IP-Adapter, multi-image conditioning).","url":"https://promptshare.co/learn/advanced-control-workflows/character-and-style-consistency/","educationalLevel":"Advanced","timeRequired":"PT11M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Control, Consistency & Hybrid Workflows","url":"https://promptshare.co/learn/advanced-control-workflows/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,53 +75,53 @@
 </header>
     <div id="root"><main class="wrap l-main" id="main" data-role="style">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/advanced-control-workflows/">Advanced Control, Consistency &amp; Hybrid Workflows</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Keeping characters, outfits, and worlds consistent across shots</span>
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/advanced-control-workflows/">Control, Consistency &amp; Hybrid Workflows</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Character, wardrobe &amp; world consistency across multiple shots</span>
   </nav>
 
   <div class="l-lesson-layout">
     <aside class="l-sidebar">
       <div class="l-sticky">
-        <a class="l-side-course l-role-txt" href="/learn/advanced-control-workflows/">Stage 5 · Advanced Control, Consistency &amp; Hybrid Workflows</a>
+        <a class="l-side-course l-role-txt" href="/learn/advanced-control-workflows/">Stage 5 · Control, Consistency &amp; Hybrid Workflows</a>
         <ol class="l-side-nav" data-checklist>
           <li class="l-side-item" data-lesson-key="advanced-control-workflows/image-to-video-pipeline">
             <a href="/learn/advanced-control-workflows/image-to-video-pipeline/" >
               <span class="l-mini-dot num" data-step-num>1</span>
-              <span>Image-first video: why pros generate the keyframe before animating</span>
+              <span>Image-first video: why pros lock the keyframe before animating</span>
             </a>
           </li><li class="l-side-item is-current" data-lesson-key="advanced-control-workflows/character-and-style-consistency">
             <a href="/learn/advanced-control-workflows/character-and-style-consistency/" aria-current="page">
               <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Keeping characters, outfits, and worlds consistent across shots</span>
+              <span>Character, wardrobe &amp; world consistency across multiple shots</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/parameters-seeds-and-ratios">
             <a href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/" >
               <span class="l-mini-dot num" data-step-num>3</span>
-              <span>Aspect ratios, seeds, guidance scale (CFG), and stylization</span>
+              <span>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/editing-inpainting-and-extension">
             <a href="/learn/advanced-control-workflows/editing-inpainting-and-extension/" >
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Surgical fixes: inpainting, outpainting, and first/last frame bridging</span>
+              <span>Surgical fixes: inpainting, outpainting &amp; first/last frame bridging</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/structural-control-and-references">
             <a href="/learn/advanced-control-workflows/structural-control-and-references/" >
               <span class="l-mini-dot num" data-step-num>5</span>
-              <span>Depth maps, pose references, ControlNet, and layout control</span>
+              <span>Spatial conditioning: ControlNet (depth, edge, pose) &amp; IP-Adapter</span>
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/advanced-control-workflows/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/advanced-control-workflows/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
-      <p class="l-eyebrow l-role-txt">Lesson 2 of 5 · Advanced · 10 min read</p>
-      <h1 class="h1 l-article-h1">Keeping characters, outfits, and worlds consistent across shots</h1>
-      <p class="lede">Combine repeatable visual anchors, reference images, and palette locks so Shot 4 looks like it belongs with Shot 1.</p>
+      <p class="l-eyebrow l-role-txt">Lesson 2 of 5 · Advanced · 11 min read</p>
+      <h1 class="h1 l-article-h1">Character, wardrobe &amp; world consistency across multiple shots</h1>
+      <p class="lede">Combine locked text anchor blocks, neutral turnaround sheets, and visual references (--sref, IP-Adapter, multi-image conditioning).</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>Define a reusable 'Character Anchor Block' (3–5 unmistakable traits: age, hair silhouette, signature jacket/color, glasses/scarf) and paste it verbatim across shots.</li><li>Combine text anchors with visual references—style references (--sref), character references, or multi-image conditioning in Gemini/GPT Image.</li><li>Distinctive silhouettes and signature props hold consistency far better than subtle facial descriptors alone.</li></ul>
+        <ul><li>Write one verbatim 'Character Anchor Block' (age, unmistakable hair silhouette, signature garment &amp; color, 1 personal prop) and reuse it identically in every shot.</li><li>Generate a clean neutral-lit 3-view 'character reference sheet' (front, 3/4, profile) before placing the character inside moody night scenes.</li><li>Combine text anchors with visual reference mechanisms: Midjourney `--sref`/character refs, Gemini &amp; GPT Image multi-image conditioning, or IP-Adapter/LoRAs in open pipelines.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
@@ -144,39 +144,38 @@
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Build a reusable Character Anchor Block</h2>
-          <p>If Shot 1 calls your protagonist 'a man on a train' and Shot 2 calls him 'a young commuter in a dark coat', the model will generate two completely different people. Write a locked 15-to-25-word Character Anchor Block and keep it identical in every shot:</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Why text alone drifts—and how to lock it down</h2>
+          <p>If Shot 1 calls your protagonist 'a man on a night train' and Shot 2 calls him 'a commuter walking down a rainy platform', the model treats them as two unrelated people. Even with strong text discipline, subtle facial features drift slightly across angles unless you combine two layers of consistency:</p>
           
-          <div class="l-callout" data-kind="example">
-            <div class="l-callout-head">
-              <span class="l-eyebrow">Prompt example</span>
-              <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
-            </div>
-            <p class="l-callout-text prompt">Locked Character Anchor: 'a man in his thirties with a short trimmed beard, dark olive wool overcoat, and a worn charcoal knit scarf'
-Shot 1: Gentle shot through a night train window of [Anchor] gazing at passing city reflections...
-Shot 2: Wide platform shot as [Anchor] steps off a commuter train onto rain-slicked concrete...</p>
-          </div>
+          <div class="l-table-wrap"><table class="l-table">
+    <thead><tr><th>Consistency Layer</th><th>How You Build It</th><th>What It Locks</th></tr></thead>
+    <tbody><tr><td class="l-td-lead">1. Character Anchor Block (Text)</td><td>15–25 exact words pasted verbatim in every prompt: age, hair silhouette, signature coat color, distinctive prop.</td><td>Wardrobe, silhouette, age, and instant viewer recognition across wide-to-tight cuts.</td></tr><tr><td class="l-td-lead">2. Neutral Reference Sheet (Image)</td><td>Generate a plain overcast 3-view turnaround (front, 3/4, side) of your hero first.</td><td>Facial geometry, exact coat collar/buttons, and proportions for multi-image models.</td></tr><tr><td class="l-td-lead">3. Style / Palette Reference</td><td>Midjourney `--sref`, IP-Adapter style transfer, or shared World Lighting block.</td><td>Color temperature, contrast curve, grain, and lens character across unrelated locations.</td></tr><tr><td class="l-td-lead">4. First/Last Frame Video Chaining</td><td>Export the final crisp frame of Clip 1 and feed it as the starting keyframe of Clip 2.</td><td>Seamless continuous motion and lighting across extended 12–20s sequences.</td></tr></tbody>
+  </table></div>
+          
+          
         </section><section class="l-sec" id="s-1">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Reference-driven consistency (style &amp; character)</h2>
-          <p>Modern platforms give you direct visual locks beyond text: Midjourney's Style Reference (`--sref`) transfers lighting and palette DNA across unrelated scenes; OpenAI GPT Image and Gemini multimodal generation accept 1–3 reference images of your character (e.g., a neutral turnaround sheet showing front, side, and 3/4 view) and place them reliably into brand-new angles and settings.</p>
-          <ul class="l-bullets"><li>Generate a clean neutral-lit 'character sheet' first before placing the character in dramatic night lighting.</li><li>Give each character one unmistakable color/prop anchor (amber tortoiseshell glasses, olive wool coat, silver braids).</li><li>Keep lighting language and lens focal length consistent across all shots in the same scene.</li></ul>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Distinctive silhouettes beat microscopic facial lists</h2>
+          <p>Think of iconic film characters: a mustard raincoat, amber tortoiseshell glasses, a silver braid, a crimson woven scarf. Human viewers (and diffusion models!) track silhouette and one signature color far more reliably across wide shots, over-the-shoulder shots, and close-ups than 20 adjectives about cheekbone geometry.</p>
+          
+          
+          
           
         </section>
       </div>
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Build a Reusable Character Consistency Anchor</h2>
+          <p class="l-eyebrow l-role-txt">Interactive prompt upgrade lab · +25 XP</p>
+          <h2 class="h2">Consistency Lab: Build a Verbatim Character Anchor Block</h2>
         </div>
         <div data-activity-host data-lesson-key="advanced-control-workflows/character-and-style-consistency"></div>
-        <script type="application/json" data-activity-json>{"type":"upgrade","title":"Build a Reusable Character Consistency Anchor","basePrompt":"A woman exploring a rainy city","steps":[{"label":"Lock clear age & hair silhouette","role":"subject","phrase":"a woman in her early forties with shoulder-length dark wavy hair tucked behind one ear","explain":"Gives repeatable age and hair geometry across camera angles."},{"label":"Add an unmistakable signature garment","role":"detail","phrase":"wearing a structured mustard-ochre raincoat over a charcoal turtleneck","explain":"A bold signature coat color anchors continuity instantaneously from wide shots to close-ups."},{"label":"Add a consistent personal prop","role":"detail","phrase":"carrying a worn brown leather satchel and a clear dome umbrella","explain":"Consistent props bridge wide establishing frames and tight detail inserts."},{"label":"Lock recurring scene palette","role":"light","phrase":"cool slate twilight rain with warm tungsten storefront reflections","explain":"Keeping light temperature consistent ensures shots cut together seamlessly."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"upgrade","title":"Consistency Lab: Build a Verbatim Character Anchor Block","basePrompt":"A woman exploring a rainy city at night","steps":[{"label":"Lock age & repeatable hair silhouette","role":"subject","phrase":"a woman in her early forties with shoulder-length dark wavy hair tucked behind one ear","explain":"Repeatable age and hair silhouette carry clearly across front, side, and 3/4 angles."},{"label":"Assign one unmistakable signature garment","role":"detail","phrase":"wearing a structured mustard-ochre wool coat over a charcoal turtleneck","explain":"One bold signature coat color anchors instant continuity even in wide establishing shots."},{"label":"Attach a recurring personal prop","role":"detail","phrase":"carrying a worn brown leather satchel and a clear dome umbrella","explain":"Consistent props connect wide shots seamlessly to tight detail inserts."},{"label":"Lock shared World Lighting across all shots","role":"light","phrase":"cool slate twilight rain with warm tungsten storefront reflections","explain":"Shared color temperature ensures every scene cuts together like one real film."}]}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
         <p class="l-eyebrow">Sources behind this lesson</p>
         <ul>
-          <li><a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">Image Generation with Gemini Documentation ↗</a> <span class="fine">— Google AI</span></li><li><a href="https://docs.midjourney.com/docs/parameter-list" target="_blank" rel="noopener">Midjourney Documentation: Parameter List ↗</a> <span class="fine">— Midjourney</span></li><li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li><li><a href="https://ai.google.dev/gemini-api/docs/video" target="_blank" rel="noopener">Generate Videos with Veo Documentation ↗</a> <span class="fine">— Google AI</span></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">Image Generation with Gemini Documentation ↗</a> <span class="fine">— Google AI</span></li><li><a href="https://docs.midjourney.com/docs/parameter-list" target="_blank" rel="noopener">Midjourney Documentation: Parameter List ↗</a> <span class="fine">— Midjourney</span></li><li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li><li><a href="https://arxiv.org/abs/2308.06721" target="_blank" rel="noopener">IP-Adapter: Text Compatible Image Prompt Adapter for Diffusion Models ↗</a> <span class="fine">— Ye et al., 2023</span></li><li><a href="https://ai.google.dev/gemini-api/docs/video" target="_blank" rel="noopener">Generate Videos with Veo Documentation ↗</a> <span class="fine">— Google AI</span></li>
         </ul>
       </section>
 
@@ -187,13 +186,13 @@ Shot 2: Wide platform shot as [Anchor] steps off a commuter train onto rain-slic
         </div>
         <div class="l-finish-actions">
           <button type="button" class="btn btn-solid" data-complete-btn="advanced-control-workflows/character-and-style-consistency">Mark lesson complete</button>
-          <a class="btn" href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/">Next: Aspect ratios, seeds, guidance scale (CFG), and stylization →</a>
+          <a class="btn" href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/">Next: Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization →</a>
         </div>
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <a class="panel l-adj-card" href="/learn/advanced-control-workflows/image-to-video-pipeline/"><span class="l-eyebrow">← Previous</span><strong>Image-first video: why pros generate the keyframe before animating</strong></a>
-        <a class="panel l-adj-card l-adj-right" href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/"><span class="l-eyebrow">Next →</span><strong>Aspect ratios, seeds, guidance scale (CFG), and stylization</strong></a>
+        <a class="panel l-adj-card" href="/learn/advanced-control-workflows/image-to-video-pipeline/"><span class="l-eyebrow">← Previous</span><strong>Image-first video: why pros lock the keyframe before animating</strong></a>
+        <a class="panel l-adj-card l-adj-right" href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/"><span class="l-eyebrow">Next →</span><strong>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</strong></a>
       </nav>
     </article>
 
@@ -201,8 +200,8 @@ Shot 2: Wide platform shot as [Anchor] steps off a commuter train onto rain-slic
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">Build a reusable Character Anchor Block</a></li><li><a href="#s-1">Reference-driven consistency (style &amp; character)</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">Why text alone drifts—and how to lock it down</a></li><li><a href="#s-1">Distinctive silhouettes beat microscopic facial lists</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

@@ -15,8 +15,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
-    <title>Surgical fixes: inpainting, outpainting, and first/last frame bridging · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn</title>
-    <meta name="description" content="Stop throwing away 95%-perfect outputs. Learn when to regenerate versus when to apply surgical edits." />
+    <title>Surgical fixes: inpainting, outpainting &amp; first/last frame bridging · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn</title>
+    <meta name="description" content="Stop throwing away 95%-perfect generations. Master regional inpainting, preservation-anchored edits, and video keyframe bridging." />
     <link rel="canonical" href="https://promptshare.co/learn/advanced-control-workflows/editing-inpainting-and-extension/" />
     <meta name="theme-color" content="#0c0e12" />
     <meta name="color-scheme" content="light dark" />
@@ -27,25 +27,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/advanced-control-workflows/editing-inpainting-and-extension/" />
-    <meta property="og:title" content="Surgical fixes: inpainting, outpainting, and first/last frame bridging · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
-    <meta property="og:description" content="Stop throwing away 95%-perfect outputs. Learn when to regenerate versus when to apply surgical edits." />
+    <meta property="og:title" content="Surgical fixes: inpainting, outpainting &amp; first/last frame bridging · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
+    <meta property="og:description" content="Stop throwing away 95%-perfect generations. Master regional inpainting, preservation-anchored edits, and video keyframe bridging." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Surgical fixes: inpainting, outpainting, and first/last frame bridging · Advanced Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
-    <meta name="twitter:description" content="Stop throwing away 95%-perfect outputs. Learn when to regenerate versus when to apply surgical edits." />
+    <meta name="twitter:title" content="Surgical fixes: inpainting, outpainting &amp; first/last frame bridging · Control, Consistency &amp; Hybrid Workflows — PromptShare Learn" />
+    <meta name="twitter:description" content="Stop throwing away 95%-perfect generations. Master regional inpainting, preservation-anchored edits, and video keyframe bridging." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Surgical fixes: inpainting, outpainting, and first/last frame bridging","description":"Stop throwing away 95%-perfect outputs. Learn when to regenerate versus when to apply surgical edits.","url":"https://promptshare.co/learn/advanced-control-workflows/editing-inpainting-and-extension/","educationalLevel":"Advanced","timeRequired":"PT9M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Advanced Control, Consistency & Hybrid Workflows","url":"https://promptshare.co/learn/advanced-control-workflows/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Surgical fixes: inpainting, outpainting & first/last frame bridging","description":"Stop throwing away 95%-perfect generations. Master regional inpainting, preservation-anchored edits, and video keyframe bridging.","url":"https://promptshare.co/learn/advanced-control-workflows/editing-inpainting-and-extension/","educationalLevel":"Advanced","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Control, Consistency & Hybrid Workflows","url":"https://promptshare.co/learn/advanced-control-workflows/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,53 +75,53 @@
 </header>
     <div id="root"><main class="wrap l-main" id="main" data-role="style">
   <nav class="crumbs" aria-label="Where you are">
-    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/advanced-control-workflows/">Advanced Control, Consistency &amp; Hybrid Workflows</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Surgical fixes: inpainting, outpainting, and first/last frame bridging</span>
+    <a href="/learn/">Learn</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><a href="/learn/advanced-control-workflows/">Control, Consistency &amp; Hybrid Workflows</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg><span>Surgical fixes: inpainting, outpainting &amp; first/last frame bridging</span>
   </nav>
 
   <div class="l-lesson-layout">
     <aside class="l-sidebar">
       <div class="l-sticky">
-        <a class="l-side-course l-role-txt" href="/learn/advanced-control-workflows/">Stage 5 · Advanced Control, Consistency &amp; Hybrid Workflows</a>
+        <a class="l-side-course l-role-txt" href="/learn/advanced-control-workflows/">Stage 5 · Control, Consistency &amp; Hybrid Workflows</a>
         <ol class="l-side-nav" data-checklist>
           <li class="l-side-item" data-lesson-key="advanced-control-workflows/image-to-video-pipeline">
             <a href="/learn/advanced-control-workflows/image-to-video-pipeline/" >
               <span class="l-mini-dot num" data-step-num>1</span>
-              <span>Image-first video: why pros generate the keyframe before animating</span>
+              <span>Image-first video: why pros lock the keyframe before animating</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/character-and-style-consistency">
             <a href="/learn/advanced-control-workflows/character-and-style-consistency/" >
               <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Keeping characters, outfits, and worlds consistent across shots</span>
+              <span>Character, wardrobe &amp; world consistency across multiple shots</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/parameters-seeds-and-ratios">
             <a href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/" >
               <span class="l-mini-dot num" data-step-num>3</span>
-              <span>Aspect ratios, seeds, guidance scale (CFG), and stylization</span>
+              <span>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</span>
             </a>
           </li><li class="l-side-item is-current" data-lesson-key="advanced-control-workflows/editing-inpainting-and-extension">
             <a href="/learn/advanced-control-workflows/editing-inpainting-and-extension/" aria-current="page">
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Surgical fixes: inpainting, outpainting, and first/last frame bridging</span>
+              <span>Surgical fixes: inpainting, outpainting &amp; first/last frame bridging</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="advanced-control-workflows/structural-control-and-references">
             <a href="/learn/advanced-control-workflows/structural-control-and-references/" >
               <span class="l-mini-dot num" data-step-num>5</span>
-              <span>Depth maps, pose references, ControlNet, and layout control</span>
+              <span>Spatial conditioning: ControlNet (depth, edge, pose) &amp; IP-Adapter</span>
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/advanced-control-workflows/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/advanced-control-workflows/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
-      <p class="l-eyebrow l-role-txt">Lesson 4 of 5 · Advanced · 9 min read</p>
-      <h1 class="h1 l-article-h1">Surgical fixes: inpainting, outpainting, and first/last frame bridging</h1>
-      <p class="lede">Stop throwing away 95%-perfect outputs. Learn when to regenerate versus when to apply surgical edits.</p>
+      <p class="l-eyebrow l-role-txt">Lesson 4 of 5 · Advanced · 10 min read</p>
+      <h1 class="h1 l-article-h1">Surgical fixes: inpainting, outpainting &amp; first/last frame bridging</h1>
+      <p class="lede">Stop throwing away 95%-perfect generations. Master regional inpainting, preservation-anchored edits, and video keyframe bridging.</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>If composition or lighting is broken, regenerate from scratch; if 90% is great and one object/hand/sign is flawed, use targeted editing or inpainting.</li><li>In conversational image editing (GPT Image, Gemini, Grok Imagine Edit), state BOTH what changes AND what must stay untouched.</li><li>First-and-last-frame video bridging lets you specify exact start and end keyframes so the model interpolates a controlled visual transition.</li></ul>
+        <ul><li>Follow the 90% Rule: if composition and lighting are broken, regenerate; if 90% is great and one sign/hand/object is flawed, edit surgically.</li><li>In conversational image editing (GPT Image, Gemini, Grok Imagine Edit, FLUX Kontext), explicitly state BOTH what changes AND what must stay identical.</li><li>Use outpainting to rescue cramped crops cleanly instead of stretching or regenerating from scratch.</li><li>First-and-last-frame video bridging lets you design exact opening and closing keyframes and have the video model interpolate the transition.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
@@ -144,32 +144,42 @@
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> The 90% rule: regenerate vs. edit</h2>
-          <p>Beginners burn dozens of rolls regenerating an entire scene just to remove one awkward coffee cup or fix a crooked hand. Once composition, subject pose, and lighting hit 90% of your vision, switch to surgical editing:</p>
-          <ul class="l-bullets"><li>Inpainting / region edit — Mask or specify only the flawed area ('replace the garbled background poster with plain weathered brick matching the dim warm shadow').</li><li>Outpainting / expand — Extend a tight frame horizontally or vertically when you need room for headlines or a wider cinema crop.</li><li>First + Last Frame video — Upload Frame A (closed lantern) and Frame B (glowing open lantern) to Veo or modern video tools, then prompt only the physical transition between them.</li></ul>
-          <div class="l-callout" data-kind="tip">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Writing preservation-anchored surgical edits</h2>
+          <p>When people run a conversational edit turn ('make her scarf blue'), models sometimes subtly shift facial features, camera framing, or background light at the same time. Both OpenAI's image editing guide and Google's Gemini editing docs highlight a clean safeguard: state the exact surgical change AND explicitly lock everything else:</p>
+          
+          
+          
+          <div class="l-callout" data-kind="example">
             <div class="l-callout-head">
-              <span class="l-eyebrow">tip</span>
-              
+              <span class="l-eyebrow">Prompt example</span>
+              <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
             </div>
-            <p class="l-callout-text">When writing a conversational edit prompt, explicitly anchor preservation: 'Change the scarf color from red to deep slate blue; keep her pose, expression, lighting, camera angle, and background identical.'</p>
+            <p class="l-callout-text prompt">Surgical Edit Formula:
+&quot;Replace the garbled background neon sign on the left with weathered dark brick bathed in soft out-of-focus amber bokeh. Keep the subject's face, expression, spectacles, coat, lighting direction, camera angle, and overall color grade completely unchanged.&quot;</p>
           </div>
+        </section><section class="l-sec" id="s-1">
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> First + Last Frame video bridging</h2>
+          <p>One of the most powerful advanced video controls (available in Veo, Runway, and modern video pipelines) is uploading BOTH a start keyframe (Frame A) and an end keyframe (Frame B). For example, Frame A is a close-up of a dark unlit stone lantern at twilight; Frame B is the exact same lantern warmly illuminated as fireflies rise around it. Your prompt then directs only the transition pace and physical lighting shift—giving near-100% control over where the shot lands.</p>
+          
+          
+          
+          
         </section>
       </div>
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Decision Lab: Regenerate or Edit?</h2>
+          <p class="l-eyebrow l-role-txt">Interactive diagnostic lab · +25 XP</p>
+          <h2 class="h2">Regenerate vs. Surgical Edit Decision</h2>
         </div>
         <div data-activity-host data-lesson-key="advanced-control-workflows/editing-inpainting-and-extension"></div>
-        <script type="application/json" data-activity-json>{"type":"fix","title":"Decision Lab: Regenerate or Edit?","prompt":"You generated an editorial portrait where lighting, framing, freckles, and lens bokeh are extraordinary—but one background neon sign has misspelled letters. What is the smartest move?","options":[{"text":"Run a targeted inpaint/edit instructing the model to replace the background sign with soft out-of-focus warm amber bokeh while keeping the subject and lighting identical.","correct":true,"explain":"Correct! Preserving a 95%-great image with one clean regional edit beats gambling on a brand-new full regeneration."},{"text":"Discard the image completely and rewrite the entire prompt from zero.","correct":false,"explain":"Full regeneration throws away lighting and expression magic that's already solved."},{"text":"Run the image through 6 consecutive full-image style transfers.","correct":false,"explain":"Chaining full-image passes degrades sharpness and alters facial likeness."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"fix","title":"Regenerate vs. Surgical Edit Decision","prompt":"You generated an extraordinary 16:9 still of a misty harbor pier—light, reflections, composition, and mood are 10/10—except one tiny extra sixth finger appears on the fisherman's hand gripping the rope. What is the professional next move?","options":[{"text":"Mask only the hand/rope region for regional inpainting (or run a preservation-anchored conversational edit fixing only the hand to five natural fingers gripping the rope while locking everything else unchanged).","correct":true,"explain":"Correct! Preserving a 10/10 frame with a 15-second regional fix beats rolling the dice on 20 fresh full-frame generations."},{"text":"Delete the image and rewrite the whole prompt from scratch.","correct":false,"explain":"Full regeneration throws away rare lighting and compositional perfection over a tiny localized flaw."},{"text":"Apply 5 full-image img2img style transfers at high denoise strength.","correct":false,"explain":"High-denoise full-image passes alter the whole scene and degrade crisp detail."}]}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
         <p class="l-eyebrow">Sources behind this lesson</p>
         <ul>
-          <li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li><li><a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">Image Generation with Gemini Documentation ↗</a> <span class="fine">— Google AI</span></li><li><a href="https://ai.google.dev/gemini-api/docs/video" target="_blank" rel="noopener">Generate Videos with Veo Documentation ↗</a> <span class="fine">— Google AI</span></li><li><a href="https://docs.x.ai/" target="_blank" rel="noopener">xAI Developer Documentation (Grok Imagine Image &amp; Video) ↗</a> <span class="fine">— xAI (Grok)</span></li>
+          <li><a href="https://platform.openai.com/docs/guides/image-generation" target="_blank" rel="noopener">Image Generation &amp; Editing Documentation ↗</a> <span class="fine">— OpenAI</span></li><li><a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">Image Generation with Gemini Documentation ↗</a> <span class="fine">— Google AI</span></li><li><a href="https://ai.google.dev/gemini-api/docs/video" target="_blank" rel="noopener">Generate Videos with Veo Documentation ↗</a> <span class="fine">— Google AI</span></li><li><a href="https://docs.x.ai/" target="_blank" rel="noopener">xAI Developer Documentation (Grok Imagine Image &amp; Video) ↗</a> <span class="fine">— xAI (Grok)</span></li><li><a href="https://arxiv.org/abs/2208.01626" target="_blank" rel="noopener">Prompt-to-Prompt Image Editing with Cross Attention Control ↗</a> <span class="fine">— Hertz et al., 2022</span></li>
         </ul>
       </section>
 
@@ -180,13 +190,13 @@
         </div>
         <div class="l-finish-actions">
           <button type="button" class="btn btn-solid" data-complete-btn="advanced-control-workflows/editing-inpainting-and-extension">Mark lesson complete</button>
-          <a class="btn" href="/learn/advanced-control-workflows/structural-control-and-references/">Next: Depth maps, pose references, ControlNet, and layout control →</a>
+          <a class="btn" href="/learn/advanced-control-workflows/structural-control-and-references/">Next: Spatial conditioning: ControlNet (depth, edge, pose) &amp; IP-Adapter →</a>
         </div>
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <a class="panel l-adj-card" href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/"><span class="l-eyebrow">← Previous</span><strong>Aspect ratios, seeds, guidance scale (CFG), and stylization</strong></a>
-        <a class="panel l-adj-card l-adj-right" href="/learn/advanced-control-workflows/structural-control-and-references/"><span class="l-eyebrow">Next →</span><strong>Depth maps, pose references, ControlNet, and layout control</strong></a>
+        <a class="panel l-adj-card" href="/learn/advanced-control-workflows/parameters-seeds-and-ratios/"><span class="l-eyebrow">← Previous</span><strong>Aspect ratios, seeds, Classifier-Free Guidance (CFG) &amp; stylization</strong></a>
+        <a class="panel l-adj-card l-adj-right" href="/learn/advanced-control-workflows/structural-control-and-references/"><span class="l-eyebrow">Next →</span><strong>Spatial conditioning: ControlNet (depth, edge, pose) &amp; IP-Adapter</strong></a>
       </nav>
     </article>
 
@@ -194,8 +204,8 @@
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">The 90% rule: regenerate vs. edit</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">Writing preservation-anchored surgical edits</a></li><li><a href="#s-1">First + Last Frame video bridging</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

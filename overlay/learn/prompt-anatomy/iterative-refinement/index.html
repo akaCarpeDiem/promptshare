@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow" />
     <title>The 3-pass prompt loop: block in, direct, polish · Prompt Anatomy: The 8-Role Framework — PromptShare Learn</title>
-    <meta name="description" content="Nobody nails a complex shot on try #1. Borrow Anthropic's and OpenAI's disciplined iteration loop for visual work." />
+    <meta name="description" content="Stop rewriting prompts from scratch. Apply Anthropic's and OpenAI's controlled single-variable iteration discipline to visuals." />
     <link rel="canonical" href="https://promptshare.co/learn/prompt-anatomy/iterative-refinement/" />
     <meta name="theme-color" content="#0c0e12" />
     <meta name="color-scheme" content="light dark" />
@@ -28,24 +28,24 @@
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="https://promptshare.co/learn/prompt-anatomy/iterative-refinement/" />
     <meta property="og:title" content="The 3-pass prompt loop: block in, direct, polish · Prompt Anatomy: The 8-Role Framework — PromptShare Learn" />
-    <meta property="og:description" content="Nobody nails a complex shot on try #1. Borrow Anthropic's and OpenAI's disciplined iteration loop for visual work." />
+    <meta property="og:description" content="Stop rewriting prompts from scratch. Apply Anthropic's and OpenAI's controlled single-variable iteration discipline to visuals." />
     <meta property="og:image" content="https://promptshare.co/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The 3-pass prompt loop: block in, direct, polish · Prompt Anatomy: The 8-Role Framework — PromptShare Learn" />
-    <meta name="twitter:description" content="Nobody nails a complex shot on try #1. Borrow Anthropic's and OpenAI's disciplined iteration loop for visual work." />
+    <meta name="twitter:description" content="Stop rewriting prompts from scratch. Apply Anthropic's and OpenAI's controlled single-variable iteration discipline to visuals." />
     <meta name="twitter:image" content="https://promptshare.co/og.png" />
     <link rel="preload" href="/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/app/app.css?v=bcd76ee392" />
-    <link rel="modulepreload" href="/app/app.js?v=bcd76ee392" />
+    <link rel="stylesheet" href="/app/app.css?v=543ce3c951" />
+    <link rel="modulepreload" href="/app/app.js?v=543ce3c951" />
     <link rel="modulepreload" href="/app/data.js" />
     <link rel="modulepreload" href="/app/ui.js" />
     <link rel="modulepreload" href="/app/card.js" />
     <link rel="modulepreload" href="/app/carousel.js" />
     <link rel="modulepreload" href="/app/marks.js" />
     <link rel="modulepreload" href="/app/roles.js" />
-    <script type="module" src="/app/app.js?v=bcd76ee392"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The 3-pass prompt loop: block in, direct, polish","description":"Nobody nails a complex shot on try #1. Borrow Anthropic's and OpenAI's disciplined iteration loop for visual work.","url":"https://promptshare.co/learn/prompt-anatomy/iterative-refinement/","educationalLevel":"Beginner","timeRequired":"PT8M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Prompt Anatomy: The 8-Role Framework","url":"https://promptshare.co/learn/prompt-anatomy/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
+    <script type="module" src="/app/app.js?v=543ce3c951"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The 3-pass prompt loop: block in, direct, polish","description":"Stop rewriting prompts from scratch. Apply Anthropic's and OpenAI's controlled single-variable iteration discipline to visuals.","url":"https://promptshare.co/learn/prompt-anatomy/iterative-refinement/","educationalLevel":"Beginner","timeRequired":"PT10M","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Prompt Anatomy: The 8-Role Framework","url":"https://promptshare.co/learn/prompt-anatomy/"},"provider":{"@type":"Organization","name":"PromptShare","url":"https://promptshare.co"}}</script>
   </head>
   <body data-shell="page" data-page="learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +91,7 @@
           </li><li class="l-side-item" data-lesson-key="prompt-anatomy/subjects-and-places">
             <a href="/learn/prompt-anatomy/subjects-and-places/" >
               <span class="l-mini-dot num" data-step-num>2</span>
-              <span>Specific subjects and grounded places</span>
+              <span>Specific subjects and grounded places (the concreteness ladder)</span>
             </a>
           </li><li class="l-side-item" data-lesson-key="prompt-anatomy/specificity-and-detail">
             <a href="/learn/prompt-anatomy/specificity-and-detail/" >
@@ -101,7 +101,7 @@
           </li><li class="l-side-item" data-lesson-key="prompt-anatomy/guardrails-and-negatives">
             <a href="/learn/prompt-anatomy/guardrails-and-negatives/" >
               <span class="l-mini-dot num" data-step-num>4</span>
-              <span>Guardrails: telling models what NOT to do</span>
+              <span>Guardrails: telling models what NOT to do without backfiring</span>
             </a>
           </li><li class="l-side-item is-current" data-lesson-key="prompt-anatomy/iterative-refinement">
             <a href="/learn/prompt-anatomy/iterative-refinement/" aria-current="page">
@@ -110,18 +110,18 @@
             </a>
           </li>
         </ol>
-        <a class="l-side-quiz" href="/learn/quiz/prompt-anatomy/">Course quiz (6 Q) →</a>
+        <a class="l-side-quiz" href="/learn/quiz/prompt-anatomy/">Course quiz (8 Q) →</a>
       </div>
     </aside>
 
     <article class="l-article">
-      <p class="l-eyebrow l-role-txt">Lesson 5 of 5 · Beginner · 8 min read</p>
+      <p class="l-eyebrow l-role-txt">Lesson 5 of 5 · Beginner · 10 min read</p>
       <h1 class="h1 l-article-h1">The 3-pass prompt loop: block in, direct, polish</h1>
-      <p class="lede">Nobody nails a complex shot on try #1. Borrow Anthropic's and OpenAI's disciplined iteration loop for visual work.</p>
+      <p class="lede">Stop rewriting prompts from scratch. Apply Anthropic's and OpenAI's controlled single-variable iteration discipline to visuals.</p>
 
       <section class="panel l-takeaways" aria-label="Key takeaways">
         <p class="l-eyebrow l-role-txt">Key takeaways</p>
-        <ul><li>Treat prompting as a 3-pass craft: Pass 1 blocks in Subject + Place + Framing; Pass 2 directs Light + Style; Pass 3 adds Anchor Details + Guardrails.</li><li>Change ONE variable per iteration so you actually learn what caused the improvement.</li><li>Save working prompts and annotate what each phrase did—building your own personal glossary.</li></ul>
+        <ul><li>Build complex visual prompts in 3 controlled passes: Pass 1 (Composition) → Pass 2 (Light &amp; Style) → Pass 3 (Details &amp; Guardrails).</li><li>Change ONE role per iteration so you know with certainty which phrase created each visual improvement.</li><li>Log your winning phrases and build a personal glossary of proven camera, lighting, and material tokens.</li></ul>
       </section>
 
       <aside class="l-plate-study" aria-label="PromptShare gallery study plate">
@@ -144,31 +144,52 @@
 
       <div class="l-sections">
         <section class="l-sec" id="s-0">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Why changing five things at once teaches nothing</h2>
-          <p>When an output misses the mark, the instinct is to rewrite everything in frustration. Both Anthropic's and OpenAI's prompt engineering guides warn against this: if you alter subject, lighting, lens, and style all at once, you can't tell which change fixed the flaw and which one introduced a new artifact.</p><p>Instead, work in three quick, controlled passes:</p>
-          <ul class="l-bullets"><li>Pass 1 — Block In (Composition): Verify that Subject, Place, and Camera angle land the right silhouette and framing.</li><li>Pass 2 — Direct Mood (Light &amp; Style): Lock in time of day, light source, color temperature, and artistic medium.</li><li>Pass 3 — Polish &amp; Guard (Detail &amp; Guardrails): Add 1–2 foreground anchor details and add a guardrail only for flaws you actually observed in Pass 2.</li></ul>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">01</span> Why single-variable iteration beats blind rerolling</h2>
+          <p>When beginners dislike an output, they scramble five things at once—changing the lens, swapping dusk for sunrise, rewriting the subject, and adding three style words. Even if the new roll looks better, they have no idea *which* edit worked, so they never build reliable intuition.</p><p>Both Anthropic's and OpenAI's engineering guides teach disciplined iteration: isolate one defect, adjust only the matching lever, compare before and after, and lock in what worked.</p>
+          <ul class="l-bullets"><li>Pass 1 — Block In (Subject + Place + Camera): Verify silhouette, scale, perspective, and aspect ratio. Ignore micro-texture for now.</li><li>Pass 2 — Direct Mood (Style + Light &amp; Weather): Lock the physical medium, light motivation, shadow contrast, and 2–3 color palette.</li><li>Pass 3 — Polish &amp; Guard (Detail + Guardrail): Add 1–2 tactile foreground anchors and add a guardrail ONLY for an actual flaw you observed in Pass 2.</li></ul>
+          
+          
           
         </section><section class="l-sec" id="s-1">
-          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Diagnose before editing</h2>
-          <p>Before touching a word between passes, ask one question: 'What is the #1 visual defect in this frame?' If the camera is too tight, touch only the Camera phrase. If the lighting feels flat, touch only Light &amp; weather. Look at the Ice Throne Hall plate above—blocking the crystalline hall first, then adding 'aurora light' and 'frozen chandeliers', builds dramatic depth without clutter.</p>
+          <h2 class="h2"><span class="l-sec-num num l-role-txt">02</span> Seeing the 3-pass loop in action</h2>
+          <p>Watch how the Ice Throne Hall plate above evolves cleanly across three passes—each pass adding one deliberate layer without disturbing the previous layer:</p>
           
-          <div class="l-callout" data-kind="tip">
-            <div class="l-callout-head">
-              <span class="l-eyebrow">tip</span>
-              
-            </div>
-            <p class="l-callout-text">Keep a tiny scratchpad of 'proven phrases' that consistently deliver your favorite light or lens looks—just like PromptShare's Words section.</p>
-          </div>
+          
+          <div class="l-evo" aria-label="Prompt evolution from weak to expert">
+    <div class="l-evo-card" data-tier="weak">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Weak</span>
+        
+      </div>
+      <p class="l-evo-prompt prompt">Cool fantasy ice throne room</p>
+      <p class="l-evo-note fine">Pass 0: No scale, no camera height, flat generic blue lighting.</p>
+    </div><div class="l-evo-card" data-tier="better">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Better</span>
+        
+      </div>
+      <p class="l-evo-prompt prompt">Wide symmetrical view of a towering crystalline ice throne hall, fantasy illustration, pale emerald aurora light shining through vaulted glacial arches</p>
+      <p class="l-evo-note fine">Passes 1 + 2: Locks monumental scale, illustration medium, and a motivated overhead emerald light source.</p>
+    </div><div class="l-evo-card" data-tier="expert">
+      <div class="l-callout-head">
+        <span class="l-evo-tier">Expert</span>
+        <button type="button" class="btn btn-quiet btn-sm" data-copy-callout>Copy</button>
+      </div>
+      <p class="l-evo-prompt prompt">Wide symmetrical view of a towering crystalline ice throne hall, richly painted fantasy illustration, pale emerald and violet aurora light filtering through vaulted glacial ceilings, hanging frozen chandeliers and frost-veined reflections across polished ice floor — empty hall, no people, no text.</p>
+      <p class="l-evo-note fine">Pass 3: Adds vertical chandelier detail, floor reflections, and a clean guardrail keeping scale monumental.</p>
+    </div>
+  </div>
+          
         </section>
       </div>
 
       <section class="panel l-activity" id="activity">
         <div class="l-act-head">
-          <p class="l-eyebrow l-role-txt">Interactive activity · +25 XP</p>
-          <h2 class="h2">Practice the 3-Pass Loop on an Ice Hall</h2>
+          <p class="l-eyebrow l-role-txt">Live prompt coach sandbox · +25 XP</p>
+          <h2 class="h2">Live Prompt Coach: Complete a Full 3-Pass Prompt From Scratch</h2>
         </div>
         <div data-activity-host data-lesson-key="prompt-anatomy/iterative-refinement"></div>
-        <script type="application/json" data-activity-json>{"type":"upgrade","title":"Practice the 3-Pass Loop on an Ice Hall","basePrompt":"Ice throne room","steps":[{"label":"Pass 1: Block in Subject, Place & Framing","role":"camera","phrase":"Wide symmetrical view of a towering crystalline ice throne hall","explain":"Establishes grand scale, symmetry, and architectural structure first."},{"label":"Pass 2: Direct Style & Light","role":"light","phrase":"fantasy illustration, pale emerald aurora light filtering through vaulted glacial ceilings","explain":"Sets medium and a motivated, color-rich overhead light source."},{"label":"Pass 3a: Add Tactile Anchor Detail","role":"detail","phrase":"hanging frozen chandeliers and frost-veined reflections across polished ice floor","explain":"Adds vertical foreground/midground texture and floor bounce light."},{"label":"Pass 3b: Apply Targeted Guardrail","role":"guard","phrase":"empty hall, no people, no text","explain":"Keeps the throne room monumental and clean of distracting tiny figures."}]}</script>
+        <script type="application/json" data-activity-json>{"type":"write","title":"Live Prompt Coach: Complete a Full 3-Pass Prompt From Scratch","brief":"Write a complete, polished image prompt for a solitary coastal lighthouse during an approaching storm. Hit all 6 target roles cleanly (Subject, Place, Style, Camera, Light & weather, Detail, plus a Guardrail) with zero buzzwords.","placeholder":"Wide low-angle documentary photograph of a weathered stone lighthouse...","targetRoles":["subject","setting","camera","light","detail","guard"],"reference":"Wide low-angle 35mm documentary photograph of a weathered whitewashed stone lighthouse perched on jagged dark basalt sea cliffs during an approaching storm at dusk, warm rotating amber lantern beam cutting through sea spray and slate-blue rain clouds, foaming waves crashing below — no text, no watermarks.","referenceWhy":"All roles reinforce each other cleanly: low-angle wide framing gives monumental height, warm amber beam contrasts against cool storm clouds, and sea spray adds tactile atmosphere."}</script>
       </section>
 
       <section class="l-sources-box" id="sources">
@@ -190,7 +211,7 @@
       </section>
 
       <nav class="l-adj" aria-label="Adjacent lessons">
-        <a class="panel l-adj-card" href="/learn/prompt-anatomy/guardrails-and-negatives/"><span class="l-eyebrow">← Previous</span><strong>Guardrails: telling models what NOT to do</strong></a>
+        <a class="panel l-adj-card" href="/learn/prompt-anatomy/guardrails-and-negatives/"><span class="l-eyebrow">← Previous</span><strong>Guardrails: telling models what NOT to do without backfiring</strong></a>
         <span></span>
       </nav>
     </article>
@@ -199,8 +220,8 @@
       <div class="l-sticky">
         <p class="l-eyebrow">On this page</p>
         <ul>
-          <li><a href="#s-0">Why changing five things at once teaches nothing</a></li><li><a href="#s-1">Diagnose before editing</a></li>
-          <li><a href="#activity">Interactive activity</a></li>
+          <li><a href="#s-0">Why single-variable iteration beats blind rerolling</a></li><li><a href="#s-1">Seeing the 3-pass loop in action</a></li>
+          <li><a href="#activity">Interactive lab</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </div>

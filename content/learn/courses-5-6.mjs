@@ -1,12 +1,12 @@
 /**
- * Courses 5 & 6: Advanced -> Expert
- *   5. Advanced Control, Consistency & Hybrid Workflows
- *   6. Expert Craft: Debugging, Multi-Shot Directing & Systems
+ * Deep-Dive Courses 5 & 6 (Advanced)
+ *   Stage 5: Control, Consistency & Hybrid Workflows
+ *   Stage 6: Platform & Open-Weights Mastery (Midjourney, Grok, OpenAI, Google, FLUX/LoRA/ComfyUI)
  */
 
 export const courses56 = [
   /* ===================================================================== */
-  /* COURSE 5: ADVANCED CONTROL, CONSISTENCY & HYBRID WORKFLOWS            */
+  /* STAGE 5: ADVANCED CONTROL, CONSISTENCY & HYBRID WORKFLOWS             */
   /* ===================================================================== */
   {
     slug: "advanced-control-workflows",
@@ -14,301 +14,328 @@ export const courses56 = [
     level: "advanced",
     levelLabel: "Advanced",
     roleAccent: "style",
-    title: "Advanced Control, Consistency & Hybrid Workflows",
-    tagline: "Go beyond text-only rolls: keyframes, consistency, parameters, and surgical edits.",
+    title: "Control, Consistency & Hybrid Workflows",
+    tagline: "Go past text-only rolls: keyframes, consistency locks, CFG math, editing, and spatial control.",
     description:
-      "Text prompting alone hits a ceiling when you need the exact same character across six shots, a pixel-accurate keyframe, or a surgical edit. Synthesizing ControlNet research, Midjourney parameter docs, OpenAI image editing, Google Veo Image-to-Video, and xAI Imagine editing workflows, this course teaches production-grade control.",
+      "Text alone hits a ceiling the moment you need the exact same character across six scenes, a surgical fix on a 95%-perfect image, or pixel-accurate architectural perspective. Compiled from ControlNet, IP-Adapter, Prompt-to-Prompt, CFG research, and official OpenAI/Google/Midjourney/xAI docs, this course teaches full production control.",
     outcomes: [
-      "Master the Image-to-Video (I2V) workflow so you lock look-dev before animating motion.",
-      "Maintain consistent characters, wardrobes, and visual worlds across multiple outputs.",
-      "Tune aspect ratios, seeds, guidance scale (CFG), and stylization deliberately.",
-      "Decide cleanly between full regeneration, regional inpainting, first/last frame bridging, and spatial references.",
+      "Run an Image-to-Video (I2V) pipeline that locks visual look-dev before animating a single frame.",
+      "Hold character, wardrobe, and visual world consistency across multi-shot projects.",
+      "Control aspect ratio composition, Classifier-Free Guidance (CFG), and seed-locked A/B testing.",
+      "Choose accurately between regeneration, regional inpainting, first/last frame bridging, ControlNet, and IP-Adapter.",
     ],
     modules: [
       {
         slug: "image-to-video-pipeline",
-        title: "Image-first video: why pros generate the keyframe before animating",
-        summary: "Separating visual look development from motion direction is the #1 workflow upgrade in AI filmmaking.",
-        minutes: 9,
+        title: "Image-first video: why pros lock the keyframe before animating",
+        summary: "Decoupling look development from motion direction is the single biggest reliability upgrade in AI filmmaking.",
+        minutes: 10,
         plateId: "seed_video_futuristic_europa_station",
         sources: ["google-gemini-video", "google-veo-guide", "runway-prompting", "xai-docs"],
         keyTakeaways: [
-          "Generating a still image first lets you nail composition, lighting, face, and wardrobe cheaply—then feed that locked frame into Image-to-Video (I2V).",
-          "In I2V prompts, DO NOT re-describe every visual detail already in the image; focus 80% of the prompt on camera motion, subject action, and environmental physics.",
-          "Re-describing static details slightly differently from the keyframe causes the video to morph or fight the starting frame.",
+          "Still image models iterate 10× faster and give finer lighting/face/layout control than pure text-to-video.",
+          "Generate and polish your hero keyframe as a still first, then feed it into Image-to-Video (Veo, Grok Imagine Video, Runway, Sora).",
+          "In I2V prompts, spend 80% of your words on camera movement, subject motion, and air/water physics—do NOT re-describe static details already baked into the frame.",
+          "Contradicting the uploaded keyframe's angle, clothing, or lighting forces ugly mid-clip morphing.",
         ],
         sections: [
           {
-            heading: "Why text-to-video alone is the hard way",
+            heading: "Why pros almost never start complex video with pure T2V",
             body: [
-              "When you prompt text-to-video directly, the model has to solve two hard problems simultaneously on every roll: designing an appealing frame AND animating smooth physics. If the lighting is great but the character's jacket looks wrong, you lose the motion when you reroll.",
-              "Professional AI filmmakers split the job into two stages: Stage 1 uses a top still-image model to lock the exact composition, lighting, and character design as a keyframe. Stage 2 feeds that locked frame into Image-to-Video (Veo, Grok Imagine Video, Runway, Sora) and writes a clean, motion-focused prompt.",
+              "Pure Text-to-Video asks one model roll to solve composition, wardrobe, facial likeness, lighting color, AND temporal physics simultaneously. When 4 out of 5 are brilliant but the jacket color is wrong, rerolling throws away the motion magic too.",
+              "The Image-to-Video (I2V) two-stage pipeline separates the two crafts cleanly: Stage 1 uses your favorite still-image generator (plus optional inpainting) to lock a flawless 16:9 or 9:16 keyframe. Stage 2 uploads that locked frame to a video generator and writes a tight, pure-motion director's brief.",
+            ],
+            evolution: [
+              {
+                tier: "Weak",
+                prompt: "(With uploaded Europa keyframe) Photoreal 8K sci-fi movie scene of an icy moon with a glowing amber drill station, giant Jupiter sky, dramatic wide lens, ultra detailed",
+                note: "Repeats static elements already in the image and gives ZERO motion direction—so the video either freezes or drifts unpredictably.",
+              },
+              {
+                tier: "Better",
+                prompt: "(With uploaded Europa keyframe) Slow forward camera push toward the drill station while ice blows across the ground.",
+                note: "Directs camera path and wind motion cleanly without fighting the keyframe.",
+              },
+              {
+                tier: "Expert",
+                prompt: "(With uploaded Europa keyframe) Slow steady wide forward push across the cracked ice plain toward the glowing amber drill station; fine windblown ice crystals drift steadily left to right across the foreground while distant beacon lights pulse gently; low sub-zero wind ambience, no music.",
+                note: "Pure trajectory, directional secondary physics, subtle motivated light pulse, and matching acoustic floor—zero conflict with the locked image.",
+              },
             ],
           },
           {
-            heading: "How an I2V prompt differs from a T2V prompt",
+            heading: "The 3 I2V golden checks before generating",
             body: [
-              "Runway's and Google Veo's official guides stress the exact same rule: the input image already supplies the subject's face, clothes, colors, and architecture. Repeating all of those adjectives in text wastes attention—and if your wording contradicts a tiny detail in the image, the video hallucinates morphing transitions.",
+              "Before clicking animate on a keyframe, verify three things: (1) Does the keyframe have clean breathing room in the direction the subject will move? (2) Does the starting pose naturally lead into your requested motion (e.g., an already mid-stride walker is easier to animate than a stiff symmetrical statue)? (3) Does your I2V prompt match the exact lens and perspective already visible in the keyframe?",
             ],
-            callout: {
-              type: "example",
-              text: "T2V prompt: Slow wide push across the cracked ice plains of Europa, an amber-lit drill station glows on the horizon beneath Jupiter's swirling bands, windblown ice crystals...\nClean I2V prompt (given that exact Europa keyframe): Slow steady forward camera push toward the glowing drill station; fine ice crystals drift left-to-right across the cracked ice plain while warm amber beacon lights pulse gently.",
-            },
           },
         ],
         activity: {
           type: "fix",
-          title: "Convert a Redundant I2V Prompt into a Clean Motion Prompt",
-          prompt: "You already generated a perfect still keyframe of a woman holding a clear umbrella in the rain from directly overhead. You upload it to an Image-to-Video model. Which prompt will preserve the frame cleanest?",
+          title: "Write a Clean I2V Prompt Without Fighting the Keyframe",
+          prompt: "You already generated a crisp overhead still keyframe of a woman looking up through a clear plastic umbrella in light rain. You upload it to an Image-to-Video model. Which prompt preserves the frame cleanly?",
           options: [
             {
-              text: "'Static top-down camera; raindrops patter and stream down the clear umbrella canopy as she shifts her gaze slightly upward and blinks softly.'",
+              text: "'Locked-off static top-down camera; raindrops patter, bead, and stream down the clear umbrella canopy as she blinks softly and shifts her gaze slightly upward; gentle steady rain on plastic sound, no music.'",
               correct: true,
-              explain: "Exact! It keeps the camera aligned with the keyframe's angle and directs only the physics and subtle subject motion.",
+              explain: "Spot on! Camera angle stays faithful to the uploaded frame while directing rain physics, restrained micro-expression, and grounded Foley audio.",
             },
             {
-              text: "'Wide low-angle shot of a woman in a red raincoat on a sunny street pulling out an umbrella.'",
+              text: "'Wide low-angle tracking shot of a woman in a bright yellow trench coat running down a sunny street.'",
               correct: false,
-              explain: "Contradicting the uploaded keyframe's angle, weather, and clothing forces jarring morphs and melts the starting frame.",
+              explain: "Directly contradicting the uploaded keyframe's angle, clothing, and weather forces jarring surreal morphs.",
             },
             {
-              text: "'Ultra-detailed 8K masterpiece photo of a woman with an umbrella, DSLR 85mm, bokeh, cinematic color grade.'",
+              text: "'Editorial 85mm portrait photography, crisp bokeh, ultra sharp rain texture, natural skin tones.'",
               correct: false,
-              explain: "All style/camera static descriptors are already baked into the keyframe—leaving zero motion direction causes either a frozen clip or random unpredictable drift.",
+              explain: "All visual styling is already present in the uploaded image—leaving out motion verbs leaves the video generator guessing.",
             },
           ],
         },
       },
       {
         slug: "character-and-style-consistency",
-        title: "Keeping characters, outfits, and worlds consistent across shots",
-        summary: "Combine repeatable visual anchors, reference images, and palette locks so Shot 4 looks like it belongs with Shot 1.",
-        minutes: 10,
+        title: "Character, wardrobe & world consistency across multiple shots",
+        summary: "Combine locked text anchor blocks, neutral turnaround sheets, and visual references (--sref, IP-Adapter, multi-image conditioning).",
+        minutes: 11,
         plateId: "seed_video_portraits_reflection_subway",
-        sources: ["google-gemini-image", "midjourney-params", "openai-image-gen", "google-gemini-video"],
+        sources: ["google-gemini-image", "midjourney-params", "openai-image-gen", "ip-adapter", "google-gemini-video"],
         keyTakeaways: [
-          "Define a reusable 'Character Anchor Block' (3–5 unmistakable traits: age, hair silhouette, signature jacket/color, glasses/scarf) and paste it verbatim across shots.",
-          "Combine text anchors with visual references—style references (--sref), character references, or multi-image conditioning in Gemini/GPT Image.",
-          "Distinctive silhouettes and signature props hold consistency far better than subtle facial descriptors alone.",
+          "Write one verbatim 'Character Anchor Block' (age, unmistakable hair silhouette, signature garment & color, 1 personal prop) and reuse it identically in every shot.",
+          "Generate a clean neutral-lit 3-view 'character reference sheet' (front, 3/4, profile) before placing the character inside moody night scenes.",
+          "Combine text anchors with visual reference mechanisms: Midjourney `--sref`/character refs, Gemini & GPT Image multi-image conditioning, or IP-Adapter/LoRAs in open pipelines.",
         ],
         sections: [
           {
-            heading: "Build a reusable Character Anchor Block",
+            heading: "Why text alone drifts—and how to lock it down",
             body: [
-              "If Shot 1 calls your protagonist 'a man on a train' and Shot 2 calls him 'a young commuter in a dark coat', the model will generate two completely different people. Write a locked 15-to-25-word Character Anchor Block and keep it identical in every shot:",
+              "If Shot 1 calls your protagonist 'a man on a night train' and Shot 2 calls him 'a commuter walking down a rainy platform', the model treats them as two unrelated people. Even with strong text discipline, subtle facial features drift slightly across angles unless you combine two layers of consistency:",
             ],
-            callout: {
-              type: "example",
-              text: "Locked Character Anchor: 'a man in his thirties with a short trimmed beard, dark olive wool overcoat, and a worn charcoal knit scarf'\nShot 1: Gentle shot through a night train window of [Anchor] gazing at passing city reflections...\nShot 2: Wide platform shot as [Anchor] steps off a commuter train onto rain-slicked concrete...",
+            table: {
+              headers: ["Consistency Layer", "How You Build It", "What It Locks"],
+              rows: [
+                ["1. Character Anchor Block (Text)", "15–25 exact words pasted verbatim in every prompt: age, hair silhouette, signature coat color, distinctive prop.", "Wardrobe, silhouette, age, and instant viewer recognition across wide-to-tight cuts."],
+                ["2. Neutral Reference Sheet (Image)", "Generate a plain overcast 3-view turnaround (front, 3/4, side) of your hero first.", "Facial geometry, exact coat collar/buttons, and proportions for multi-image models."],
+                ["3. Style / Palette Reference", "Midjourney `--sref`, IP-Adapter style transfer, or shared World Lighting block.", "Color temperature, contrast curve, grain, and lens character across unrelated locations."],
+                ["4. First/Last Frame Video Chaining", "Export the final crisp frame of Clip 1 and feed it as the starting keyframe of Clip 2.", "Seamless continuous motion and lighting across extended 12–20s sequences."],
+              ],
             },
           },
           {
-            heading: "Reference-driven consistency (style & character)",
+            heading: "Distinctive silhouettes beat microscopic facial lists",
             body: [
-              "Modern platforms give you direct visual locks beyond text: Midjourney's Style Reference (`--sref`) transfers lighting and palette DNA across unrelated scenes; OpenAI GPT Image and Gemini multimodal generation accept 1–3 reference images of your character (e.g., a neutral turnaround sheet showing front, side, and 3/4 view) and place them reliably into brand-new angles and settings.",
-            ],
-            bullets: [
-              "Generate a clean neutral-lit 'character sheet' first before placing the character in dramatic night lighting.",
-              "Give each character one unmistakable color/prop anchor (amber tortoiseshell glasses, olive wool coat, silver braids).",
-              "Keep lighting language and lens focal length consistent across all shots in the same scene.",
+              "Think of iconic film characters: a mustard raincoat, amber tortoiseshell glasses, a silver braid, a crimson woven scarf. Human viewers (and diffusion models!) track silhouette and one signature color far more reliably across wide shots, over-the-shoulder shots, and close-ups than 20 adjectives about cheekbone geometry.",
             ],
           },
         ],
         activity: {
           type: "upgrade",
-          title: "Build a Reusable Character Consistency Anchor",
-          basePrompt: "A woman exploring a rainy city",
+          title: "Consistency Lab: Build a Verbatim Character Anchor Block",
+          basePrompt: "A woman exploring a rainy city at night",
           steps: [
             {
-              label: "Lock clear age & hair silhouette",
+              label: "Lock age & repeatable hair silhouette",
               role: "subject",
               phrase: "a woman in her early forties with shoulder-length dark wavy hair tucked behind one ear",
-              explain: "Gives repeatable age and hair geometry across camera angles.",
+              explain: "Repeatable age and hair silhouette carry clearly across front, side, and 3/4 angles.",
             },
             {
-              label: "Add an unmistakable signature garment",
+              label: "Assign one unmistakable signature garment",
               role: "detail",
-              phrase: "wearing a structured mustard-ochre raincoat over a charcoal turtleneck",
-              explain: "A bold signature coat color anchors continuity instantaneously from wide shots to close-ups.",
+              phrase: "wearing a structured mustard-ochre wool coat over a charcoal turtleneck",
+              explain: "One bold signature coat color anchors instant continuity even in wide establishing shots.",
             },
             {
-              label: "Add a consistent personal prop",
+              label: "Attach a recurring personal prop",
               role: "detail",
               phrase: "carrying a worn brown leather satchel and a clear dome umbrella",
-              explain: "Consistent props bridge wide establishing frames and tight detail inserts.",
+              explain: "Consistent props connect wide shots seamlessly to tight detail inserts.",
             },
             {
-              label: "Lock recurring scene palette",
+              label: "Lock shared World Lighting across all shots",
               role: "light",
               phrase: "cool slate twilight rain with warm tungsten storefront reflections",
-              explain: "Keeping light temperature consistent ensures shots cut together seamlessly.",
+              explain: "Shared color temperature ensures every scene cuts together like one real film.",
             },
           ],
         },
       },
       {
         slug: "parameters-seeds-and-ratios",
-        title: "Aspect ratios, seeds, guidance scale (CFG), and stylization",
-        summary: "Understand the hidden knobs under the hood—so you compose for the frame and balance prompt strictness against polish.",
-        minutes: 10,
+        title: "Aspect ratios, seeds, Classifier-Free Guidance (CFG) & stylization",
+        summary: "Understand the mathematical controls behind generation so you stop guessing and run real controlled experiments.",
+        minutes: 11,
         plateId: "seed_video_cyberpunk_aerial_cable_favela",
-        sources: ["cfg", "hf-diffusion", "midjourney-params", "google-imagen-guide"],
+        sources: ["cfg", "hf-diffusion", "midjourney-params", "google-imagen-guide", "bfl-flux-docs"],
         keyTakeaways: [
-          "Aspect ratio changes composition—never generate a square 1:1 image and crop it to 16:9 cinema.",
-          "Classifier-Free Guidance (CFG) controls how tightly the model obeys your prompt versus staying natural; too low drifts off-topic, too high burns colors and contrast.",
-          "Seeds fix the starting noise pattern so you can run controlled A/B tests changing one single phrase at a time.",
+          "Aspect ratio dictates how the model composes negative space, horizon height, and eye lines—never generate 1:1 and crop to 16:9.",
+          "Classifier-Free Guidance (CFG) scales how strongly denoising obeys your text versus staying inside natural image statistics.",
+          "Too-low CFG drifts off-prompt; too-high CFG produces 'deep-fried' oversaturation, crispy halos, and crushed blacks.",
+          "Locking a random seed lets you run true scientific A/B tests changing one single phrase at a time.",
         ],
         sections: [
           {
-            heading: "Composing for aspect ratio",
+            heading: "Composing intentionally for every aspect ratio",
             body: [
-              "A 16:9 widescreen frame invites sweeping horizontal motion, wide skylines, and two-person dialogue blocking. A 9:16 vertical frame favors towering architecture, tall waterfalls, and full-body portraits. Always pick the target aspect ratio BEFORE generating so the model arranges negative space, horizon lines, and eye lines for that exact canvas.",
+              "Every aspect ratio creates a different visual stage:",
+            ],
+            table: {
+              headers: ["Aspect Ratio", "Best Visual Fit", "Compositional Habit"],
+              rows: [
+                ["16:9 / 21:9 Widescreen", "Cinema stills, landscapes, cityscapes, video plates, two-person scenes", "Use horizontal leading lines, rule-of-thirds offsets, and sweeping environmental depth."],
+                ["3:2 / 4:3 Editorial", "Classic 35mm photography, magazine features, balanced portraits", "Versatile all-rounder with natural documentary proportions."],
+                ["1:1 Square", "Icons, album covers, centered product/graphic design", "Works well for strong geometric symmetry and tight focal objects."],
+                ["4:5 / 2:3 Portrait", "Editorial vertical portraits, book covers, tall doorways", "Gives breathing room above the head and integrates wardrobe naturally."],
+                ["9:16 Vertical", "Mobile video, waterfalls, tall canyons, towering architecture", "Stack vertical foreground-to-sky layers; avoid wide horizontal pan moves."],
+              ],
+            },
+          },
+          {
+            heading: "How Classifier-Free Guidance (CFG) works under the hood",
+            body: [
+              "Introduced by Ho & Salimans (2022), Classifier-Free Guidance runs two noise predictions at each step: one conditioned on your prompt and one unconditioned (empty prompt). It then extrapolates along the difference vector multiplied by the guidance scale `w`.",
+              "At low guidance (`1.5–3.5` on modern flow-matching models like FLUX, or low `--stylize` in Midjourney), outputs stay restrained, photographic, and subtle. At excessive guidance (`12–20+` on older diffusion models), extrapolation overshoots realistic pixel bounds—burning saturation, creating harsh halo edges around silhouettes, and crushing shadows into muddy black.",
             ],
           },
           {
-            heading: "Classifier-Free Guidance (CFG) and stylization",
+            heading: "Scientific prompt iteration with fixed seeds",
             body: [
-              "Under the hood of diffusion models lies Classifier-Free Guidance (Ho & Salimans, 2022). During denoising, the model predicts the image *with* your prompt and *without* your prompt, then pushes further in the prompt's direction multiplied by the guidance scale:",
-            ],
-            bullets: [
-              "Low guidance (or low --stylize) — Natural, subtle, restrained, faithful to literal wording (great for documentary realism).",
-              "Balanced guidance — Clean alignment with crisp lighting and coherent anatomy (best default for 90% of work).",
-              "Over-cranked guidance — 'Deep-fried' look: oversaturated neon edges, harsh clipped shadows, and brittle textures.",
-            ],
-          },
-          {
-            heading: "Using seeds for scientific prompt testing",
-            body: [
-              "Remember Course 1: generation starts from random noise. A seed number locks that exact initial static grid. On models supporting seeds (Midjourney `--seed`, Imagen/FLUX/open diffusion APIs), locking the seed while swapping ONE phrase (`dusk` → `soft overcast`) shows you the exact isolated effect of that word.",
+              "Because denoising starts from a pseudo-random noise grid keyed by a `seed` integer, locking the seed holds initial layout nearly steady while you test ONE phrase change (`dusk` → `soft overcast`, or `35mm` → `85mm`). Whenever a platform exposes seed control, use it to prove whether a phrase actually helped.",
             ],
           },
         ],
         activity: {
           type: "fix",
-          title: "Parameter Troubleshooting",
-          prompt: "You cranked the guidance scale (CFG) to maximum trying to force a model to include every detail of your prompt, and now the image has crunchy oversaturated halos and harsh fried shadows. Why?",
+          title: "Diagnose Deep-Fried CFG Artifacts",
+          prompt: "You increased guidance scale (CFG) way above default because the model missed one minor background lamp in your prompt. Now the entire image has oversaturated neon skin, crunchy halo edges, and crushed black shadows. What happened and how do you fix it?",
           options: [
             {
-              text: "Excessive Classifier-Free Guidance overshoots the natural image distribution, creating contrast clipping and oversaturated color artifacts. Lower CFG back into the balanced zone and simplify the prompt.",
+              text: "Over-cranked CFG extrapolated denoising beyond natural image distributions. Return CFG to the model's balanced sweet spot, simplify competing details, and move the lamp phrase closer to the front of the prompt.",
               correct: true,
-              explain: "Spot on! High CFG pushes denoising trajectories outside natural pixel statistics. Simplifying competing details + using moderate guidance gives far cleaner fidelity.",
+              explain: "Exact! Guidance scale cannot force an overcrowded prompt cleanly—balanced CFG plus clearer front-loaded phrasing gives both prompt obedience and natural tonal range.",
             },
             {
-              text: "The aspect ratio needs to be changed to 1:1 square.",
+              text: "Switch aspect ratio from 16:9 to 1:1 square to repair color clipping.",
               correct: false,
-              explain: "Aspect ratio affects composition, not CFG oversaturation artifacts.",
+              explain: "Aspect ratio changes composition, not CFG oversaturation.",
             },
             {
-              text: "The seed number was too small—picking a 9-digit seed fixes color clipping.",
+              text: "Pick a much larger random seed number like 999999999.",
               correct: false,
-              explain: "Seed numbers are just random-number initializers; larger numbers aren't higher quality.",
+              explain: "Seed numbers are arbitrary random initializers—larger numbers do not reduce CFG clipping.",
             },
           ],
         },
       },
       {
         slug: "editing-inpainting-and-extension",
-        title: "Surgical fixes: inpainting, outpainting, and first/last frame bridging",
-        summary: "Stop throwing away 95%-perfect outputs. Learn when to regenerate versus when to apply surgical edits.",
-        minutes: 9,
+        title: "Surgical fixes: inpainting, outpainting & first/last frame bridging",
+        summary: "Stop throwing away 95%-perfect generations. Master regional inpainting, preservation-anchored edits, and video keyframe bridging.",
+        minutes: 10,
         plateId: "seed_video_cyberpunk_chrome_koi",
-        sources: ["openai-image-gen", "google-gemini-image", "google-gemini-video", "xai-docs"],
+        sources: ["openai-image-gen", "google-gemini-image", "google-gemini-video", "xai-docs", "prompt-to-prompt"],
         keyTakeaways: [
-          "If composition or lighting is broken, regenerate from scratch; if 90% is great and one object/hand/sign is flawed, use targeted editing or inpainting.",
-          "In conversational image editing (GPT Image, Gemini, Grok Imagine Edit), state BOTH what changes AND what must stay untouched.",
-          "First-and-last-frame video bridging lets you specify exact start and end keyframes so the model interpolates a controlled visual transition.",
+          "Follow the 90% Rule: if composition and lighting are broken, regenerate; if 90% is great and one sign/hand/object is flawed, edit surgically.",
+          "In conversational image editing (GPT Image, Gemini, Grok Imagine Edit, FLUX Kontext), explicitly state BOTH what changes AND what must stay identical.",
+          "Use outpainting to rescue cramped crops cleanly instead of stretching or regenerating from scratch.",
+          "First-and-last-frame video bridging lets you design exact opening and closing keyframes and have the video model interpolate the transition.",
         ],
         sections: [
           {
-            heading: "The 90% rule: regenerate vs. edit",
+            heading: "Writing preservation-anchored surgical edits",
             body: [
-              "Beginners burn dozens of rolls regenerating an entire scene just to remove one awkward coffee cup or fix a crooked hand. Once composition, subject pose, and lighting hit 90% of your vision, switch to surgical editing:",
-            ],
-            bullets: [
-              "Inpainting / region edit — Mask or specify only the flawed area ('replace the garbled background poster with plain weathered brick matching the dim warm shadow').",
-              "Outpainting / expand — Extend a tight frame horizontally or vertically when you need room for headlines or a wider cinema crop.",
-              "First + Last Frame video — Upload Frame A (closed lantern) and Frame B (glowing open lantern) to Veo or modern video tools, then prompt only the physical transition between them.",
+              "When people run a conversational edit turn ('make her scarf blue'), models sometimes subtly shift facial features, camera framing, or background light at the same time. Both OpenAI's image editing guide and Google's Gemini editing docs highlight a clean safeguard: state the exact surgical change AND explicitly lock everything else:",
             ],
             callout: {
-              type: "tip",
-              text: "When writing a conversational edit prompt, explicitly anchor preservation: 'Change the scarf color from red to deep slate blue; keep her pose, expression, lighting, camera angle, and background identical.'",
+              type: "example",
+              text: "Surgical Edit Formula:\n\"Replace the garbled background neon sign on the left with weathered dark brick bathed in soft out-of-focus amber bokeh. Keep the subject's face, expression, spectacles, coat, lighting direction, camera angle, and overall color grade completely unchanged.\"",
             },
+          },
+          {
+            heading: "First + Last Frame video bridging",
+            body: [
+              "One of the most powerful advanced video controls (available in Veo, Runway, and modern video pipelines) is uploading BOTH a start keyframe (Frame A) and an end keyframe (Frame B). For example, Frame A is a close-up of a dark unlit stone lantern at twilight; Frame B is the exact same lantern warmly illuminated as fireflies rise around it. Your prompt then directs only the transition pace and physical lighting shift—giving near-100% control over where the shot lands.",
+            ],
           },
         ],
         activity: {
           type: "fix",
-          title: "Decision Lab: Regenerate or Edit?",
-          prompt: "You generated an editorial portrait where lighting, framing, freckles, and lens bokeh are extraordinary—but one background neon sign has misspelled letters. What is the smartest move?",
+          title: "Regenerate vs. Surgical Edit Decision",
+          prompt: "You generated an extraordinary 16:9 still of a misty harbor pier—light, reflections, composition, and mood are 10/10—except one tiny extra sixth finger appears on the fisherman's hand gripping the rope. What is the professional next move?",
           options: [
             {
-              text: "Run a targeted inpaint/edit instructing the model to replace the background sign with soft out-of-focus warm amber bokeh while keeping the subject and lighting identical.",
+              text: "Mask only the hand/rope region for regional inpainting (or run a preservation-anchored conversational edit fixing only the hand to five natural fingers gripping the rope while locking everything else unchanged).",
               correct: true,
-              explain: "Correct! Preserving a 95%-great image with one clean regional edit beats gambling on a brand-new full regeneration.",
+              explain: "Correct! Preserving a 10/10 frame with a 15-second regional fix beats rolling the dice on 20 fresh full-frame generations.",
             },
             {
-              text: "Discard the image completely and rewrite the entire prompt from zero.",
+              text: "Delete the image and rewrite the whole prompt from scratch.",
               correct: false,
-              explain: "Full regeneration throws away lighting and expression magic that's already solved.",
+              explain: "Full regeneration throws away rare lighting and compositional perfection over a tiny localized flaw.",
             },
             {
-              text: "Run the image through 6 consecutive full-image style transfers.",
+              text: "Apply 5 full-image img2img style transfers at high denoise strength.",
               correct: false,
-              explain: "Chaining full-image passes degrades sharpness and alters facial likeness.",
+              explain: "High-denoise full-image passes alter the whole scene and degrade crisp detail.",
             },
           ],
         },
       },
       {
         slug: "structural-control-and-references",
-        title: "Depth maps, pose references, ControlNet, and layout control",
-        summary: "When exact geometry matters—architecture, product placement, specific human poses—text alone isn't enough.",
-        minutes: 10,
+        title: "Spatial conditioning: ControlNet (depth, edge, pose) & IP-Adapter",
+        summary: "When exact geometry, architectural lines, brand silhouettes, or exact poses are non-negotiable, hand the model pixels alongside words.",
+        minutes: 11,
         plateId: "seed_video_cyberpunk_bioluminescent_tattoo",
-        sources: ["controlnet", "hf-diffusion", "mit-6s087", "openai-image-gen"],
+        sources: ["controlnet", "ip-adapter", "hf-diffusers", "comfyui-docs", "mit-6s087"],
         keyTakeaways: [
-          "Text describes *what* should appear; spatial conditioning (ControlNet, depth maps, pose skeletons, rough sketches) locks *exactly where* it sits in pixels.",
-          "Depth maps preserve 3D room/scene geometry while letting you completely restyle materials and lighting.",
-          "Even without local ControlNet pipelines, sketching a rough block-in layout or using reference photos in multimodal models gives massive spatial control.",
+          "Text describes *what* appears; spatial conditioning (ControlNet depth, Canny edge, lineart, OpenPose) locks *exactly where* it sits.",
+          "IP-Adapter injects visual reference embeddings (style, texture, or face identity) into decoupled cross-attention without retraining a model.",
+          "Match control weight carefully: too strong produces stiff, traced-looking renders; balanced strength (0.55–0.85) preserves geometry while letting light breathe.",
         ],
         sections: [
           {
-            heading: "How spatial conditioning works (ControlNet & beyond)",
+            heading: "Choosing the exact spatial control map",
             body: [
-              "Introduced by Zhang, Rao & Agrawala (2023), ControlNet showed how to attach a lightweight spatial guide alongside text conditioning during diffusion. Instead of hoping words like 'arm raised slightly left at a 45-degree angle' land accurately, you hand the model a geometric map:",
+              "ControlNet (Zhang, Rao & Agrawala, 2023) and IP-Adapter (Ye et al., 2023) unlocked studio-grade repeatability. Use this reference guide to match the control method to your creative constraint:",
             ],
-            bullets: [
-              "Pose (OpenPose skeleton) — Locks exact human body posture, head tilt, and limb placement across different outfits and styles.",
-              "Depth map — Encodes distance from camera (near = bright, far = dark); ideal for restyling an interior room or 3D blockout without shifting walls.",
-              "Edge / Canny / Lineart — Turns a clean architectural drawing, comic ink sketch, or product wireframe directly into fully lit rendered imagery.",
-              "Multimodal reference sketches — Modern hosted models (GPT Image, Gemini) can read a rough hand-drawn box layout or reference photo alongside your text instructions.",
-            ],
+            table: {
+              headers: ["Control Method", "Input Guide", "What It Locks", "Best Real-World Use"],
+              rows: [
+                ["Depth Map", "Grayscale distance map (near = bright, far = dark)", "3D room layout, perspective, foreground/background volumes", "Restyling a 3D Blender clay render into 4 different lighting moods without moving furniture"],
+                ["Canny / SoftEdge / Lineart", "Crisp or soft contour outline drawing", "Exact silhouettes, architectural facades, product edges, comic ink lines", "Turning rough architectural sketches or CAD linework into photoreal renderings"],
+                ["OpenPose Skeleton", "Stick-figure joint/hand/face keypoints", "Exact human posture, multi-person blocking, gesture angles", "Matching specific storyboard poses across different characters or outfits"],
+                ["IP-Adapter (Style / Face)", "One or more reference photos/paintings", "Brushwork, color palette, fabric feel, or facial identity", "Keeping one unified art style or protagonist identity across a 20-image deck"],
+                ["Tile / Upscale Control", "Original low-res image split into tiles", "Global color and structure while hallucinating crisp micro-detail", "High-resolution 4K print upscaling without distorting faces"],
+              ],
+            },
           },
           {
-            heading: "Choosing the lightest tool that solves the problem",
+            heading: "Avoiding the 'rigid trace' trap",
             body: [
-              "Don't over-engineer simple explorations with heavy multi-ControlNet stacks—text alone is faster for ideation. Reach for structural control the moment exact camera perspective, brand product silhouette, or multi-character blocking becomes non-negotiable.",
+              "A classic advanced mistake is leaving ControlNet strength at `1.0` all the way to step 100%. Doing so locks every pixel edge so rigidly that natural shadows, atmospheric fog, or painterly brushwork can't soften contours. Stopping spatial guidance around 70–85% of denoising steps (or using SoftEdge instead of razor-hard Canny) preserves exact layout while letting the final steps render organic light and surface realism.",
             ],
           },
         ],
         activity: {
           type: "fix",
-          title: "Pick the Right Spatial Control",
-          prompt: "An architect has a clean grey 3D clay render of a living room and wants to explore three lighting moods (morning sun, stormy dusk, warm evening lamps) without moving a single chair or window. Which method is ideal?",
+          title: "Pick the Right Spatial Conditioning Tool",
+          prompt: "An interior designer exports a clean grey 3D clay render of a client's café and wants to show three completely different material/lighting concepts (Scandinavian oak daylight, moody walnut dusk, industrial brick rain) without shifting a single table, window, or ceiling beam. Which approach is best?",
           options: [
             {
-              text: "Condition on the 3D render's Depth/Edge structure (or pass the clay render as an exact layout reference) while varying only the Lighting and Material prompt.",
+              text: "Extract a Depth (and light SoftEdge) control map from the 3D clay render at ~0.75 strength so every wall and chair stays locked in 3D space while varying only the Material and Lighting prompt.",
               correct: true,
-              explain: "Exact! Depth/edge conditioning locks every wall, window, and chair in 3D space while giving the model freedom to render realistic light, textures, and reflections.",
+              explain: "Exact! Depth conditioning locks true 3D room volume while allowing complete freedom over wood grain, reflections, and light motivation.",
             },
             {
-              text: "Try to describe the exact X/Y pixel coordinates of every chair in plain English text.",
+              text: "Use only an OpenPose human skeleton map.",
               correct: false,
-              explain: "Text prompts cannot reliably reproduce exact architectural CAD coordinates.",
+              explain: "OpenPose tracks human joints, not architectural furniture and room geometry.",
             },
             {
-              text: "Use only a Pose skeleton map.",
+              text: "Describe the exact meter measurements of every table and beam in plain English text without passing the clay render.",
               correct: false,
-              explain: "Pose maps track human joints, not room architecture and furniture depth.",
+              explain: "Text-only prompts cannot guarantee pixel-accurate CAD layout fidelity across multiple renders.",
             },
           ],
         },
@@ -317,302 +344,296 @@ export const courses56 = [
   },
 
   /* ===================================================================== */
-  /* COURSE 6: EXPERT PROMPT CRAFT                                         */
+  /* STAGE 6: PLATFORM & OPEN-WEIGHTS MASTERY                              */
   /* ===================================================================== */
   {
-    slug: "expert-prompt-craft",
+    slug: "platform-and-open-weights",
     stage: 6,
-    level: "expert",
-    levelLabel: "Expert",
-    roleAccent: "camera",
-    title: "Expert Craft: Debugging, Multi-Shot Directing & Systems",
-    tagline: "Think like a visual director and prompt systems engineer.",
+    level: "advanced",
+    levelLabel: "Advanced",
+    roleAccent: "setting",
+    title: "Platform & Open-Weights Mastery",
+    tagline: "Speak every major tool's native dialect: Midjourney, Grok, GPT Image, Imagen/Veo & FLUX/ComfyUI.",
     description:
-      "The final stage turns good instincts into repeatable mastery. Drawing on Anthropic's evaluation and structured prompting principles, OpenAI's systematic debugging practices, Google's filmmaking frameworks, and MIT's foundation-model insights, you will debug tricky failure modes, prevent attribute bleed, translate briefs across models, direct cohesive multi-shot sequences, and build LLM prompt co-pilots.",
+      "True experts don't paste the exact same syntax blindly into every tool. Synthesizing official docs from Midjourney, xAI (Grok), OpenAI, Google AI/Cloud, Black Forest Labs (FLUX), Hugging Face Diffusers/PEFT, and ComfyUI, this course gives you deep hands-on fluency across both hosted frontier platforms and local open-weights pipelines.",
     outcomes: [
-      "Diagnose and surgically fix the 10 most common image and video artifacts.",
-      "Eliminate color and attribute bleed in complex multi-subject scenes.",
-      "Translate one visual brief cleanly across Midjourney, Grok Imagine, GPT Image, Imagen, and Veo.",
-      "Storyboard cohesive multi-shot AI sequences and use LLMs as structured visual prompt co-pilots.",
+      "Command Midjourney's complete parameter system (--ar, --stylize, --chaos, --weird, --sref, --no, :: weights).",
+      "Write native prompts for Grok Imagine 2.0 & Video 1.5, OpenAI GPT Image & Sora, and Google Imagen, Gemini & Veo.",
+      "Master open-weights pro stacks: FLUX prompting, LoRA adapters, and modular ComfyUI node pipelines.",
+      "Route any real creative project immediately to the exact model family that excels at it.",
     ],
     modules: [
       {
-        slug: "systematic-debugging",
-        title: "Diagnostic playbook: fixing the 10 most common image & video flaws",
-        summary: "When an output fails, map the symptom straight to its root cause—and change only the exact lever that fixes it.",
+        slug: "midjourney-deep-dive",
+        title: "Midjourney V7 / V8.2 mastery: syntax, weights & parameters",
+        summary: "Move beyond default square aesthetics—master exact Midjourney flags, style references, multi-prompts, and documentary restraint.",
+        minutes: 11,
+        plateId: "seed_comic_q_rooftop_courier",
+        sources: ["midjourney-basics", "midjourney-params"],
+        keyTakeaways: [
+          "Midjourney excels at evocative composition, lighting mood, editorial illustration, and art direction—keep phrasing dense with visual nouns and light cues.",
+          "Lower `--stylize` (0–100) for literal documentary restraint; raise it (250–600) for dramatic painterly flair.",
+          "Use `--sref` (Style Reference) to transfer exact lighting/palette DNA across a whole series, and `--no` to subtract unwanted tokens cleanly.",
+          "Multi-prompt weights (`::`) let you balance two competing concepts mathematically instead of repeating words.",
+        ],
+        sections: [
+          {
+            heading: "Essential Midjourney parameter playbook",
+            body: [
+              "Flags go at the very end of your Midjourney prompt separated by spaces. Here are the high-leverage controls you will actually use in real work:",
+            ],
+            table: {
+              headers: ["Parameter", "Range / Example", "What It Actually Controls"],
+              rows: [
+                ["--ar", "--ar 16:9 / --ar 4:5 / --ar 2:3", "Sets canvas aspect ratio before denoising so composition fits the frame naturally."],
+                ["--stylize (-s)", "0 to 1000 (default 100)", "Low (0–50) = strict literal adherence & plain realism; High (250–750) = rich dramatic art direction."],
+                ["--chaos (-c)", "0 to 100 (default 0)", "Controls variety across your 4-image grid. Use 15–30 during early ideation, 0 when locking down."],
+                ["--no", "--no text, watermark, blur", "Dedicated negative subtraction—cleaner than writing 'no text' inside the positive sentence."],
+                ["--sref", "--sref <url or code>", "Transfers lighting, color grade, and medium texture from a reference image without copying its subject."],
+                ["--seed", "--seed 123456", "Locks initial noise grid for controlled single-phrase A/B comparisons."],
+                ["--weird (-w)", "0 to 3000 (default 0)", "Pushes unconventional surreal art direction; keep 0 for commercial/editorial realism."],
+                ["Multi-prompt (::)", "misty harbor::2 amber lanterns::1", "Separates concepts and assigns relative mathematical weight (preventing blending)."],
+              ],
+            },
+          },
+          {
+            heading: "Taming Midjourney's 'too pretty' bias",
+            body: [
+              "Midjourney's aesthetic tuning naturally nudges ordinary prompts toward glamorous studio polish. When you want raw 35mm documentary grit, explicitly signal restraint: pair 'candid documentary photograph, soft overcast light, natural unretouched texture' with `--stylize 40` (or `--raw` mode where available). Look at PromptShare's Midjourney V8.2 nature and street plates—tight nouns plus restrained framing produce breathtaking realism.",
+            ],
+          },
+        ],
+        activity: {
+          type: "write",
+          title: "Live Prompt Coach: Craft a Native Midjourney V8.2 Prompt",
+          brief: "Write a widescreen Midjourney prompt for a rain-soaked cyberpunk ramen alley at dusk with wet neon reflections, street-level 35mm framing, and native Midjourney flags (--ar 16:9, --stylize or --no).",
+          placeholder: "Street-level 35mm photograph of a rain-soaked night alley... --ar 16:9 --no text, watermark",
+          targetRoles: ["setting", "camera", "light", "detail", "guard"],
+          mode: "midjourney",
+          reference: "Street-level 35mm documentary photograph of a narrow rain-soaked cyberpunk ramen alley at dusk, steaming soup stall under warm amber paper lanterns, wet asphalt mirroring cyan and magenta storefront glow, soft background commuter blur --ar 16:9 --stylize 75 --no readable text, watermark",
+          referenceWhy: "Dense concrete visual nouns upfront, motivated warm-vs-cool reflections, balanced `--stylize 75` for realism, widescreen `--ar 16:9`, and clean `--no` subtraction.",
+        },
+      },
+      {
+        slug: "grok-imagine-deep-dive",
+        title: "Grok Imagine 2.0 & Video 1.5: native dialect & real plate patterns",
+        summary: "Study how PromptShare's 500+ Grok Imagine image and video plates achieve crisp grounded realism and smooth 60fps camera motion.",
         minutes: 10,
         plateId: "seed_video_portraits_fisherwoman_mist",
-        sources: ["anthropic-prompting", "openai-prompting", "google-veo-guide", "runway-prompting"],
+        sources: ["xai-docs"],
         keyTakeaways: [
-          "Every visual artifact has a predictable cause: plastic skin → quality buzzwords; jitter → conflicting camera moves; morphing → too many actions in one clip; muddy mood → unmotivated lighting.",
-          "Treat debugging like engineering: isolate one failure symptom, form one hypothesis, change one phrase, compare side by side.",
-          "Knowing when a prompt is *fighting itself* saves 80% of wasted generations.",
+          "Grok Imagine 2.0 responds best to direct, plain-English descriptive sentences—skip comma-soup buzzwords and foreign CLI flags.",
+          "It excels at crisp architectural geometry, candid street scenes, natural portraits, and literal spatial placement.",
+          "Grok Imagine Video 1.5 shines with calm, explicit opening camera cues ('Gentle cinematic slow drift...', 'Slow crane down...', 'Top-down macro view...') paired with one clear environmental physics beat.",
         ],
         sections: [
           {
-            heading: "The Symptom → Root Cause → Surgical Fix matrix",
+            heading: "What works best on Grok Imagine 2.0 (Images)",
             body: [
-              "Keep this field-tested diagnostic table in your head whenever an output falls short:",
+              "Because PromptShare hosts over 320 Grok Imagine 2.0 image plates and 180+ Grok Imagine Video 1.5 clips, we have extensive empirical evidence of its sweet spot. Grok Imagine 2.0 handles clear declarative clauses effortlessly: open with the medium/framing ('Photoreal...', 'Editorial magazine portrait of...'), state the grounded location and camera level ('at street level', 'from elevated distance'), attach motivated light, and close with clean plain-English guardrails ('no readable faces', 'no watermarks').",
             ],
-            bullets: [
-              "Waxy / plastic skin → Cause: 'flawless, 8k, HDR, hyperrealistic'. Fix: Replace with 'natural skin texture, soft overcast window light, 85mm candid photo'.",
-              "Flat, lifeless lighting → Cause: Missing light source/time of day. Fix: Name one motivated light + shadow direction ('warm bedside lamp against cool dusk window').",
-              "Subject cut off awkwardly → Cause: Wrong aspect ratio or missing shot scale. Fix: Match aspect ratio to subject + state shot scale first ('full-body wide shot').",
-              "Crowds with melted faces → Cause: Too many mid-distance people. Fix: Add 'shallow depth of field, soft background passerby motion, no readable faces'.",
-              "Video subject morphs mid-clip → Cause: Multi-beat script or abrupt action. Fix: Strip to ONE continuous physical motion + calm pacing ('slow, steady').",
-              "Video camera jitters/warps → Cause: Two conflicting camera verbs or missing speed cue. Fix: Keep ONE slow trajectory ('gentle locked-off' or 'slow dolly push-in').",
-              "Garbled unintended text → Cause: Storefronts/books/posters without a guardrail. Fix: Add 'no readable text, no watermarks' or quote 1–3 exact words.",
-              "Background collapses into generic mush → Cause: Over-crowded prompt ignoring Place. Fix: Cut minor props and specify 1 clear foreground + 1 background landmark.",
+          },
+          {
+            heading: "The winning Grok Imagine Video 1.5 opening cadence",
+            body: [
+              "Look across PromptShare's highest-rated Grok Imagine Video 1.5 clips—Fisherwoman in the Morning Mist, Potter by the Window, Reflection on the Night Train, Reader on the Library Ladder. Almost every single one follows an unmistakable three-clause rhythm:",
             ],
+            callout: {
+              type: "example",
+              text: "Clause 1 (Camera & Pace): Gentle cinematic slow drift beside a wooden boat on a misty lake at dawn,\nClause 2 (Subject & Micro-Action): an elderly fisherwoman in a weathered wool jacket steadies her wooden oar and watches the quiet shoreline,\nClause 3 (Secondary Physics & Light): soft morning mist curling above glassy dark water catching pale rose dawn light, gentle widening ripples trailing the hull.",
+            },
           },
         ],
         activity: {
-          type: "fix",
-          title: "Expert Debugger: Isolate the Root Cause",
-          prompt: "A video prompt reads: 'Epic drone sweep zooming fast through a bustling cyberpunk street while a courier backflips off a billboard reading \"FUTURE CITY 2099\", handheld shaky cam, 8K hyperrealistic.' The clip flickers wildly, the billboard text melts, and the courier's legs blur into sparks. What is the root cause?",
-          options: [
+          type: "upgrade",
+          title: "Grok Imagine Video 1.5 Lab: Build the 3-Clause Rhythm",
+          basePrompt: "A man riding a night subway train",
+          steps: [
             {
-              text: "Three compounded failures: contradictory camera instructions (drone sweep + handheld shaky cam), fast acrobatic motion, and moving small typography inside one short clip.",
-              correct: true,
-              explain: "Master-level diagnosis! Fixing it requires committing to ONE smooth camera path (e.g., slow lateral tracking), one controlled motion beat, and either removing readable moving text or locking it on a slow still keyframe.",
+              label: "Clause 1: Calm camera position & framing",
+              role: "camera",
+              phrase: "Gentle cinematic eye-level shot looking through a rain-streaked night commuter train window",
+              explain: "Sets an intimate, grounded camera vantage with zero erratic motion.",
             },
             {
-              text: "Cyberpunk scenes cannot be generated in video models.",
-              correct: false,
-              explain: "PromptShare's own cyberpunk video plates (Chrome Koi, Hillside of Light Cables, Tea Ceremony) prove cyberpunk renders cleanly when camera and motion are disciplined.",
+              label: "Clause 2: Concrete subject & restrained beat",
+              role: "subject",
+              phrase: "a man in his thirties with a short trimmed beard in a dark olive coat resting his chin lightly on his hand as he gazes out",
+              explain: "Natural human posture keeps facial geometry stable across every frame.",
             },
             {
-              text: "The prompt needs '120fps ultra smooth anti-flicker' appended to the end.",
-              correct: false,
-              explain: "Appending buzzwords can't resolve contradictory camera physics and moving-text overload.",
+              label: "Clause 3: Passing light & reflection physics",
+              role: "motion",
+              phrase: "warm amber station lights and cool city reflections glide steadily across the glass over his reflection",
+              explain: "Layered window reflection movement gives rich 3D depth with zero morphing risk.",
             },
           ],
         },
       },
       {
-        slug: "attribute-binding-and-multi-subject",
-        title: "Preventing color bleed and controlling multi-subject scenes",
-        summary: "Why 'a woman in a red coat beside a man in a blue hat' turns into two people wearing purple—and how experts partition scenes.",
+        slug: "openai-gpt-image-and-sora",
+        title: "OpenAI GPT Image & Sora: instruction following, text & conversational edits",
+        summary: "Leverage native multimodal reasoning for complex multi-object layouts, exact spelled typography, diagrams, and multi-turn refinement.",
         minutes: 10,
-        plateId: "seed_street_q_tokyo_crosswalk",
-        sources: ["mit-6s087", "latent-diffusion", "openai-image-gen", "google-imagen-guide"],
+        plateId: "seed_street_q_paris_cafe",
+        sources: ["openai-image-gen", "openai-prompting", "openai-cookbook"],
         keyTakeaways: [
-          "Attribute binding failure happens when cross-attention leaks colors or textures from Subject A onto Subject B.",
-          "Partition multi-subject frames explicitly using spatial zones ('on the left', 'in the right foreground', 'further back').",
-          "Limit distinct hero subjects in a single text-only prompt to 2–3 max; for complex casts, generate elements or use regional editing.",
+          "GPT Image pairs visual synthesis directly with a frontier language model—making it unmatched for literal multi-object layouts, diagrams, infographics, and exact quoted text.",
+          "Write structured natural-language briefs (even short numbered layout instructions work cleanly).",
+          "Use conversational follow-up turns for surgical edits rather than rewriting the whole prompt—always stating what stays locked.",
+          "For Sora video, direct like a DP writing a crisp shot card: lens, lighting motivation, single camera move, and natural physical pacing.",
         ],
         sections: [
           {
-            heading: "Why attribute bleed happens",
+            heading: "Where GPT Image uniquely shines",
             body: [
-              "In cross-attention layers, every pixel attends to tokens across your whole prompt. When you write 'a tall chef in a red apron handing a green ceramic bowl to a baker in a yellow hat', strong color tokens ('red', 'green', 'yellow') often leak across adjacent objects—giving the baker a red hat or painting the bowl yellow.",
+              "While pure aesthetic diffusion models sometimes rearrange objects for prettiness, OpenAI's native multimodal GPT Image follows complex spatial and textual instructions with remarkable fidelity. Take advantage of that strength for:",
+            ],
+            bullets: [
+              "Exact multi-line typography — Posters, book covers, storefront signs, UI mockups, and clean labeled educational diagrams.",
+              "Complex spatial grids — 'A 2×2 four-panel storyboard showing the exact same amber ceramic lantern at dawn, noon, dusk, and midnight.'",
+              "Transparent & product compositing — Clean studio product lighting on transparent or solid seamless backgrounds ready for commercial layouts.",
+              "Iterative art-director dialogue — Generate Base → 'Shift light 30 degrees warmer and tighten crop slightly' → 'Change the menu price to $6, keep everything else identical.'",
             ],
           },
           {
-            heading: "4 techniques to lock attribute binding",
+            heading: "Sora video shot cards",
             body: [
-              "Use clear spatial separation and disciplined color budgets:",
+              "When directing Sora, treat your prompt like a clean director of photography (DP) shot sheet: specify film stock or digital camera look ('shot on 35mm Kodak film, gentle organic grain'), one continuous camera move, concrete subject beat, and physical light sources. Avoid vague hype ('viral TikTok cinematic video')—concrete optical language produces far more believable footage.",
             ],
-            bullets: [
-              "Spatial anchoring — Assign explicit screen zones: 'On the left side of the frame, ... On the right side, ...'.",
-              "Keep modifiers attached tightly — Write 'a dark-green glass bottle' instead of separating 'a bottle ... colored dark green'.",
-              "Limit bold competing colors — One bold accent color against neutral tones rarely bleeds; four bright primaries almost always bleed.",
-              "Use multimodal/LLM-backed models (GPT Image, Gemini) or regional inpainting when exact multi-subject color separation is mission-critical.",
-            ],
-            callout: {
-              type: "example",
-              text: "Bleed-prone: A man in a crimson coat and a woman in an emerald coat holding a yellow umbrella and blue bag.\nBleed-proof: Two commuters waiting at a dusk tram stop: on the left, a man in a charcoal wool coat holding a single warm-amber umbrella; on the right, a woman in a pale cream trench coat glancing down the tracks.",
-            },
           },
         ],
         activity: {
           type: "fix",
-          title: "Eliminate Multi-Subject Color Bleed",
-          prompt: "Your prompt 'a golden retriever and a black cat wearing a red collar and blue bandana sitting together' keeps putting a red bandana on the cat and turning the dog partly black. How do you rewrite it?",
+          title: "Leverage GPT Image's Native Strengths",
+          prompt: "You need a clean 3-panel botanical field-guide illustration comparing three leaves side by side with exact printed Latin names beneath each leaf. What is the best prompting strategy on GPT Image?",
           options: [
             {
-              text: "Partition left/right cleanly and simplify competing bright color modifiers: 'On the left, a golden retriever wearing a plain red leather collar; on the right, a sleek black cat sitting quietly on a wooden porch step, soft afternoon light.'",
+              text: "Write a clear structured layout brief specifying exact left/center/right placement, cream botanical-plate watercolor/ink medium, and exact quoted Latin labels beneath each leaf.",
               correct: true,
-              explain: "Yes! Spatial left/right separation plus cutting redundant competing color accessories stops cross-attention color bleed immediately.",
+              explain: "Exact! GPT Image's native multimodal reasoning excels at structured multi-panel layouts and exact quoted labels.",
             },
             {
-              text: "List five more colors for their eyes, ears, and background pillows so every detail is nailed down.",
+              text: "Write 'botanical leaves, vintage art, 8k, --ar 16:9 --stylize 500' without naming the layout or quoting the labels.",
               correct: false,
-              explain: "Adding more color words increases cross-attention leakage between nearby subjects.",
+              explain: "Midjourney flags do nothing in GPT Image, and unquoted labels produce pseudo-Latin gibberish.",
             },
             {
-              text: "Keep the same wording and add 'strictly no color bleeding' at the end.",
+              text: "Generate one unlabeled leaf, then hope random rerolls produce matching typography.",
               correct: false,
-              explain: "Models don't interpret meta-instructions like 'no color bleeding' reliably—spatial partitioning and simpler color budgets solve the underlying attention overlap.",
+              explain: "Explicit spatial structure and exact quoted copy solve it cleanly on pass 1.",
             },
           ],
         },
       },
       {
-        slug: "cross-model-translation",
-        title: "Cross-model translation: adapting one brief across model families",
-        summary: "Take a single creative concept and translate it fluently into Midjourney, Grok Imagine, GPT Image, Imagen, and Veo dialects.",
+        slug: "google-imagen-and-veo",
+        title: "Google Imagen, Gemini Image Editing & Veo: photography, frames & audio",
+        summary: "Apply Google Cloud's official Vertex AI Imagen & Veo guides for studio-grade photorealism, multi-turn consistency, and audio-synced cinema.",
         minutes: 10,
-        plateId: "seed_cities_q_istanbul_bosphorus",
-        sources: ["midjourney-basics", "midjourney-params", "xai-docs", "openai-image-gen", "google-imagen-guide", "google-veo-guide"],
+        plateId: "seed_video_portraits_library_ladder",
+        sources: ["google-imagen-guide", "google-veo-guide", "google-gemini-image", "google-gemini-video", "google-prompting"],
         keyTakeaways: [
-          "Keep a model-agnostic 'Creative Brief' (your 8 roles) first, then adapt syntax and density to the specific model you're running.",
-          "Midjourney thrives on concise visual nouns + parameters (--ar, --no, --stylize); GPT Image / Imagen / Grok thrive on clean complete sentences with explicit spatial relations.",
-          "Video translation requires stripping static adjective clutter and inserting one camera path + one primary motion beat.",
+          "Google's official Imagen formula: Subject + Context/Background + Style/Photography Modifiers (lens, lighting, film type) — keeping positive descriptions front-loaded.",
+          "Gemini's native image generation/editing excels at multi-turn character continuity, restyling reference photos, and conversational scene edits.",
+          "Veo pairs top-tier cinematic motion with first/last-frame interpolation AND native synchronized soundscapes (ambience + Foley + concise dialogue).",
         ],
         sections: [
           {
-            heading: "One creative brief, four native translations",
+            heading: "Google's official photography & video grammar",
             body: [
-              "Suppose your creative brief is: an elevated twilight harbor view of Istanbul with glowing domes, a crossing ferry leaving a wake, calm cinematic mood, widescreen. Watch how an expert adapts that single brief per engine:",
+              "Across both Vertex AI Imagen and Veo guides, Google emphasizes authentic real-world photographic and filmmaking modifiers rather than buzzwords. Notice how cleanly Google's recommended categories map onto PromptShare's 8 roles:",
             ],
-            callout: {
-              type: "example",
-              text: "• Midjourney V8.2: Wide elevated panorama of Istanbul skyline along the Bosphorus at dusk, illuminated mosque domes on dense hills, ferry wakes cutting dark blue water --ar 16:9 --no street level, text\n• Grok Imagine 2.0 / Imagen: Wide editorial photograph from an elevated vantage point across the Bosphorus at dusk, showing Istanbul's hillside skyline with warm illuminated mosque domes and a lit commuter ferry leaving a pale wake on dark water. Not street level, no watermarks.\n• GPT Image (with title layout): Same scene above, plus: 'Leave clean open twilight sky in the upper-left third for editorial headline space; no text rendered in the image.'\n• Veo / Grok Imagine Video 1.5: Slow wide aerial drift above the Bosphorus at dusk; warm lights shimmer on Istanbul's hillside domes while a lit ferry glides steadily across dark water, leaving widening silver wakes. Quiet harbor ambience, distant gentle water lapping, no music.",
+            table: {
+              headers: ["Google Guide Lever", "Imagen (Still Photo) Example", "Veo (Video + Audio) Example"],
+              rows: [
+                ["Composition & Lens", "35mm candid eye-level medium shot, shallow depth of field", "Slow crane down from towering bookshelves to eye-level medium shot"],
+                ["Lighting & Color", "Warm brass reading lamps contrasting against cool twilight windows", "Soft golden window shafts illuminating drifting dust motes"],
+                ["Action / Evolution", "Reader leaning forward turning a cloth-bound page", "Reader pulls a volume from the upper shelf and opens it unhurriedly"],
+                ["Audio (Veo native)", "(Not applicable for stills)", "Audio: quiet library room tone, gentle creak of wooden rolling ladder, crisp page turn, no background music"],
+              ],
             },
           },
           {
-            heading: "Why translation beats copy-pasting blindly",
+            heading: "Combining Gemini Image + Veo in one Google pipeline",
             body: [
-              "Pasting Midjourney `--ar 16:9 --s 250 --v 8.2` flags raw into Veo or Grok wastes tokens or confuses the parser. Conversely, pasting a 120-word conversational ChatGPT paragraph into Midjourney dilutes its sharpest visual anchors. Translating cleanly takes 15 seconds and doubles first-try hit rate.",
+              "A standout pro workflow is pairing Gemini Image (to generate and iteratively refine both the opening Frame A and closing Frame B of a shot with exact character consistency) directly into Veo first-and-last-frame video generation with a 3-layer audio prompt. You get locked identity, locked framing, smooth cinema motion, and synchronized sound from one unified workflow.",
             ],
           },
         ],
         activity: {
           type: "classify",
-          title: "Match Each Translation Move to Its Role",
-          instruction: "Review how the Istanbul brief was adapted into a Veo / Grok Video prompt and classify each adapted phrase.",
+          title: "Map Google Veo Shot Elements to Functional Roles",
+          instruction: "Classify each phrase from a Veo audio-visual prompt into its prompt role.",
           items: [
-            { phrase: "Slow wide aerial drift above the Bosphorus", role: "camera", explain: "Replaces static 'elevated panorama' with a smooth continuous Camera trajectory." },
-            { phrase: "a lit ferry glides steadily across dark water, leaving widening silver wakes", role: "motion", explain: "Turns static 'ferry wakes' into live continuous Motion & fluid physics over time." },
-            { phrase: "warm lights shimmer on Istanbul's hillside domes at dusk", role: "light", explain: "Preserves the warm-against-cool dusk Lighting signature." },
-            { phrase: "no background music, quiet harbor ambience", role: "guard", explain: "Audio Guardrail keeping the soundscape naturalistic instead of injecting trailer music." },
+            { phrase: "Slow tracking shot along a misty stone quay", role: "camera", explain: "Directs Camera movement path and calm speed." },
+            { phrase: "a wooden fishing boat glides past mooring bollards", role: "motion", explain: "Continuous primary Motion across the shot." },
+            { phrase: "pale blue-hour dawn fog", role: "light", explain: "Atmospheric Light & weather setting color temperature." },
+            { phrase: "Audio: gentle water lapping wooden hull, distant foghorn, no music", role: "guard", explain: "Combines diegetic audio spec with a strict no-music Guardrail." },
           ],
         },
       },
       {
-        slug: "directing-multi-shot-sequences",
-        title: "Storyboarding a cohesive 4-shot AI sequence",
-        summary: "Single clips impress for 5 seconds; sequenced shots tell stories. Learn continuity, shot variety, and visual rhythm.",
-        minutes: 10,
-        plateId: "seed_video_portraits_library_ladder",
-        sources: ["google-veo-guide", "runway-prompting", "google-gemini-video"],
+        slug: "open-weights-flux-loras-comfyui",
+        title: "Open-weights pro stack: FLUX, LoRAs & ComfyUI node pipelines",
+        summary: "Understand the open-source studio toolkit—when to leave hosted apps for FLUX, custom LoRAs, and reproducible ComfyUI graphs.",
+        minutes: 12,
+        plateId: "seed_cyberpunk_q_bio_market",
+        sources: ["bfl-flux-docs", "comfyui-docs", "hf-diffusers", "hf-peft", "lora", "controlnet", "ip-adapter"],
         keyTakeaways: [
-          "A classic 4-shot micro-film rhythm: (1) Wide Establishing → (2) Medium Character Action → (3) Tight Detail Insert → (4) Emotional/Reveal Payoff.",
-          "Lock a shared 'World Bible' across all 4 prompts: same time of day, same color palette, same lens character, same Character Anchor.",
-          "Vary shot scale and camera angle between consecutive cuts so edits feel purposeful rather than jarring jump-cuts.",
+          "Open-weights models (like Black Forest Labs' FLUX family) give you total local/cloud privacy, zero censorship surprises, exact seed reproducibility, and custom fine-tuning.",
+          "LoRAs (Low-Rank Adaptation) are lightweight 50–300 MB adapter weights trained on 15–30 images to teach a base model a specific brand product, character, or bespoke house art style.",
+          "ComfyUI turns generation into a visual node graph—chaining Prompt → Base FLUX → LoRA → ControlNet → Regional Inpaint → Tiled 4K Upscaler into one repeatable production pipeline.",
         ],
         sections: [
           {
-            heading: "The 4-shot narrative arc",
+            heading: "Prompting FLUX cleanly",
             body: [
-              "Instead of trying to squeeze a whole story into one overloaded 8-second generation, plan 4 focused 5-second shots that cut together like a real film:",
+              "Black Forest Labs' FLUX architecture combines a DiT flow-matching backbone with a rich language encoder. Unlike legacy Stable Diffusion 1.5, FLUX does NOT want `(masterpiece:1.4)` parenthesis weighting or giant negative prompts—in fact, standard distilled FLUX models rely on crisp, vivid natural English sentences, exact quoted text, and moderate guidance (~2.5–3.5).",
             ],
-            bullets: [
-              "Shot 1 — Wide Establishing (Where are we?): Slow crane down a towering wood-paneled library illuminated by warm brass desk lamps.",
-              "Shot 2 — Medium Action (Who is here?): Eye-level slow push-in on a young reader perched on a rolling ladder pulling a cloth-bound volume.",
-              "Shot 3 — Tight Insert (Tactile detail): Macro locked-off shot of fingers opening yellowed pages as dust motes drift through amber lamp light.",
-              "Shot 4 — Payoff / Reaction (Why it matters): Soft close-up as warm page glow lifts across his eyes and he pauses in quiet surprise.",
-            ],
-            callout: {
-              type: "insight",
-              text: "Notice what stays locked across all 4 shots: warm brass lamp lighting, mahogany shelves, drifting dust motes, natural filmic grain, and calm slow pacing. Continuity lives in shared Light, Palette, and Pacing.",
-            },
           },
-        ],
-        activity: {
-          type: "builder",
-          title: "Storyboard a Cohesive 4-Shot Scene",
-          instruction: "Assemble a matching 'World Bible' + opening establishing shot for a 4-shot short film.",
-          slots: [
-            {
-              label: "Shot 1 (Establishing)",
-              role: "camera",
-              options: [
-                "Slow wide aerial drift over rain-slicked harbor piers",
-                "Slow crane down through towering wooden library stacks",
-                "Wide locked-off dusk view across misty desert red mesas",
-              ],
-            },
-            {
-              label: "Locked World Lighting",
-              role: "light",
-              options: [
-                "cool blue-hour twilight against warm amber window lamps",
-                "soft golden dawn sun shafts piercing low morning fog",
-                "quiet overcast daylight through tall north-facing glass",
-              ],
-            },
-            {
-              label: "Shared Tactile Continuity Cue",
-              role: "detail",
-              options: [
-                "fine rain droplets and shimmering wet reflections",
-                "slowly drifting dust motes in warm light beams",
-                "gentle wind rippling fabric and grass edges",
-              ],
-            },
-            {
-              label: "Pacing & Sound Bed",
-              role: "motion",
-              options: [
-                "unhurried steady rhythm, natural room/weather ambience only, no music",
-                "gentle slow-motion cadence, soft distant Foley, no soundtrack",
-              ],
-            },
-          ],
-        },
-      },
-      {
-        slug: "llms-as-prompt-copilots",
-        title: "Using LLMs as visual prompt co-pilots & reusable systems",
-        summary: "Combine Claude, GPT, Gemini, or Grok with your 8-role mastery to critique, expand, and templatize production prompts.",
-        minutes: 10,
-        plateId: "seed_video_cyberpunk_hologram_tea_ceremony",
-        sources: ["anthropic-prompting", "anthropic-courses", "openai-prompting", "openai-cookbook", "google-prompting", "mit-6s087"],
-        keyTakeaways: [
-          "Never just tell a chatbot 'write me a great Midjourney prompt'—give it your 8-role rubric, target model dialect, and anti-buzzword rules.",
-          "LLMs are even stronger as prompt *critics* than raw writers: ask them to spot missing roles, conflicting camera verbs, or attribute-bleed risks.",
-          "Turn your best visual workflows into reusable parameterized templates so you can generate cohesive series consistently.",
-        ],
-        sections: [
           {
-            heading: "Giving an LLM your 8-role visual rubric",
+            heading: "LoRAs & ComfyUI: turning taste into a reusable studio machine",
             body: [
-              "If you ask a general LLM to 'write an amazing AI image prompt', it often falls back on cliché 2022 tag soup ('ultra realistic 8K octane render masterpiece'). Instead, hand the LLM a crisp system instruction built directly on everything you mastered in Courses 1–6:",
+              "Why do creative agencies, game studios, and solo filmmakers learn ComfyUI and LoRAs even when hosted tools are great? Because hosted chat UIs are designed for one-off rolls, whereas ComfyUI is designed for deterministic, multi-stage pipelines:",
             ],
-            callout: {
-              type: "example",
-              text: "Visual Prompt Co-Pilot Template:\n\"You are a visual prompt director. Rewrite my rough idea into a concise prompt for [TARGET MODEL: e.g. Grok Imagine Video 1.5 / Midjourney V8.2].\nRules:\n1. Structure clearly using: Camera/Framing, Subject & Action, Place, Light & Weather, 1–2 Tactile Details, and 1 targeted Guardrail.\n2. Ban empty buzzwords ('8K', 'masterpiece', 'hyperrealistic', 'trending on artstation').\n3. Use motivated physical lighting and ONE clean camera move (for video).\n4. Flag any attribute-bleed risks or contradictory cues before giving the final prompt.\"",
+            table: {
+              headers: ["Open-Weights Building Block", "What It Does", "When You Actually Need It"],
+              rows: [
+                ["Base Model (e.g., FLUX)", "Core flow-matching visual brain", "Local privacy, API automation, or custom node pipelines"],
+                ["LoRA (Low-Rank Adapter)", "Small plug-in weight file trained on 15–30 consistent images (Hu et al., 2021)", "Exact recurring brand product, custom mascot/character, or proprietary studio illustration style"],
+                ["ControlNet + IP-Adapter Nodes", "Inject depth/pose geometry + visual style references simultaneously", "Pixel-accurate architectural renders, storyboard pose locks, multi-shot series"],
+                ["Regional Prompting / Latent Mask", "Assigns Prompt A strictly to left half of canvas and Prompt B to right half", "Zero attribute bleed in complex multi-character scenes"],
+                ["Tiled Upscale / Detailer Nodes", "Upscales final latent cleanly in overlapping tiles with low denoise (0.2–0.35)", "Print-ready 4K–8K posters and crisp face restoration"],
+              ],
             },
           },
           {
-            heading: "The expert workflow: you direct, the system scales",
+            heading: "LoRA weight discipline",
             body: [
-              "At the expert level, you are no longer typing lucky guesses into a prompt box. You understand how diffusion and space-time transformers interpret your tokens; you diagnose defects by role; you lock keyframes before animating; you maintain visual continuity across shots; and you use LLMs to systematize your taste into repeatable creative pipelines.",
-              "Congratulations—once you complete the final quiz below, take your skills straight back into PromptShare's Images, Videos, and Words galleries and see how differently you read every single plate.",
+              "When stacking LoRAs in ComfyUI or Diffusers, restraint is everything. Running a single character or style LoRA at `0.7–0.9` keeps clean prompt flexibility; stacking three LoRAs at `1.0` simultaneously usually causes 'LoRA burn' (fried textures, stiff repeated poses, and broken anatomy). Start with ONE LoRA at `0.8`, verify clean behavior, and tune upward or downward in `0.1` increments.",
             ],
           },
         ],
         activity: {
           type: "fix",
-          title: "Expert Capstone Audit: Critique a Co-Pilot Output",
-          prompt: "An LLM co-pilot drafts this prompt for a 6-second video: 'Hyperrealistic 8K masterpiece cinematic drone zoom AND static tripod shot of a bustling neon Tokyo street where a chef in a blue jacket and a courier in a red coat fight aliens, cut to a peaceful tea ceremony, epic booming trailer music.' Which critique identifies ALL core issues?",
+          title: "Choose the Right Open-Weights Solution",
+          prompt: "A sneaker brand wants to generate 60 lifestyle campaign photos featuring their exact unreleased shoe silhouette (which no public AI model has ever seen) across different cities and lighting moods. What is the strongest technical pipeline?",
           options: [
             {
-              text: "Strip empty buzzwords (8K/masterpiece), remove contradictory camera moves (drone zoom vs. static tripod), cut multi-scene cuts & chaotic action down to one calm beat, prevent red/blue attribute bleed, and replace trailer music with grounded diegetic audio.",
+              text: "Train a small product LoRA on 20 clean multi-angle studio photos of the sneaker on FLUX (or use multi-reference conditioning + ControlNet depth/inpainting in a ComfyUI workflow) so the exact shoe geometry stays faithful across every city prompt.",
               correct: true,
-              explain: "Flawless capstone audit! You caught every single flaw across all 6 courses—from buzzwords and encoder dilution to camera conflicts, multi-beat video collapse, attribute bleed, and audio clutter.",
+              explain: "Spot on! Base models cannot guess an unreleased physical product from words alone—a dedicated product LoRA (or locked reference/inpaint pipeline) solves exact product fidelity cleanly.",
             },
             {
-              text: "The prompt looks great—just add '--ar 16:9' at the end and run it in Veo.",
+              text: "Describe every shoelace eyelet and sole curve in a 400-word text-only prompt.",
               correct: false,
-              explain: "Pasting Midjourney flags won't fix contradictory camera moves, multi-scene cuts, or buzzword clutter.",
+              explain: "Text descriptions alone cannot reproduce exact unreleased industrial product geometry consistently across 60 shots.",
             },
             {
-              text: "Only remove the word '8K' and leave the rest untouched.",
+              text: "Stack five unrelated style LoRAs at weight 1.2 each and hope the sneaker appears.",
               correct: false,
-              explain: "Removing one buzzword leaves contradictory cameras, a hard scene cut, chaotic fighting, and attribute bleed intact.",
+              explain: "Over-stacked LoRAs burn image fidelity and still won't know what an unreleased sneaker looks like.",
             },
           ],
         },
