@@ -7,8 +7,8 @@ import { dimsOf } from "../lib/mediaDims.ts";
 // their explanations are in the HTML that crawlers and no-JS readers get.
 import { compileLexicon, segment, renderPrompt } from "../../overlay/app/marks.js";
 import { ROLES, ROLE } from "../../overlay/app/roles.js";
-import NOTES from "../../overlay/data/notes.json" with { type: "json" };
-import LEXICON from "../../overlay/data/lexicon.json" with { type: "json" };
+import NOTES from "../../overlay/data/notes.json";
+import LEXICON from "../../overlay/data/lexicon.json";
 import { plateServesAds, stripAdSense } from "../lib/plateAds.js";
 
 let matcher: ReturnType<typeof compileLexicon> | null = null;
