@@ -782,9 +782,209 @@ function initQuiz() {
   render();
 }
 
+/* ---------------------------------------- Cross-Device Sync / Backup Code */
+
+function readManifest() {
+  const el = $("[data-learn-manifest]");
+  if (!el) return null;
+  try {
+    return JSON.parse(el.textContent || "null");
+  } catch {
+    return null;
+  }
+}
+
+function encodeBits(keys, map) {
+  let bits = 0n;
+  keys.forEach((k, i) => {
+    if (map[k]) bits |= 1n << BigInt(i);
+  });
+  return bits.toString(36).toUpperCase();
+}
+
+function decodeBits(str, keys) {
+  if (!/^[0-9A-Z]+$/i.test(str)) return null;
+  let bits = 0n;
+  for (const ch of str.toUpperCase()) {
+    const v = parseInt(ch, 36);
+    if (Number.isNaN(v)) return null;
+    bits = bits * 36n + BigInt(v);
+  }
+  const out = {};
+  keys.forEach((k, i) => {
+    if ((bits >> BigInt(i)) & 1n) out[k] = true;
+  });
+  return out;
+}
+
+function encodeProgressCode(state, manifest) {
+  const cPart = encodeBits(manifest.lessons, state.completed);
+  const aPart = encodeBits(manifest.lessons, state.activities);
+  const qPart = manifest.quizzes
+    .map((q) => {
+      const rec = state.quizzes[q.slug];
+      if (!rec || typeof rec.best !== "number") return "_";
+      const clamped = Math.max(0, Math.min(q.total, Math.round(rec.best)));
+      return clamped.toString(36).toUpperCase();
+    })
+    .join("");
+  return `PS1-${cPart}-${aPart}-${qPart}`;
+}
+
+function extractSyncCode(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const hashMatch = /[#?&]sync=([^&\s]+)/i.exec(s);
+  const candidate = hashMatch ? decodeURIComponent(hashMatch[1]) : s;
+  const codeMatch = /(PS1-[0-9A-Z]+-[0-9A-Z]+-[0-9A-Z_]+)/i.exec(candidate);
+  return codeMatch ? codeMatch[1].toUpperCase() : "";
+}
+
+function decodeProgressCode(raw, manifest) {
+  const code = extractSyncCode(raw);
+  if (!code) return null;
+  const match = /^PS1-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z_]+)$/.exec(code);
+  if (!match) return null;
+  const [, cStr, aStr, qStr] = match;
+  if (qStr.length !== manifest.quizzes.length) return null;
+  const completed = decodeBits(cStr, manifest.lessons);
+  const activities = decodeBits(aStr, manifest.lessons);
+  if (!completed || !activities) return null;
+
+  const quizzes = {};
+  for (let i = 0; i < manifest.quizzes.length; i++) {
+    const ch = qStr[i];
+    if (ch === "_") continue;
+    const score = parseInt(ch, 36);
+    const q = manifest.quizzes[i];
+    if (Number.isNaN(score) || score < 0 || score > q.total) return null;
+    quizzes[q.slug] = { best: score, total: q.total, passed: score / q.total >= q.pass };
+  }
+  return { completed, activities, quizzes };
+}
+
+function mergeProgress(incoming) {
+  const cur = readProgress();
+  const now = Date.now();
+  let addedLessons = 0;
+  let addedQuizzes = 0;
+
+  for (const k of Object.keys(incoming.completed)) {
+    if (!cur.completed[k]) {
+      cur.completed[k] = now;
+      addedLessons++;
+    }
+  }
+  for (const k of Object.keys(incoming.activities)) {
+    cur.activities[k] = true;
+  }
+  for (const [slug, rec] of Object.entries(incoming.quizzes)) {
+    const prev = cur.quizzes[slug];
+    if (!prev || rec.best > (prev.best || 0)) {
+      cur.quizzes[slug] = {
+        best: Math.max(rec.best, prev?.best || 0),
+        total: rec.total,
+        passed: Boolean(prev?.passed || rec.passed),
+      };
+      addedQuizzes++;
+    }
+  }
+  writeProgress(cur);
+  syncProgressUI();
+  return { addedLessons, addedQuizzes, totalLessons: Object.keys(cur.completed).length };
+}
+
+function initSyncDialog() {
+  const manifest = readManifest();
+  const dlg = $("[data-sync-dialog]");
+  const openBtn = $("[data-sync-open]");
+  if (!manifest || !dlg || !openBtn) return;
+
+  const codeEl = dlg.querySelector("[data-sync-code]");
+  const inputEl = dlg.querySelector("[data-sync-input]");
+  const msgEl = dlg.querySelector("[data-sync-msg]");
+  const copyCodeBtn = dlg.querySelector("[data-sync-copy-code]");
+  const copyLinkBtn = dlg.querySelector("[data-sync-copy-link]");
+  const importBtn = dlg.querySelector("[data-sync-import]");
+  const closeBtn = dlg.querySelector("[data-sync-close]");
+
+  const refreshCode = () => {
+    const code = encodeProgressCode(readProgress(), manifest);
+    if (codeEl) codeEl.textContent = code;
+    return code;
+  };
+
+  openBtn.addEventListener("click", () => {
+    refreshCode();
+    if (inputEl) inputEl.value = "";
+    if (msgEl) msgEl.textContent = "Merges safely—won't erase lessons already done here.";
+    dlg.showModal?.();
+  });
+
+  closeBtn?.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+
+  copyCodeBtn?.addEventListener("click", () => {
+    const code = refreshCode();
+    navigator.clipboard?.writeText(code).catch(() => {});
+    const prev = copyCodeBtn.textContent;
+    copyCodeBtn.textContent = "Copied";
+    setTimeout(() => (copyCodeBtn.textContent = prev), 1400);
+    toast("Sync code copied");
+  });
+
+  copyLinkBtn?.addEventListener("click", () => {
+    const code = refreshCode();
+    const link = `${location.origin}/learn/#sync=${encodeURIComponent(code)}`;
+    navigator.clipboard?.writeText(link).catch(() => {});
+    const prev = copyLinkBtn.textContent;
+    copyLinkBtn.textContent = "Copied link";
+    setTimeout(() => (copyLinkBtn.textContent = prev), 1400);
+    toast("Sync link copied");
+  });
+
+  const runImport = () => {
+    const parsed = decodeProgressCode(inputEl?.value || "", manifest);
+    if (!parsed) {
+      if (msgEl) msgEl.textContent = "That doesn't look like a valid PS1-... sync code or link.";
+      return;
+    }
+    const res = mergeProgress(parsed);
+    refreshCode();
+    if (inputEl) inputEl.value = "";
+    if (msgEl) {
+      msgEl.textContent = `Synced! ${res.totalLessons} lessons now saved on this device.`;
+    }
+    toast("Progress merged cleanly");
+  };
+
+  importBtn?.addEventListener("click", runImport);
+  inputEl?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runImport();
+    }
+  });
+
+  // Auto-import when opening a #sync=PS1-... link on another device
+  if (location.hash && /sync=PS1-/i.test(location.hash)) {
+    const parsed = decodeProgressCode(location.hash, manifest);
+    if (parsed) {
+      const res = mergeProgress(parsed);
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch {}
+      toast(`Synced ${res.totalLessons} completed lesson${res.totalLessons === 1 ? "" : "s"} from link`);
+    }
+  }
+}
+
 /* ------------------------------------------------------------------- Boot */
 
 wireProgressControls();
 syncProgressUI();
+initSyncDialog();
 initActivity();
 initQuiz();

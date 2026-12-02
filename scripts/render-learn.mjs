@@ -160,7 +160,10 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
     <div class="l-dash panel" data-learn-summary data-total-lessons="${TOTAL_LESSONS}">
       <div class="l-dash-top">
         <span class="l-eyebrow">Your progress</span>
-        <button type="button" class="l-reset" data-sum-reset hidden>Reset</button>
+        <div class="l-dash-tools">
+          <button type="button" class="l-sync-btn" data-sync-open>Sync / Backup</button>
+          <button type="button" class="l-reset" data-sum-reset hidden>Reset</button>
+        </div>
       </div>
       <div class="l-dash-body">
         <div class="l-ring" data-role="detail" style="width:94px;height:94px">
@@ -176,7 +179,39 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
           <div><b class="num" data-sum-xp>0</b><span>XP · <em data-sum-rank>Novice</em></span></div>
         </div>
       </div>
-      <p class="fine">Saves automatically in this browser. No account or sign-in needed.</p>
+      <p class="fine">Saves automatically in this browser. No account needed — use Sync / Backup to move progress to another device.</p>
+      <dialog class="l-sync-dlg" data-sync-dialog aria-labelledby="l-sync-title">
+        <div class="l-sync-head">
+          <div>
+            <p class="l-eyebrow">Cross-device progress · Zero accounts</p>
+            <h2 class="h2" id="l-sync-title">Sync or back up your progress</h2>
+          </div>
+          <button type="button" class="icon-btn" data-sync-close aria-label="Close">×</button>
+        </div>
+        <p class="fine">Your completed lessons, labs, and quiz scores are packed into a compact code right in your browser—nothing is sent to a server.</p>
+        <div class="l-sync-sec">
+          <span class="l-tag">Your current sync code</span>
+          <div class="l-sync-code-row">
+            <code class="l-sync-code mono" data-sync-code>PS1-0-0-_________</code>
+          </div>
+          <div class="l-sync-actions">
+            <button type="button" class="btn btn-solid btn-sm" data-sync-copy-code>Copy code</button>
+            <button type="button" class="btn btn-sm" data-sync-copy-link>Copy sync link</button>
+          </div>
+        </div>
+        <div class="l-sync-sec">
+          <label class="l-tag" for="l-sync-in">Restore from another device</label>
+          <input id="l-sync-in" class="l-sync-in mono" type="text" placeholder="Paste a PS1-... code or sync link" autocomplete="off" spellcheck="false" data-sync-input />
+          <div class="l-sync-actions">
+            <button type="button" class="btn btn-solid btn-sm" data-sync-import>Merge progress</button>
+            <span class="fine" data-sync-msg>Merges safely—won't erase lessons already done here.</span>
+          </div>
+        </div>
+      </dialog>
+      <script type="application/json" data-learn-manifest>${safeJson({
+        lessons: learnCourses.flatMap((c) => c.modules.map((m) => lessonKey(c.slug, m.slug))),
+        quizzes: allQuizzes.map((q) => ({ slug: q.slug, total: q.questions.length, pass: q.isCapstone ? 0.8 : 0.7 })),
+      })}</script>
     </div>
   </section>
 

@@ -717,8 +717,24 @@ div.note { cursor: default; }
 
 .l-dash { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
 .l-dash-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.l-dash-tools { display: flex; align-items: center; gap: 6px; }
+.l-sync-btn { border: 1px solid var(--line); background: var(--bg); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; color: var(--text); transition: border-color 0.15s ease, background-color 0.15s ease; }
+.l-sync-btn:hover { border-color: var(--line-strong); background: var(--sunken); }
 .l-reset { border: 0; background: none; padding: 2px 6px; color: var(--faint); font-size: 0.8rem; border-radius: 6px; }
 .l-reset:hover { color: var(--text); background: color-mix(in oklab, var(--text) 7%, transparent); }
+
+/* Sync / Backup modal */
+.l-sync-dlg { width: min(500px, calc(100vw - 28px)); padding: 22px 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lift); }
+.l-sync-dlg::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
+.l-sync-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.l-sync-head .h2 { margin-top: 4px; font-size: 1.35rem; }
+.l-sync-head .icon-btn { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 1.2rem; line-height: 1; }
+.l-sync-sec { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.l-sync-code-row { padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--sunken); overflow-x: auto; }
+.l-sync-code { font-size: 0.88rem; letter-spacing: 0.03em; user-select: all; white-space: nowrap; }
+.l-sync-in { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 0.86rem; }
+.l-sync-in::placeholder { color: var(--faint); }
+.l-sync-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .l-dash-body { display: flex; align-items: center; gap: 22px; }
 .l-dash-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; flex: 1; }
 .l-dash-stats b { display: block; font: 500 1.55rem/1.1 var(--font-display); }
