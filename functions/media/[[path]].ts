@@ -2514,6 +2514,102 @@ const OBJECTS: Record<string, { key: string; contentType: string }> = {
     key: "media/posters/portraits-v-library-ladder.jpg",
     contentType: "image/jpeg",
   },
+  "/media/images/fant-q-tree-city.webp": {
+    key: "media/images/fant-q-tree-city.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/fant-q-serpent-lighthouse.webp": {
+    key: "media/images/fant-q-serpent-lighthouse.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/fant-q-stag-grove.webp": {
+    key: "media/images/fant-q-stag-grove.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/fant-q-forge-hall.webp": {
+    key: "media/images/fant-q-forge-hall.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/fant-q-whale-village.webp": {
+    key: "media/images/fant-q-whale-village.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/fant-q-dragon-egg.webp": {
+    key: "media/images/fant-q-dragon-egg.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-pittsburgh-rivers.webp": {
+    key: "media/images/cities-q-pittsburgh-rivers.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-houston-bayou.webp": {
+    key: "media/images/cities-q-houston-bayou.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-honolulu-diamond-head.webp": {
+    key: "media/images/cities-q-honolulu-diamond-head.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-dc-potomac.webp": {
+    key: "media/images/cities-q-dc-potomac.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-atlanta-canopy.webp": {
+    key: "media/images/cities-q-atlanta-canopy.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-minneapolis-river.webp": {
+    key: "media/images/cities-q-minneapolis-river.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-prague-vltava.webp": {
+    key: "media/images/cities-q-prague-vltava.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-sydney-harbour.webp": {
+    key: "media/images/cities-q-sydney-harbour.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-marrakech-medina.webp": {
+    key: "media/images/cities-q-marrakech-medina.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cities-q-rome-dawn.webp": {
+    key: "media/images/cities-q-rome-dawn.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/comic-q-rocket-bike.webp": {
+    key: "media/images/comic-q-rocket-bike.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/comic-q-alien-jungle.webp": {
+    key: "media/images/comic-q-alien-jungle.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/comic-q-train-lasso.webp": {
+    key: "media/images/comic-q-train-lasso.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/comic-q-haunted-carousel.webp": {
+    key: "media/images/comic-q-haunted-carousel.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/comic-q-crane-catch.webp": {
+    key: "media/images/comic-q-crane-catch.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/space-q-rogue-planet.webp": {
+    key: "media/images/space-q-rogue-planet.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/space-q-galaxy-merger.webp": {
+    key: "media/images/space-q-galaxy-merger.webp",
+    contentType: "image/webp",
+  },
+  "/media/images/cyber-q-neon-arcade.webp": {
+    key: "media/images/cyber-q-neon-arcade.webp",
+    contentType: "image/webp",
+  },
 };
 
 

@@ -13276,5 +13276,683 @@
    "kind": "constraint",
    "means": "Keeps captions, logos and watermarks out of the clip."
   }
+ ],
+ "seed_fantasy_q_tree_city": [
+  {
+   "phrase": "a colossal ancient tree city",
+   "kind": "subject",
+   "means": "Makes the trees themselves the settlement. Huts and halls grow out of the trunks instead of sitting on the ground."
+  },
+  {
+   "phrase": "rope bridges and lantern-lit wooden platforms",
+   "kind": "detail",
+   "means": "Gives the city its connecting structure, and the lanterns add small warm points of light all through the branches."
+  },
+  {
+   "phrase": "golden hour mist between the trunks",
+   "kind": "light",
+   "means": "Low sun and haze separate the trees into layers, so the depth reads from the near trunk to the far ones."
+  },
+  {
+   "phrase": "epic detailed digital painting",
+   "kind": "style",
+   "means": "Sets a rich painted finish with a grand scale rather than a photo or a cartoon look."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "guard",
+   "means": "Keeps captions and marks out of the frame so the scene stays clean."
+  }
+ ],
+ "seed_fantasy_q_serpent_lighthouse": [
+  {
+   "phrase": "a colossal stone sea serpent coiled around a lone lighthouse island",
+   "kind": "subject",
+   "means": "Pairs a huge scaled monster with a small tower so the size difference carries the whole picture."
+  },
+  {
+   "phrase": "in a thunderstorm",
+   "kind": "light",
+   "means": "Puts the scene under dark storm cloud, which keeps the palette cold and the mood tense."
+  },
+  {
+   "phrase": "lightning forking over black waves",
+   "kind": "detail",
+   "means": "One bright fork lights the swell and the serpent's scales, and the black water gives it contrast."
+  },
+  {
+   "phrase": "glowing lantern at the top",
+   "kind": "detail",
+   "means": "A single warm light at the top of the tower is the only warm colour, so the eye lands there first."
+  },
+  {
+   "phrase": "dramatic detailed digital painting",
+   "kind": "style",
+   "means": "Asks for a high-contrast painted look with fine texture on the scales and spray."
+  }
+ ],
+ "seed_fantasy_q_stag_grove": [
+  {
+   "phrase": "a giant antlered stag spirit woven from glowing vines",
+   "kind": "subject",
+   "means": "Builds the animal out of plant growth and light, so it reads as a spirit and not a real deer."
+  },
+  {
+   "phrase": "a ring of moss-covered standing stones",
+   "kind": "setting",
+   "means": "The circle of stones frames the stag at the centre and gives the clearing an old, ritual feel."
+  },
+  {
+   "phrase": "moonlit druid grove",
+   "kind": "light",
+   "means": "Cool moonlight sets a blue night palette, and the green glow of the vines stands out against it."
+  },
+  {
+   "phrase": "drifting fireflies",
+   "kind": "detail",
+   "means": "Small yellow points scattered through the air add depth and a sense of slow movement."
+  },
+  {
+   "phrase": "mystical detailed digital painting",
+   "kind": "style",
+   "means": "Pushes a soft, magical painted finish with fine leaf and bark detail."
+  }
+ ],
+ "seed_fantasy_q_forge_hall": [
+  {
+   "phrase": "a vast dwarven forge hall carved inside a mountain",
+   "kind": "setting",
+   "means": "Sets an enormous underground room with pillars and arches cut straight from the rock."
+  },
+  {
+   "phrase": "rivers of molten gold running through stone channels",
+   "kind": "detail",
+   "means": "The glowing channels lead the eye down the hall and are the main light source in the frame."
+  },
+  {
+   "phrase": "giant anvils and glowing runes on the walls",
+   "kind": "detail",
+   "means": "Oversized anvils make the hall feel built for giants, and the runes add carved pattern up the pillars."
+  },
+  {
+   "phrase": "warm firelight",
+   "kind": "light",
+   "means": "Keeps everything in amber and gold, with deep brown shadow in the corners."
+  },
+  {
+   "phrase": "epic detailed digital painting",
+   "kind": "style",
+   "means": "Sets a grand, finely worked painted finish."
+  }
+ ],
+ "seed_fantasy_q_whale_village": [
+  {
+   "phrase": "a gigantic sky whale gliding above a mountain valley",
+   "kind": "subject",
+   "means": "Puts a whale in the air over real mountains, so the scale and the fantasy are both clear at once."
+  },
+  {
+   "phrase": "a tiny village of lantern-lit cottages built on its back",
+   "kind": "detail",
+   "means": "Small houses on the whale's back show how big it is and give the animal a story."
+  },
+  {
+   "phrase": "banners trailing in the wind",
+   "kind": "motion",
+   "means": "Streaming flags show wind and forward travel in a still picture."
+  },
+  {
+   "phrase": "soft morning light",
+   "kind": "light",
+   "means": "Pale gold sun and low cloud keep the scene calm and bright."
+  },
+  {
+   "phrase": "whimsical detailed digital painting",
+   "kind": "style",
+   "means": "Aims for a gentle storybook mood with careful painted detail."
+  }
+ ],
+ "seed_fantasy_q_dragon_egg": [
+  {
+   "phrase": "a cavern of enormous luminous crystals",
+   "kind": "setting",
+   "means": "Fills the walls with tall glowing crystal, so the cave itself is a light source."
+  },
+  {
+   "phrase": "a single glowing dragon egg resting on a carved stone altar",
+   "kind": "subject",
+   "means": "One egg on one altar gives the picture a clear centre and a hint of what comes next."
+  },
+  {
+   "phrase": "drifting spores and soft moss",
+   "kind": "detail",
+   "means": "Floating motes and green moss soften the hard crystal and add scale."
+  },
+  {
+   "phrase": "cool violet light",
+   "kind": "light",
+   "means": "Limits the colour to purple and blue so the egg's glow reads as the focus."
+  },
+  {
+   "phrase": "detailed digital painting",
+   "kind": "style",
+   "means": "Asks for a clean painted finish with fine surface detail."
+  }
+ ],
+ "seed_cities_q_pittsburgh_rivers": [
+  {
+   "phrase": "Pittsburgh skyline from Mount Washington",
+   "kind": "subject",
+   "means": "Names the city and the lookout, so the view is the classic downtown triangle seen from the hill across the river."
+  },
+  {
+   "phrase": "at dusk where three rivers meet",
+   "kind": "light",
+   "means": "Dusk sky and the point where the rivers join give the colour and the shape of the whole scene."
+  },
+  {
+   "phrase": "yellow bridges and glass towers glowing over the confluence",
+   "kind": "detail",
+   "means": "The bridges and lit towers are what make this city read as Pittsburgh and not any other skyline."
+  },
+  {
+   "phrase": "expansive river-city panorama from distance",
+   "kind": "camera",
+   "means": "Keeps the camera high and far back so the rivers, bridges and downtown all fit in the frame."
+  },
+  {
+   "phrase": "not street level",
+   "kind": "guard",
+   "means": "Rules out a ground-level view and keeps the shot as an overview."
+  }
+ ],
+ "seed_cities_q_houston_bayou": [
+  {
+   "phrase": "Houston downtown skyline at sunset",
+   "kind": "subject",
+   "means": "Names the city and the time, so the towers sit as a band against the evening sky."
+  },
+  {
+   "phrase": "behind a green bayou park",
+   "kind": "setting",
+   "means": "Puts a winding creek and tree-lined lawns in the foreground, which is how Houston meets its downtown."
+  },
+  {
+   "phrase": "glass towers glowing orange",
+   "kind": "light",
+   "means": "Ties the glass to the sunset, so the buildings pick up the colour of the sky."
+  },
+  {
+   "phrase": "under a big Gulf Coast sky",
+   "kind": "light",
+   "means": "Asks for a wide, cloud-filled sky that takes up much of the frame."
+  },
+  {
+   "phrase": "expansive city panorama from distance — not street level",
+   "kind": "camera",
+   "means": "Keeps the camera far back and above ground so the whole skyline is visible."
+  }
+ ],
+ "seed_cities_q_honolulu_diamond_head": [
+  {
+   "phrase": "Honolulu Waikiki skyline at golden hour",
+   "kind": "subject",
+   "means": "Names the district and the light, so the beachfront towers glow warm against a clear sky."
+  },
+  {
+   "phrase": "Diamond Head rising behind high-rise hotels",
+   "kind": "setting",
+   "means": "The volcanic crater is the landmark that places the picture, and it closes the view on the right."
+  },
+  {
+   "phrase": "turquoise surf",
+   "kind": "detail",
+   "means": "Gives the water a bright blue-green colour and a line of white waves along the sand."
+  },
+  {
+   "phrase": "expansive coastal city panorama from distance",
+   "kind": "camera",
+   "means": "Keeps the camera high and back so the curve of the beach and the full skyline show together."
+  },
+  {
+   "phrase": "not street level",
+   "kind": "guard",
+   "means": "Avoids a ground-level beach view and holds the shot as an overview."
+  }
+ ],
+ "seed_cities_q_dc_potomac": [
+  {
+   "phrase": "Washington DC panorama at dawn",
+   "kind": "subject",
+   "means": "Names the city and the hour, which sets a calm, early scene with few lights on."
+  },
+  {
+   "phrase": "across the Potomac",
+   "kind": "camera",
+   "means": "Puts the viewer on the far side of the water, so the river fills the foreground."
+  },
+  {
+   "phrase": "the Washington Monument and the Capitol dome",
+   "kind": "setting",
+   "means": "Two landmarks fix the place at once, and they sit apart on the skyline."
+  },
+  {
+   "phrase": "soft pink light",
+   "kind": "light",
+   "means": "Dawn colour on the sky and the stone gives a gentle pink and lilac palette."
+  },
+  {
+   "phrase": "expansive riverfront city view from distance — not street level",
+   "kind": "camera",
+   "means": "Keeps the shot high and wide, with no ground-level detail."
+  }
+ ],
+ "seed_cities_q_atlanta_canopy": [
+  {
+   "phrase": "Atlanta skyline at blue hour",
+   "kind": "subject",
+   "means": "Names the city and the short window after sunset when the sky is deep blue and the windows are lit."
+  },
+  {
+   "phrase": "over a canopy of green trees from a midtown park",
+   "kind": "setting",
+   "means": "Fills the foreground with treetops, which is how Atlanta's downtown shows from a park."
+  },
+  {
+   "phrase": "glass towers glowing against a deep blue sky",
+   "kind": "light",
+   "means": "Warm lit windows against a cool sky give the strongest colour contrast in the frame."
+  },
+  {
+   "phrase": "expansive city panorama from distance",
+   "kind": "camera",
+   "means": "Holds the camera back and level with the skyline so the whole row of towers shows."
+  },
+  {
+   "phrase": "not street level",
+   "kind": "guard",
+   "means": "Rules out a ground-level view of the streets."
+  }
+ ],
+ "seed_cities_q_minneapolis_river": [
+  {
+   "phrase": "Minneapolis skyline in autumn along the Mississippi River",
+   "kind": "subject",
+   "means": "Names the city, the season and the river, so the picture has a clear place and time."
+  },
+  {
+   "phrase": "a stone arch bridge and glass towers reflected in calm water",
+   "kind": "detail",
+   "means": "The old arches and the new towers mirror in the still river and make a second picture below the first."
+  },
+  {
+   "phrase": "golden leaves on the banks",
+   "kind": "detail",
+   "means": "Autumn trees in the foreground add warm yellow against the blue and grey of the city."
+  },
+  {
+   "phrase": "expansive riverfront panorama",
+   "kind": "camera",
+   "means": "Keeps the camera on the bank and wide, so the whole waterfront is in view."
+  },
+  {
+   "phrase": "not street level",
+   "kind": "guard",
+   "means": "Avoids a ground-level view and keeps the shot as an overview."
+  }
+ ],
+ "seed_cities_q_prague_vltava": [
+  {
+   "phrase": "Prague cityscape from Petrin Hill at golden hour",
+   "kind": "subject",
+   "means": "Names the city and the hill it is seen from, so the view looks down across the rooftops in warm light."
+  },
+  {
+   "phrase": "red-tile rooftops",
+   "kind": "detail",
+   "means": "A sea of orange-red roofs is the colour that makes this city recognisable."
+  },
+  {
+   "phrase": "Charles Bridge across the Vltava",
+   "kind": "setting",
+   "means": "The long stone bridge and the river give the picture its horizontal line."
+  },
+  {
+   "phrase": "the castle on its hill",
+   "kind": "setting",
+   "means": "The castle skyline on the far side balances the view and closes the horizon."
+  },
+  {
+   "phrase": "expansive old-town panorama from elevated distance — not street level",
+   "kind": "camera",
+   "means": "Keeps the camera high and far back so the whole old town is in frame."
+  }
+ ],
+ "seed_cities_q_sydney_harbour": [
+  {
+   "phrase": "Sydney Harbour cityscape at dusk",
+   "kind": "subject",
+   "means": "Names the city and the harbour, and sets the hour when the lights come on."
+  },
+  {
+   "phrase": "from across the water",
+   "kind": "camera",
+   "means": "Puts the camera on the far shore, so a wide band of dark water fills the lower half."
+  },
+  {
+   "phrase": "the Opera House sails and the Harbour Bridge lit against a deep blue sky",
+   "kind": "setting",
+   "means": "Two famous shapes, one white and curved and one steel and arched, place the picture at once."
+  },
+  {
+   "phrase": "expansive waterfront panorama",
+   "kind": "camera",
+   "means": "Keeps the frame wide enough to hold both landmarks and the skyline."
+  },
+  {
+   "phrase": "not street level",
+   "kind": "guard",
+   "means": "Rules out a ground-level view and holds the shot as an overview."
+  }
+ ],
+ "seed_cities_q_marrakech_medina": [
+  {
+   "phrase": "Marrakech medina rooftop panorama at sunset",
+   "kind": "subject",
+   "means": "Names the old city and the hour, so the view is a low sun across the roofs."
+  },
+  {
+   "phrase": "terracotta flat roofs",
+   "kind": "detail",
+   "means": "Pink-red flat roofs fill the lower frame and give the city its single colour."
+  },
+  {
+   "phrase": "the Koutoubia minaret",
+   "kind": "setting",
+   "means": "One tall tower stands out from the low roofs and marks the place."
+  },
+  {
+   "phrase": "the snowy Atlas Mountains in the haze",
+   "kind": "setting",
+   "means": "White peaks far behind the city add depth and a cool band against the warm roofs."
+  },
+  {
+   "phrase": "expansive elevated city view — not street level",
+   "kind": "camera",
+   "means": "Keeps the camera on a rooftop height with the whole medina in view."
+  }
+ ],
+ "seed_cities_q_rome_dawn": [
+  {
+   "phrase": "Rome cityscape from the Janiculum hill at sunrise",
+   "kind": "subject",
+   "means": "Names the city, the hill and the hour, so the view looks across the roofs into the low sun."
+  },
+  {
+   "phrase": "domes and terracotta rooftops",
+   "kind": "detail",
+   "means": "Many small domes and orange roofs fill the middle of the frame and give the city its texture."
+  },
+  {
+   "phrase": "the dome of St. Peter's rising through warm mist",
+   "kind": "setting",
+   "means": "The largest dome stands out above the haze and is the landmark that places the picture."
+  },
+  {
+   "phrase": "expansive elevated panorama",
+   "kind": "camera",
+   "means": "Keeps the camera high and wide so the roofs run to the horizon."
+  },
+  {
+   "phrase": "not street level",
+   "kind": "guard",
+   "means": "Avoids a ground-level view and keeps the shot as an overview."
+  }
+ ],
+ "seed_comic_q_rocket_bike": [
+  {
+   "phrase": "American comic splash",
+   "kind": "style",
+   "means": "A splash is a single large image built for impact, and here it drives the heroine straight at the reader."
+  },
+  {
+   "phrase": "an original heroine in a green scarf and brass goggles",
+   "kind": "subject",
+   "means": "Colour and gear define a new character, so the picture does not borrow an existing hero."
+  },
+  {
+   "phrase": "riding a rocket-powered bicycle down a steep city street",
+   "kind": "detail",
+   "means": "A flame from the engine and a long downhill street give the scene speed and a clear direction."
+  },
+  {
+   "phrase": "thick black ink outlines, Ben-Day halftone dots, flat cel colors",
+   "kind": "style",
+   "means": "Three parts of the printed-comic look: strong line, dot shading and flat colour fills."
+  },
+  {
+   "phrase": "dramatic motion lines",
+   "kind": "detail",
+   "means": "Streaks that fan out from the edges push the eye along the ride."
+  },
+  {
+   "phrase": "no text, no lettering",
+   "kind": "guard",
+   "means": "Keeps captions and sound-effect lettering out of the picture."
+  }
+ ],
+ "seed_comic_q_alien_jungle": [
+  {
+   "phrase": "Retro pulp sci-fi comic cover",
+   "kind": "style",
+   "means": "Sets the old magazine look: saturated colour, a lurid monster and a hero in danger."
+  },
+  {
+   "phrase": "a lone astronaut explorer aiming a ray pistol",
+   "kind": "subject",
+   "means": "One figure with one weapon makes the conflict readable at a glance."
+  },
+  {
+   "phrase": "a towering tentacled plant in an alien jungle under two moons",
+   "kind": "setting",
+   "means": "The giant plant is the threat, and the two moons tell you at once that this is another world."
+  },
+  {
+   "phrase": "bold black outlines, Ben-Day dots, flat primary colors",
+   "kind": "style",
+   "means": "The standard print recipe: heavy line, dot texture and flat red, yellow and blue."
+  },
+  {
+   "phrase": "dramatic cover composition",
+   "kind": "camera",
+   "means": "Places hero and monster on opposite sides so the shot between them runs across the middle."
+  },
+  {
+   "phrase": "no text, no lettering",
+   "kind": "guard",
+   "means": "Leaves out the title and caption boxes a cover would have."
+  }
+ ],
+ "seed_comic_q_train_lasso": [
+  {
+   "phrase": "Western comic splash",
+   "kind": "style",
+   "means": "A full-image action page, here set in the Old West with a rider and a train."
+  },
+  {
+   "phrase": "a cowgirl hero swinging a lasso at a runaway steam locomotive",
+   "kind": "subject",
+   "means": "Rider against engine is the whole story, and the loop of rope points at the train."
+  },
+  {
+   "phrase": "a desert canyon trestle",
+   "kind": "setting",
+   "means": "Red rock towers and a high wooden bridge give the chase a dangerous place to happen."
+  },
+  {
+   "phrase": "thick ink outlines, Ben-Day halftone dots, flat warm colors",
+   "kind": "style",
+   "means": "Strong line and dot shading with a flat orange and yellow palette."
+  },
+  {
+   "phrase": "billowing steam and speed lines",
+   "kind": "detail",
+   "means": "Puffs of smoke and dust show the pace of the chase."
+  },
+  {
+   "phrase": "no text, no lettering",
+   "kind": "guard",
+   "means": "Keeps all captions and sound effects out."
+  }
+ ],
+ "seed_comic_q_haunted_carousel": [
+  {
+   "phrase": "Classic horror comic cover",
+   "kind": "style",
+   "means": "Sets a spooky old-print mood with a single strong image and no hero in sight."
+  },
+  {
+   "phrase": "a moonlit haunted carousel whose wooden horses come alive with glowing eyes",
+   "kind": "subject",
+   "means": "The ride is the setting and the monster: carved horses rear up and stare out of the frame."
+  },
+  {
+   "phrase": "creeping fog",
+   "kind": "detail",
+   "means": "Low green mist hides the base of the ride and adds menace."
+  },
+  {
+   "phrase": "thick black ink, green and orange palette",
+   "kind": "style",
+   "means": "Heavy ink with only two main colours keeps the page tense and easy to read."
+  },
+  {
+   "phrase": "Ben-Day dots, flat colors",
+   "kind": "style",
+   "means": "Dot shading and flat fills give the aged print texture."
+  },
+  {
+   "phrase": "no text, no lettering",
+   "kind": "guard",
+   "means": "Leaves out the title banner and captions."
+  }
+ ],
+ "seed_comic_q_crane_catch": [
+  {
+   "phrase": "Superhero comic splash",
+   "kind": "style",
+   "means": "A single large action image, with the hero holding up a huge weight over the street."
+  },
+  {
+   "phrase": "an original caped hero in an orange suit",
+   "kind": "subject",
+   "means": "A new costume in orange and black, so the character is not tied to an existing hero."
+  },
+  {
+   "phrase": "catching a falling construction crane load above a busy city intersection",
+   "kind": "detail",
+   "means": "A concrete block on chains over a crowded junction raises the stakes straight away."
+  },
+  {
+   "phrase": "extreme low angle",
+   "kind": "camera",
+   "means": "Looks up from the street, which makes the hero and the load tower over the viewer."
+  },
+  {
+   "phrase": "thick ink outlines, Ben-Day halftone dots, flat cel colors",
+   "kind": "style",
+   "means": "The printed-comic look in three parts: line, dots and flat fills."
+  },
+  {
+   "phrase": "flying debris and speed lines",
+   "kind": "detail",
+   "means": "Chunks of concrete and streaks around the figure show the impact."
+  },
+  {
+   "phrase": "no text, no lettering",
+   "kind": "guard",
+   "means": "Keeps sound-effect words and captions out."
+  }
+ ],
+ "seed_space_q_rogue_planet": [
+  {
+   "phrase": "Photoreal space art",
+   "kind": "style",
+   "means": "Asks for a realistic look, like a science photo, and not a bright cartoon illustration."
+  },
+  {
+   "phrase": "a rogue planet drifting through a dense star cluster",
+   "kind": "subject",
+   "means": "A planet with no sun, floating alone among many stars, which makes the scene cold and quiet."
+  },
+  {
+   "phrase": "a faint aurora glowing on its night side",
+   "kind": "detail",
+   "means": "A green and violet glow on the dark side is the only light on the planet and the focus of the frame."
+  },
+  {
+   "phrase": "cinematic astronomy",
+   "kind": "style",
+   "means": "Sets a film-like finish with a dark palette and strong contrast."
+  }
+ ],
+ "seed_space_q_galaxy_merger": [
+  {
+   "phrase": "Photoreal space art",
+   "kind": "style",
+   "means": "Asks for a realistic science look and not a painted fantasy."
+  },
+  {
+   "phrase": "two spiral galaxies colliding",
+   "kind": "subject",
+   "means": "Two bright cores pulled toward each other make a balanced frame with a clear centre."
+  },
+  {
+   "phrase": "long tidal tails of blue stars and glowing pink star-forming clouds",
+   "kind": "detail",
+   "means": "Curved blue arms and pink knots show gravity stretching the galaxies and new stars forming."
+  },
+  {
+   "phrase": "a deep field of distant galaxies",
+   "kind": "setting",
+   "means": "Tiny background galaxies scattered behind add depth and scale."
+  },
+  {
+   "phrase": "Hubble-style astronomy photography",
+   "kind": "style",
+   "means": "Names the space-telescope look: sharp stars, rich colour and a black sky."
+  }
+ ],
+ "seed_cyber_q_neon_arcade": [
+  {
+   "phrase": "Cyberpunk underground arcade hall",
+   "kind": "setting",
+   "means": "Sets a long, low hall of game machines below the city."
+  },
+  {
+   "phrase": "rows of glowing cabinets and holographic scoreboards in invented glyphs",
+   "kind": "detail",
+   "means": "Lines of lit screens lead the eye down the hall, and made-up symbols stand in for any real writing."
+  },
+  {
+   "phrase": "a few adult players in hooded jackets seen as silhouettes",
+   "kind": "subject",
+   "means": "A handful of dark figures give the room life and scale without showing faces."
+  },
+  {
+   "phrase": "magenta and teal neon haze",
+   "kind": "light",
+   "means": "Two opposing neon colours fill the air and reflect on the wet floor."
+  },
+  {
+   "phrase": "rain streaking a skylight",
+   "kind": "detail",
+   "means": "Rain on glass overhead keeps the cyberpunk wet-city mood even indoors."
+  },
+  {
+   "phrase": "cinematic photography, no readable text, no real brand logos",
+   "kind": "guard",
+   "means": "Sets a film-photo finish and keeps real words and brands out of the picture."
+  }
  ]
 }
