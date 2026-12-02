@@ -13954,5 +13954,762 @@
    "kind": "guard",
    "means": "Sets a film-photo finish and keeps real words and brands out of the picture."
   }
+ ],
+ "seed_video_comic_rooftop_leap": [
+  {
+   "phrase": "Animated American comic book art",
+   "kind": "style",
+   "means": "Sets the whole clip in the look of a moving printed comic page."
+  },
+  {
+   "phrase": "an original masked courier in a patchwork trench coat",
+   "kind": "subject",
+   "means": "An invented hero with a memorable silhouette, so nobody copyrighted appears."
+  },
+  {
+   "phrase": "leaps between two rooftop water towers at dusk",
+   "kind": "motion",
+   "means": "One clear action across a gap, easy for the model to animate smoothly."
+  },
+  {
+   "phrase": "her coat snaps behind her and sparks of city light streak past",
+   "kind": "detail",
+   "means": "Trailing cloth and streaking lights sell speed without extra characters."
+  },
+  {
+   "phrase": "thick black ink outlines, Ben-Day halftone dots, flat cel colors",
+   "kind": "style",
+   "means": "The classic printed comic look: bold line work, dotted shading and flat color fills."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "adults only",
+   "kind": "guard",
+   "means": "A safety guardrail that keeps every person clearly grown up."
+  },
+  {
+   "phrase": "no text, no lettering, no watermark",
+   "kind": "constraint",
+   "means": "Keeps speech balloons, captions, lettering and watermarks out of the clip."
+  }
+ ],
+ "seed_video_comic_rocket_bike_descent": [
+  {
+   "phrase": "Animated American comic book art",
+   "kind": "style",
+   "means": "Sets the whole clip in the look of a moving printed comic page."
+  },
+  {
+   "phrase": "an original heroine in a green scarf and brass goggles",
+   "kind": "subject",
+   "means": "An invented character defined by two bold, easy-to-keep costume details."
+  },
+  {
+   "phrase": "rides a rocket-powered bicycle down a steep hill street",
+   "kind": "motion",
+   "means": "A single downhill stunt gives the clip a strong direction of travel."
+  },
+  {
+   "phrase": "flame trailing and the scarf whipping behind her",
+   "kind": "detail",
+   "means": "Fire and fabric streaming backward make the speed readable."
+  },
+  {
+   "phrase": "thick black ink outlines, Ben-Day halftone dots, flat cel colors",
+   "kind": "style",
+   "means": "The classic printed comic look: bold line work, dotted shading and flat color fills."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "adults only",
+   "kind": "guard",
+   "means": "A safety guardrail that keeps every person clearly grown up."
+  },
+  {
+   "phrase": "no text, no lettering, no watermark",
+   "kind": "constraint",
+   "means": "Keeps speech balloons, captions, lettering and watermarks out of the clip."
+  }
+ ],
+ "seed_video_comic_freeze_ray_robot": [
+  {
+   "phrase": "Animated American comic book art",
+   "kind": "style",
+   "means": "Sets the whole clip in the look of a moving printed comic page."
+  },
+  {
+   "phrase": "an adult inventor in goggles fires a homemade freeze ray at a giant robot",
+   "kind": "subject",
+   "means": "A classic hero-versus-machine standoff told in a single clear moment."
+  },
+  {
+   "phrase": "ice crystals race across its armor until its arm locks mid-swing",
+   "kind": "motion",
+   "means": "A spreading freeze effect gives a satisfying start-to-finish arc."
+  },
+  {
+   "phrase": "thick black ink outlines, Ben-Day halftone dots, flat cel colors",
+   "kind": "style",
+   "means": "The classic printed comic look: bold line work, dotted shading and flat color fills."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "adults only",
+   "kind": "guard",
+   "means": "A safety guardrail that keeps every person clearly grown up."
+  },
+  {
+   "phrase": "no text, no lettering, no watermark",
+   "kind": "constraint",
+   "means": "Keeps speech balloons, captions, lettering and watermarks out of the clip."
+  }
+ ],
+ "seed_video_anime_rainy_tea_house": [
+  {
+   "phrase": "Hand-painted anime film scene",
+   "kind": "style",
+   "means": "Frames the clip as a still from a painted animated feature."
+  },
+  {
+   "phrase": "a quiet tea house window in a gentle rain",
+   "kind": "setting",
+   "means": "A calm, enclosed place where small details carry the mood."
+  },
+  {
+   "phrase": "steam curls from a clay cup and raindrops trace the glass",
+   "kind": "motion",
+   "means": "Two slow, gentle movements that keep the shot alive without busy action."
+  },
+  {
+   "phrase": "lanterns glow warm outside",
+   "kind": "light",
+   "means": "Warm points of light set against the cool rainy blues."
+  },
+  {
+   "phrase": "soft cel shading, painterly background",
+   "kind": "style",
+   "means": "The look of a hand-painted anime film: gentle shading on characters over lush painted scenery."
+  },
+  {
+   "phrase": "original characters",
+   "kind": "guard",
+   "means": "Asks for invented characters rather than anyone from an existing series."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "adults only",
+   "kind": "guard",
+   "means": "A safety guardrail that keeps every person clearly grown up."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps captions, logos and watermarks out of the clip."
+  }
+ ],
+ "seed_video_anime_night_noodle_stall": [
+  {
+   "phrase": "Hand-painted anime film scene",
+   "kind": "style",
+   "means": "Frames the clip as a still from a painted animated feature."
+  },
+  {
+   "phrase": "an adult cook ladles broth at a lantern-lit night noodle stall",
+   "kind": "subject",
+   "means": "A small, human routine at the center of the shot."
+  },
+  {
+   "phrase": "steam rolling into the cool air as rain falls on the awning",
+   "kind": "motion",
+   "means": "Steam and rain give two layers of gentle movement."
+  },
+  {
+   "phrase": "soft cel shading, painterly background",
+   "kind": "style",
+   "means": "The look of a hand-painted anime film: gentle shading on characters over lush painted scenery."
+  },
+  {
+   "phrase": "original characters",
+   "kind": "guard",
+   "means": "Asks for invented characters rather than anyone from an existing series."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "adults only",
+   "kind": "guard",
+   "means": "A safety guardrail that keeps every person clearly grown up."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps captions, logos and watermarks out of the clip."
+  }
+ ],
+ "seed_video_anime_bathhouse_lanterns": [
+  {
+   "phrase": "Hand-painted anime film scene",
+   "kind": "style",
+   "means": "Frames the clip as a still from a painted animated feature."
+  },
+  {
+   "phrase": "paper lanterns sway along the eaves of a mountain bathhouse at dusk",
+   "kind": "setting",
+   "means": "A glowing wooden building in the mountains at the blue hour."
+  },
+  {
+   "phrase": "drifting steam and fireflies rising past the wooden balconies",
+   "kind": "motion",
+   "means": "Slow rising particles that add depth and magic."
+  },
+  {
+   "phrase": "soft cel shading, painterly background",
+   "kind": "style",
+   "means": "The look of a hand-painted anime film: gentle shading on characters over lush painted scenery."
+  },
+  {
+   "phrase": "original characters",
+   "kind": "guard",
+   "means": "Asks for invented characters rather than anyone from an existing series."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "adults only",
+   "kind": "guard",
+   "means": "A safety guardrail that keeps every person clearly grown up."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps captions, logos and watermarks out of the clip."
+  }
+ ],
+ "seed_video_food_grilled_peach_honey": [
+  {
+   "phrase": "Gentle cinematic slow push-in",
+   "kind": "camera",
+   "means": "A slow move toward the dish that builds appetite without shaking."
+  },
+  {
+   "phrase": "grilled peach halves with charcoal marks",
+   "kind": "subject",
+   "means": "The hero of the plate, with grill marks that read as flavor."
+  },
+  {
+   "phrase": "honey drizzles over thyme leaves on a dark plate",
+   "kind": "motion",
+   "means": "A glossy pour is the one moving element, so the eye follows it."
+  },
+  {
+   "phrase": "warm summer evening light",
+   "kind": "light",
+   "means": "Low golden light that makes fruit glow."
+  },
+  {
+   "phrase": "food cinematography, shallow depth of field",
+   "kind": "style",
+   "means": "Appetising close work where only the hero of the dish is sharp and the rest softens away."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no faces, no brand logos, no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps the frame on the food alone, with no faces, packaging or captions."
+  }
+ ],
+ "seed_video_food_ramen_steam": [
+  {
+   "phrase": "Gentle cinematic slow drift over a bowl of ramen",
+   "kind": "camera",
+   "means": "A gliding move that passes over the bowl and shows off its surface."
+  },
+  {
+   "phrase": "steam rises",
+   "kind": "motion",
+   "means": "Rising steam signals that the food is hot and fresh."
+  },
+  {
+   "phrase": "a soft-boiled egg halved on top",
+   "kind": "subject",
+   "means": "A jammy yolk gives the shot a bright focal point."
+  },
+  {
+   "phrase": "broth shimmering under warm side light",
+   "kind": "light",
+   "means": "Side light picks out the sheen and texture on the broth."
+  },
+  {
+   "phrase": "food cinematography, shallow depth of field",
+   "kind": "style",
+   "means": "Appetising close work where only the hero of the dish is sharp and the rest softens away."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no faces, no brand logos, no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps the frame on the food alone, with no faces, packaging or captions."
+  }
+ ],
+ "seed_video_food_lava_cake_spoon": [
+  {
+   "phrase": "Gentle cinematic slow macro",
+   "kind": "camera",
+   "means": "A very close, unhurried view that rewards fine detail."
+  },
+  {
+   "phrase": "a spoon cracking into a chocolate lava cake",
+   "kind": "subject",
+   "means": "The moment everyone waits for with this dessert."
+  },
+  {
+   "phrase": "molten center flowing across the plate",
+   "kind": "motion",
+   "means": "A slow flow of chocolate gives the clip its payoff."
+  },
+  {
+   "phrase": "a dusting of cocoa floating down",
+   "kind": "detail",
+   "means": "Fine powder in the air adds depth and a sense of texture."
+  },
+  {
+   "phrase": "food cinematography, shallow depth of field",
+   "kind": "style",
+   "means": "Appetising close work where only the hero of the dish is sharp and the rest softens away."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no faces, no brand logos, no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps the frame on the food alone, with no faces, packaging or captions."
+  }
+ ],
+ "seed_video_architecture_glass_atrium_sun_sweep": [
+  {
+   "phrase": "Gentle cinematic slow glide through a tall glass atrium at sunrise",
+   "kind": "camera",
+   "means": "A smooth forward move that reveals the scale of the room."
+  },
+  {
+   "phrase": "shafts of sun sweeping across white stone floors",
+   "kind": "light",
+   "means": "Beams of light crossing a pale floor show the building's geometry."
+  },
+  {
+   "phrase": "as the light angle changes",
+   "kind": "motion",
+   "means": "Time passing is shown only through moving light, not people."
+  },
+  {
+   "phrase": "architectural cinematography",
+   "kind": "style",
+   "means": "Wide, composed shots that treat a building like a film set, with clean lines and honest light."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no text, no watermark",
+   "kind": "constraint",
+   "means": "Leaves the space empty and free of signage, captions and watermarks."
+  }
+ ],
+ "seed_video_architecture_marble_spiral_staircase": [
+  {
+   "phrase": "Gentle cinematic slow upward tilt along a marble spiral staircase",
+   "kind": "camera",
+   "means": "A vertical tilt that follows the curve toward the light."
+  },
+  {
+   "phrase": "curved handrail and skylight overhead",
+   "kind": "detail",
+   "means": "Smooth curves and a bright opening give the shot a strong focal point."
+  },
+  {
+   "phrase": "soft light rolling across the steps",
+   "kind": "light",
+   "means": "Gentle changes in daylight keep a still space moving."
+  },
+  {
+   "phrase": "architectural cinematography",
+   "kind": "style",
+   "means": "Wide, composed shots that treat a building like a film set, with clean lines and honest light."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no text, no watermark",
+   "kind": "constraint",
+   "means": "Leaves the space empty and free of signage, captions and watermarks."
+  }
+ ],
+ "seed_video_architecture_brutalist_fog_morning": [
+  {
+   "phrase": "Gentle cinematic slow push toward a brutalist concrete tower in morning fog",
+   "kind": "camera",
+   "means": "A slow approach that gives the heavy structure presence."
+  },
+  {
+   "phrase": "mist drifting across the facade",
+   "kind": "motion",
+   "means": "Moving fog softens hard concrete edges frame by frame."
+  },
+  {
+   "phrase": "the upper floors emerging from cloud",
+   "kind": "detail",
+   "means": "A reveal of the top of the tower gives the clip a quiet payoff."
+  },
+  {
+   "phrase": "architectural cinematography",
+   "kind": "style",
+   "means": "Wide, composed shots that treat a building like a film set, with clean lines and honest light."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no text, no watermark",
+   "kind": "constraint",
+   "means": "Leaves the space empty and free of signage, captions and watermarks."
+  }
+ ],
+ "seed_video_space_orbital_sunrise_limb": [
+  {
+   "phrase": "Gentle cinematic slow drift along Earth's limb",
+   "kind": "camera",
+   "means": "A slow glide along the curved edge of the planet, as seen from orbit."
+  },
+  {
+   "phrase": "a blazing sunrise rises over the curve",
+   "kind": "light",
+   "means": "The brightest moment of the clip, with a bold star burst on the horizon."
+  },
+  {
+   "phrase": "a thin blue atmosphere line glowing under black space",
+   "kind": "detail",
+   "means": "The layer of air that makes Earth look real and fragile."
+  },
+  {
+   "phrase": "photoreal space cinematography",
+   "kind": "style",
+   "means": "Lifelike space imagery with real-looking light, scale and darkness rather than cartoon planets."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps captions, logos and watermarks out of the clip."
+  }
+ ],
+ "seed_video_space_saturn_ring_flyby": [
+  {
+   "phrase": "Gentle cinematic slow glide just above Saturn's rings",
+   "kind": "camera",
+   "means": "A low pass skimming over the ring plane for a sense of scale."
+  },
+  {
+   "phrase": "razor-thin ice bands streaming below",
+   "kind": "motion",
+   "means": "Parallel ring bands slide past and show speed."
+  },
+  {
+   "phrase": "the planet fills the frame",
+   "kind": "subject",
+   "means": "The giant gas world becomes the backdrop to the whole clip."
+  },
+  {
+   "phrase": "photoreal space cinematography",
+   "kind": "style",
+   "means": "Lifelike space imagery with real-looking light, scale and darkness rather than cartoon planets."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps captions, logos and watermarks out of the clip."
+  }
+ ],
+ "seed_video_space_nebula_dust_drift": [
+  {
+   "phrase": "Gentle cinematic slow forward drift through a colorful nebula",
+   "kind": "camera",
+   "means": "A slow push into glowing gas, like a quiet journey through a star nursery."
+  },
+  {
+   "phrase": "a dark dust lane",
+   "kind": "detail",
+   "means": "A dark band cuts across the color and gives the shot depth."
+  },
+  {
+   "phrase": "newborn stars twinkling and gas clouds shifting softly",
+   "kind": "motion",
+   "means": "Small pulses of light and slow cloud movement keep the frame alive."
+  },
+  {
+   "phrase": "photoreal space cinematography",
+   "kind": "style",
+   "means": "Lifelike space imagery with real-looking light, scale and darkness rather than cartoon planets."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps captions, logos and watermarks out of the clip."
+  }
+ ],
+ "seed_video_vehicles_maglev_desert_dawn": [
+  {
+   "phrase": "Gentle cinematic slow tracking beside a sleek maglev train",
+   "kind": "camera",
+   "means": "A smooth side track that matches the train's speed."
+  },
+  {
+   "phrase": "gliding along an elevated desert guideway at first light",
+   "kind": "setting",
+   "means": "A raised track across sand at the very start of the day."
+  },
+  {
+   "phrase": "heat shimmer rising",
+   "kind": "detail",
+   "means": "A hint of warm air bending the background."
+  },
+  {
+   "phrase": "photoreal vehicle cinematography",
+   "kind": "style",
+   "means": "Lifelike machine footage with believable metal, glass, reflections and motion."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "unbranded design",
+   "kind": "guard",
+   "means": "Keeps the vehicle generic so no real manufacturer or model is copied."
+  },
+  {
+   "phrase": "no people, no readable text, no logos, no watermark",
+   "kind": "constraint",
+   "means": "Keeps passengers, lettering, badges and watermarks out of the clip."
+  }
+ ],
+ "seed_video_vehicles_violet_tram_rain": [
+  {
+   "phrase": "Gentle cinematic slow follow of a violet vintage tram turning a rainy corner",
+   "kind": "camera",
+   "means": "A trailing shot that stays with the tram through the turn."
+  },
+  {
+   "phrase": "reflections sliding across wet cobbles",
+   "kind": "detail",
+   "means": "Wet stone doubles the lights and shows motion."
+  },
+  {
+   "phrase": "sparks above the line",
+   "kind": "motion",
+   "means": "Small flashes from the overhead wire add a spark of drama."
+  },
+  {
+   "phrase": "photoreal vehicle cinematography",
+   "kind": "style",
+   "means": "Lifelike machine footage with believable metal, glass, reflections and motion."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "unbranded design",
+   "kind": "guard",
+   "means": "Keeps the vehicle generic so no real manufacturer or model is copied."
+  },
+  {
+   "phrase": "no people, no readable text, no logos, no watermark",
+   "kind": "constraint",
+   "means": "Keeps passengers, lettering, badges and watermarks out of the clip."
+  }
+ ],
+ "seed_video_vehicles_airboat_cypress_mist": [
+  {
+   "phrase": "Gentle cinematic slow drift beside a flat-bottom airboat",
+   "kind": "camera",
+   "means": "A calm side-on view that lets the boat pass through the frame."
+  },
+  {
+   "phrase": "a misty cypress river at dawn",
+   "kind": "setting",
+   "means": "Still water and cypress trunks in early light."
+  },
+  {
+   "phrase": "the propeller blur stirring soft pink fog",
+   "kind": "motion",
+   "means": "Spinning blades disturbing the mist show the machine's power."
+  },
+  {
+   "phrase": "photoreal vehicle cinematography",
+   "kind": "style",
+   "means": "Lifelike machine footage with believable metal, glass, reflections and motion."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "unbranded design",
+   "kind": "guard",
+   "means": "Keeps the vehicle generic so no real manufacturer or model is copied."
+  },
+  {
+   "phrase": "no people, no readable text, no logos, no watermark",
+   "kind": "constraint",
+   "means": "Keeps passengers, lettering, badges and watermarks out of the clip."
+  }
+ ],
+ "seed_video_nature_frost_spiderweb_sunrise": [
+  {
+   "phrase": "Gentle cinematic slow macro",
+   "kind": "camera",
+   "means": "A very close, unhurried view that rewards fine detail."
+  },
+  {
+   "phrase": "a frost-rimmed spiderweb on dry grass at sunrise",
+   "kind": "subject",
+   "means": "A delicate web outlined in ice against dry stalks."
+  },
+  {
+   "phrase": "ice beads sparkling as the first sun touches them",
+   "kind": "light",
+   "means": "The first light turns frost into tiny glints."
+  },
+  {
+   "phrase": "nature documentary cinematography",
+   "kind": "style",
+   "means": "Patient, close wildlife-film framing that lets small natural moments play out in real light."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps the scene wild and free of people, captions and watermarks."
+  }
+ ],
+ "seed_video_nature_birch_catkins_breeze": [
+  {
+   "phrase": "Gentle cinematic slow drift past birch catkins swaying in a spring breeze",
+   "kind": "camera",
+   "means": "A slow glide past the dangling blossoms."
+  },
+  {
+   "phrase": "pollen drifting in backlit golden air",
+   "kind": "light",
+   "means": "Backlight turns floating pollen into glowing specks."
+  },
+  {
+   "phrase": "nature documentary cinematography",
+   "kind": "style",
+   "means": "Patient, close wildlife-film framing that lets small natural moments play out in real light."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps the scene wild and free of people, captions and watermarks."
+  }
+ ],
+ "seed_video_nature_tidepool_anemones": [
+  {
+   "phrase": "Gentle cinematic slow macro over a tidepool of green anemones",
+   "kind": "camera",
+   "means": "A close glide above the pool, like looking into a tiny world."
+  },
+  {
+   "phrase": "tentacles waving in gentle surge",
+   "kind": "motion",
+   "means": "Soft swaying shows the tide moving through the pool."
+  },
+  {
+   "phrase": "small crabs drifting through",
+   "kind": "detail",
+   "means": "Tiny visitors give a sense of scale and life."
+  },
+  {
+   "phrase": "nature documentary cinematography",
+   "kind": "style",
+   "means": "Patient, close wildlife-film framing that lets small natural moments play out in real light."
+  },
+  {
+   "phrase": "steady camera",
+   "kind": "camera",
+   "means": "Keeps the frame calm so the motion in the scene does the work."
+  },
+  {
+   "phrase": "no people, no text, no watermark",
+   "kind": "constraint",
+   "means": "Keeps the scene wild and free of people, captions and watermarks."
+  }
  ]
 }

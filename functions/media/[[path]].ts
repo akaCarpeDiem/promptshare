@@ -2610,6 +2610,174 @@ const OBJECTS: Record<string, { key: string; contentType: string }> = {
     key: "media/images/cyber-q-neon-arcade.webp",
     contentType: "image/webp",
   },
+  "/media/video/comic-v-rooftop-leap.mp4": {
+    key: "media/video/comic-v-rooftop-leap.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/comic-v-rooftop-leap.jpg": {
+    key: "media/posters/comic-v-rooftop-leap.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/comic-v-rocket-bike-descent.mp4": {
+    key: "media/video/comic-v-rocket-bike-descent.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/comic-v-rocket-bike-descent.jpg": {
+    key: "media/posters/comic-v-rocket-bike-descent.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/comic-v-freeze-ray-robot.mp4": {
+    key: "media/video/comic-v-freeze-ray-robot.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/comic-v-freeze-ray-robot.jpg": {
+    key: "media/posters/comic-v-freeze-ray-robot.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/anime-v-rainy-tea-house.mp4": {
+    key: "media/video/anime-v-rainy-tea-house.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/anime-v-rainy-tea-house.jpg": {
+    key: "media/posters/anime-v-rainy-tea-house.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/anime-v-night-noodle-stall.mp4": {
+    key: "media/video/anime-v-night-noodle-stall.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/anime-v-night-noodle-stall.jpg": {
+    key: "media/posters/anime-v-night-noodle-stall.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/anime-v-bathhouse-lanterns.mp4": {
+    key: "media/video/anime-v-bathhouse-lanterns.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/anime-v-bathhouse-lanterns.jpg": {
+    key: "media/posters/anime-v-bathhouse-lanterns.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/food-v-grilled-peach-honey.mp4": {
+    key: "media/video/food-v-grilled-peach-honey.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/food-v-grilled-peach-honey.jpg": {
+    key: "media/posters/food-v-grilled-peach-honey.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/food-v-ramen-steam.mp4": {
+    key: "media/video/food-v-ramen-steam.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/food-v-ramen-steam.jpg": {
+    key: "media/posters/food-v-ramen-steam.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/food-v-lava-cake-spoon.mp4": {
+    key: "media/video/food-v-lava-cake-spoon.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/food-v-lava-cake-spoon.jpg": {
+    key: "media/posters/food-v-lava-cake-spoon.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/architecture-v-glass-atrium-sun-sweep.mp4": {
+    key: "media/video/architecture-v-glass-atrium-sun-sweep.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/architecture-v-glass-atrium-sun-sweep.jpg": {
+    key: "media/posters/architecture-v-glass-atrium-sun-sweep.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/architecture-v-marble-spiral-staircase.mp4": {
+    key: "media/video/architecture-v-marble-spiral-staircase.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/architecture-v-marble-spiral-staircase.jpg": {
+    key: "media/posters/architecture-v-marble-spiral-staircase.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/architecture-v-brutalist-fog-morning.mp4": {
+    key: "media/video/architecture-v-brutalist-fog-morning.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/architecture-v-brutalist-fog-morning.jpg": {
+    key: "media/posters/architecture-v-brutalist-fog-morning.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/space-v-orbital-sunrise-limb.mp4": {
+    key: "media/video/space-v-orbital-sunrise-limb.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/space-v-orbital-sunrise-limb.jpg": {
+    key: "media/posters/space-v-orbital-sunrise-limb.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/space-v-saturn-ring-flyby.mp4": {
+    key: "media/video/space-v-saturn-ring-flyby.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/space-v-saturn-ring-flyby.jpg": {
+    key: "media/posters/space-v-saturn-ring-flyby.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/space-v-nebula-dust-drift.mp4": {
+    key: "media/video/space-v-nebula-dust-drift.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/space-v-nebula-dust-drift.jpg": {
+    key: "media/posters/space-v-nebula-dust-drift.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/vehicles-v-maglev-desert-dawn.mp4": {
+    key: "media/video/vehicles-v-maglev-desert-dawn.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/vehicles-v-maglev-desert-dawn.jpg": {
+    key: "media/posters/vehicles-v-maglev-desert-dawn.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/vehicles-v-violet-tram-rain.mp4": {
+    key: "media/video/vehicles-v-violet-tram-rain.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/vehicles-v-violet-tram-rain.jpg": {
+    key: "media/posters/vehicles-v-violet-tram-rain.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/vehicles-v-airboat-cypress-mist.mp4": {
+    key: "media/video/vehicles-v-airboat-cypress-mist.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/vehicles-v-airboat-cypress-mist.jpg": {
+    key: "media/posters/vehicles-v-airboat-cypress-mist.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/nature-v-frost-spiderweb-sunrise.mp4": {
+    key: "media/video/nature-v-frost-spiderweb-sunrise.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/nature-v-frost-spiderweb-sunrise.jpg": {
+    key: "media/posters/nature-v-frost-spiderweb-sunrise.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/nature-v-birch-catkins-breeze.mp4": {
+    key: "media/video/nature-v-birch-catkins-breeze.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/nature-v-birch-catkins-breeze.jpg": {
+    key: "media/posters/nature-v-birch-catkins-breeze.jpg",
+    contentType: "image/jpeg",
+  },
+  "/media/video/nature-v-tidepool-anemones.mp4": {
+    key: "media/video/nature-v-tidepool-anemones.mp4",
+    contentType: "video/mp4",
+  },
+  "/media/posters/nature-v-tidepool-anemones.jpg": {
+    key: "media/posters/nature-v-tidepool-anemones.jpg",
+    contentType: "image/jpeg",
+  },
 };
 
 
