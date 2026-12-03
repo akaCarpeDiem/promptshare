@@ -103,6 +103,32 @@ function ldScript(obj) {
   return `\n    <script type="application/ld+json">${safeJson(obj)}</script>`;
 }
 
+const ORG_LD = { "@type": "Organization", name: "PromptShare", url: ORIGIN };
+const FREE_OFFER = { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", category: "Free" };
+
+function crumbLd(items) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name,
+      item: `${ORIGIN}${path}`,
+    })),
+  };
+}
+
+function metaDesc(text, max = 158) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const firstSentence = clean.match(/^[^.!?]+[.!?]/);
+  if (firstSentence && firstSentence[0].length >= 90 && firstSentence[0].length <= max) {
+    return firstSentence[0];
+  }
+  const cut = clean.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[,;:\-—\s]+$/, "");
+  return `${cut}…`;
+}
+
 export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole }) {
   const createdUrls = [];
   const totalHours = (TOTAL_MINUTES / 60).toFixed(1).replace(/\.0$/, "");
@@ -111,23 +137,29 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
   /* ------------------------------------------------------ 1. /learn/ Hub */
   const hubLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "PromptShare Learn — Complete AI Image & Video Prompting Masterclass",
-    description: `${learnCourses.length} deep-dive courses, ${TOTAL_LESSONS} lessons with interactive labs and a live prompt coach, and ${TOTAL_QUESTIONS} graded questions from Day-0 novice to expert.`,
-    numberOfItems: learnCourses.length,
-    itemListElement: learnCourses.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Course",
-        name: c.title,
-        description: c.description,
-        url: `${ORIGIN}/learn/${c.slug}/`,
-        educationalLevel: c.levelLabel,
-        isAccessibleForFree: true,
-        provider: { "@type": "Organization", name: "PromptShare", url: ORIGIN },
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "PromptShare Learn — Complete AI Image & Video Prompting Masterclass",
+        description: `${learnCourses.length} deep-dive courses, ${TOTAL_LESSONS} lessons with interactive labs and a live prompt coach, and ${TOTAL_QUESTIONS} graded questions from Day-0 novice to expert.`,
+        numberOfItems: learnCourses.length,
+        itemListElement: learnCourses.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Course",
+            name: c.title,
+            description: metaDesc(c.description, 220),
+            url: `${ORIGIN}/learn/${c.slug}/`,
+            educationalLevel: c.levelLabel,
+            isAccessibleForFree: true,
+            offers: FREE_OFFER,
+            provider: ORG_LD,
+          },
+        })),
       },
-    })),
+      crumbLd([["Home", "/"], ["Learn", "/learn/"]]),
+    ],
   };
 
   const featuredWords = [];
@@ -141,8 +173,9 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
     page({
       path: "/learn/",
       bodyAttrs: ' data-page="learn"',
+      extraModules: ["learn.js"],
       title: "Learn AI Image & Video Prompting — PromptShare",
-      description: `${learnCourses.length} free deep-dive courses, ${TOTAL_LESSONS} lessons with interactive labs and live prompt coaching, and ${TOTAL_QUESTIONS} graded questions taking you from absolute novice to expert.`,
+      description: metaDesc(`${learnCourses.length} free deep-dive courses, ${TOTAL_LESSONS} lessons with interactive labs and live prompt coaching, and ${TOTAL_QUESTIONS} graded questions from novice to expert.`),
       extraHead: ldScript(hubLd),
       root: `<main class="wrap l-main" id="main">
   <section class="l-hero">
@@ -330,14 +363,27 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
 
     const courseLd = {
       "@context": "https://schema.org",
-      "@type": "Course",
-      name: c.title,
-      description: c.description,
-      url: `${ORIGIN}/learn/${c.slug}/`,
-      educationalLevel: c.levelLabel,
-      isAccessibleForFree: true,
-      provider: { "@type": "Organization", name: "PromptShare", url: ORIGIN },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${mins}M` },
+      "@graph": [
+        {
+          "@type": "Course",
+          name: c.title,
+          description: c.description,
+          url: `${ORIGIN}/learn/${c.slug}/`,
+          educationalLevel: c.levelLabel,
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          offers: FREE_OFFER,
+          provider: ORG_LD,
+          hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${mins}M` },
+          hasPart: c.modules.map((m) => ({
+            "@type": "LearningResource",
+            name: m.title,
+            url: `${ORIGIN}/learn/${c.slug}/${m.slug}/`,
+            timeRequired: `PT${m.minutes}M`,
+          })),
+        },
+        crumbLd([["Home", "/"], ["Learn", "/learn/"], [c.title, `/learn/${c.slug}/`]]),
+      ],
     };
 
     write(
@@ -345,8 +391,9 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
       page({
         path: `/learn/${c.slug}/`,
         bodyAttrs: ' data-page="learn"',
+        extraModules: ["learn.js"],
         title: `${c.title} — PromptShare Learn`,
-        description: c.description,
+        description: metaDesc(`${c.tagline} ${c.description}`),
         extraHead: ldScript(courseLd),
         root: `<main class="wrap l-main" id="main" data-role="${c.roleAccent}">
   <nav class="crumbs" aria-label="Where you are">
@@ -460,15 +507,28 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
 
       const lessonLd = {
         "@context": "https://schema.org",
-        "@type": "LearningResource",
-        name: m.title,
-        description: m.summary,
-        url: `${ORIGIN}/learn/${c.slug}/${m.slug}/`,
-        educationalLevel: c.levelLabel,
-        timeRequired: `PT${m.minutes}M`,
-        isAccessibleForFree: true,
-        isPartOf: { "@type": "Course", name: c.title, url: `${ORIGIN}/learn/${c.slug}/` },
-        provider: { "@type": "Organization", name: "PromptShare", url: ORIGIN },
+        "@graph": [
+          {
+            "@type": "LearningResource",
+            name: m.title,
+            description: m.summary,
+            url: `${ORIGIN}/learn/${c.slug}/${m.slug}/`,
+            educationalLevel: c.levelLabel,
+            inLanguage: "en",
+            timeRequired: `PT${m.minutes}M`,
+            isAccessibleForFree: true,
+            isPartOf: { "@type": "Course", name: c.title, url: `${ORIGIN}/learn/${c.slug}/` },
+            author: ORG_LD,
+            publisher: ORG_LD,
+            provider: ORG_LD,
+          },
+          crumbLd([
+            ["Home", "/"],
+            ["Learn", "/learn/"],
+            [c.title, `/learn/${c.slug}/`],
+            [m.title, `/learn/${c.slug}/${m.slug}/`],
+          ]),
+        ],
       };
 
       const actKindLabel =
@@ -487,8 +547,10 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
         page({
           path: `/learn/${c.slug}/${m.slug}/`,
           bodyAttrs: ' data-page="learn"',
-          title: `${m.title} · ${c.title} — PromptShare Learn`,
-          description: m.summary,
+          ogType: "article",
+          extraModules: ["learn.js"],
+          title: `${m.title} — PromptShare Learn`,
+          description: metaDesc(m.summary),
           extraHead: ldScript(lessonLd),
           root: `<main class="wrap l-main" id="main" data-role="${c.roleAccent}">
   <nav class="crumbs" aria-label="Where you are">
@@ -636,14 +698,36 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
           : "Back to Learn hub";
 
     const passText = q.isCapstone ? "80% to pass" : "70% to pass";
+    const quizCrumbs = c
+      ? [["Home", "/"], ["Learn", "/learn/"], [c.title, `/learn/${c.slug}/`], [`${q.title} Quiz`, `/learn/quiz/${q.slug}/`]]
+      : [["Home", "/"], ["Learn", "/learn/"], [q.title, `/learn/quiz/${q.slug}/`]];
+    const quizLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Quiz", "LearningResource"],
+          name: q.title,
+          description: q.description,
+          url: `${ORIGIN}/learn/quiz/${q.slug}/`,
+          educationalLevel: c ? c.levelLabel : "Expert",
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          provider: ORG_LD,
+          ...(c ? { isPartOf: { "@type": "Course", name: c.title, url: `${ORIGIN}/learn/${c.slug}/` } } : {}),
+        },
+        crumbLd(quizCrumbs),
+      ],
+    };
 
     write(
       `learn/quiz/${q.slug}/index.html`,
       page({
         path: `/learn/quiz/${q.slug}/`,
         bodyAttrs: ' data-page="learn"',
+        extraModules: ["learn.js"],
         title: `${q.title} — PromptShare Learn`,
-        description: q.description,
+        description: metaDesc(q.description),
+        extraHead: ldScript(quizLd),
         root: `<main class="wrap l-main l-quiz-wrap" id="main" data-role="${c?.roleAccent || "camera"}">
   <nav class="crumbs" aria-label="Where you are">
     <a href="/learn/">Learn</a>${chevron}${c ? `<a href="/learn/${c.slug}/">${esc(c.title)}</a>${chevron}` : ""}<span>${q.isCapstone ? "Final Capstone Exam" : "Quiz"}</span>
@@ -662,13 +746,31 @@ export function buildLearnSite({ write, page, esc, byId, thumbOf, wordsByRole })
   });
 
   /* ---------------------------------------------- 5. /learn/sources/ Page */
+  const sourcesDesc = `All ${learnSources.length} free public courses, official guides, open-weights docs, research papers, and standards compiled into PromptShare Learn.`;
+  const sourcesLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "PromptShare Learn Sources & Course Methodology",
+        url: `${ORIGIN}/learn/sources/`,
+        description: sourcesDesc,
+        inLanguage: "en",
+        publisher: ORG_LD,
+      },
+      crumbLd([["Home", "/"], ["Learn", "/learn/"], ["Sources", "/learn/sources/"]]),
+    ],
+  };
+
   write(
     "learn/sources/index.html",
     page({
       path: "/learn/sources/",
       bodyAttrs: ' data-page="learn"',
+      extraModules: ["learn.js"],
       title: "Learn Sources & Course Methodology — PromptShare",
-      description: `All ${learnSources.length} free public courses, official guides, open-weights docs, research papers, and standards compiled into PromptShare Learn.`,
+      description: metaDesc(sourcesDesc),
+      extraHead: ldScript(sourcesLd),
       root: `<main class="wrap l-main l-sources-page" id="main">
   <nav class="crumbs" aria-label="Where you are">
     <a href="/learn/">Learn</a>${chevron}<span>Sources</span>

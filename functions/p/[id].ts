@@ -66,7 +66,7 @@ export const onRequest = async (context: {
   let html = await asset.text();
   if (!allowAds) html = stripAdSense(html);
 
-  // Strip default homepage title/description/canonical/og so plate tags win
+  // Strip default homepage title/description/canonical/og/json-ld so plate tags win
   html = html
     .replace(/<title>[\s\S]*?<\/title>/i, "")
     .replace(/<meta\s+name="description"[^>]*>/i, "")
@@ -76,12 +76,17 @@ export const onRequest = async (context: {
     .replace(/<meta\s+property="og:title"[^>]*>/i, "")
     .replace(/<meta\s+property="og:description"[^>]*>/i, "")
     .replace(/<meta\s+property="og:image"[^>]*>/i, "")
+    .replace(/<meta\s+property="og:image:width"[^>]*>/i, "")
+    .replace(/<meta\s+property="og:image:height"[^>]*>/i, "")
+    .replace(/<meta\s+property="og:image:alt"[^>]*>/i, "")
     .replace(/<meta\s+property="og:type"[^>]*>/i, "")
     .replace(/<meta\s+name="twitter:title"[^>]*>/i, "")
     .replace(/<meta\s+name="twitter:description"[^>]*>/i, "")
-    .replace(/<meta\s+name="twitter:image"[^>]*>/i, "");
+    .replace(/<meta\s+name="twitter:image"[^>]*>/i, "")
+    .replace(/<script\s+type="application\/ld\+json"\s+data-home-ld>[\s\S]*?<\/script>/i, "");
 
   const robots = isUnlisted ? "noindex,nofollow" : allowAds ? "index,follow" : "noindex,follow";
+  const dims = dimsOf(creation.id);
   const jsonLd = buildJsonLd(creation, author, canonical, imageAbs);
   const headInject = `
     <title>${escapeHtml(docTitle)}</title>
@@ -93,6 +98,9 @@ export const onRequest = async (context: {
     <meta property="og:title" content="${escapeHtml(docTitle)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:image" content="${escapeHtml(imageAbs)}" />
+    <meta property="og:image:width" content="${dims.width}" />
+    <meta property="og:image:height" content="${dims.height}" />
+    <meta property="og:image:alt" content="${alt}" />
     <meta name="twitter:title" content="${escapeHtml(docTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(imageAbs)}" />
@@ -233,7 +241,18 @@ function buildJsonLd(
           creator: studio,
           creditText: "PromptShare studio",
         };
-  return JSON.stringify(obj).replace(/</g, "\\u003c");
+  const sectionName = creation.mediaKind === "video" ? "Videos" : "Images";
+  const sectionUrl = creation.mediaKind === "video" ? `${CANONICAL}/videos/` : `${CANONICAL}/images/`;
+  const crumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${CANONICAL}/` },
+      { "@type": "ListItem", position: 2, name: sectionName, item: sectionUrl },
+      { "@type": "ListItem", position: 3, name: creation.title || prompt.slice(0, 60), item: canonical },
+    ],
+  };
+  delete obj["@context"];
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [obj, crumb] }).replace(/</g, "\\u003c");
 }
 
 function renderPlateBody(creation: Creation, alt: string): string {

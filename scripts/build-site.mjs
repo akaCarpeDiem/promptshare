@@ -223,13 +223,32 @@ const FOOTER = `<footer class="foot">
 const SHARED_MODULES = ["data.js", "ui.js", "card.js", "carousel.js", "marks.js", "roles.js"];
 const VIEW_MODULES = ["views/home.js", "views/browse.js", "views/plate.js"];
 
+const safeJson = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
+const ldTag = (obj, attrs = "") => `\n    <script type="application/ld+json"${attrs}>${safeJson(obj)}</script>`;
+const ORG_LD = {
+  "@type": "Organization",
+  "@id": `${ORIGIN}/#organization`,
+  name: "PromptShare",
+  url: ORIGIN,
+  logo: { "@type": "ImageObject", url: `${ORIGIN}/icon-192.png`, width: 192, height: 192 },
+};
+const breadcrumbLd = (items) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name,
+    item: path.startsWith("http") ? path : `${ORIGIN}${path}`,
+  })),
+});
+
 /**
  * A full document.
  * `app: true` marks a gallery page whose #root is drawn by /app/app.js; `root` is what shows
  * until then (and what search engines read). `functions/p/[id].ts` reuses the home document as
  * the shell for plate pages and swaps the #root…</noscript> block, so that block keeps this exact shape.
  */
-function page({ path, title, description, root, app = false, bodyAttrs = "", htmlAttrs = "", robots = "index,follow", canonical = path, image = "/og.png", extraHead = "", ads = true }) {
+function page({ path, title, description, root, app = false, bodyAttrs = "", htmlAttrs = "", robots = "index,follow", canonical = path, image = "/og.png", ogType = "website", extraModules = [], extraHead = "", ads = true }) {
   const url = ORIGIN + canonical;
   // 404 and /search/ pass ads: false. Every other document keeps the loader.
   const adsense = ads
@@ -237,9 +256,18 @@ function page({ path, title, description, root, app = false, bodyAttrs = "", htm
      crossorigin="anonymous"></script>
 `
     : "";
+  const ogImgDims =
+    image === "/og.png"
+      ? `    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+`
+      : "";
+  const preloadModules = [...new Set([...(app ? [...SHARED_MODULES, ...VIEW_MODULES] : SHARED_MODULES), ...extraModules])];
   return `<!doctype html>
 <html lang="en"${htmlAttrs}>
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NENPL8C1E"></script>
 <script>
@@ -249,9 +277,7 @@ function page({ path, title, description, root, app = false, bodyAttrs = "", htm
 
   gtag('config', 'G-3NENPL8C1E');
 </script>
-${adsense}    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="${robots}" />
+${adsense}    <meta name="robots" content="${robots}" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${esc(url)}" />
@@ -261,12 +287,14 @@ ${adsense}    <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="${esc(ogType)}" />
     <meta property="og:site_name" content="PromptShare" />
     <meta property="og:url" content="${esc(url)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${esc(ORIGIN + image)}" />
+${ogImgDims}    <meta property="og:image:alt" content="${esc(title)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -275,7 +303,7 @@ ${adsense}    <meta charset="UTF-8" />
     <link rel="preload" href="/fonts/fraunces-normal-500.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/app/app.css?v=${V}" />
     <link rel="modulepreload" href="/app/app.js?v=${V}" />
-${(app ? [...SHARED_MODULES, ...VIEW_MODULES] : SHARED_MODULES).map((m) => `    <link rel="modulepreload" href="/app/${m}" />`).join("\n")}${app ? `
+${preloadModules.map((m) => `    <link rel="modulepreload" href="/app/${m}" />`).join("\n")}${app ? `
     <link rel="preload" href="/api/catalog" as="fetch" crossorigin />` : ""}
     <script type="module" src="/app/app.js?v=${V}"></script>${extraHead}
   </head>
@@ -294,7 +322,7 @@ const browseRoot = (h1, lede) => `<main class="wrap" id="main"><header class="ph
 
 /* --------------------------------------------------------------- home */
 
-const HOME_DESC = "PromptShare is an educational curated gallery of AI images, videos and games, each shown with the exact prompt that made it.";
+const HOME_DESC = "PromptShare is a curated gallery of AI images, videos, and games—each beside its exact prompt—plus 8 free interactive AI prompting courses.";
 const HERO_WORDS = `<p class="hero-words"><a href="/words/">Words</a>: the phrases that do the work, each one explained, with every prompt here that uses it.</p>`;
 const homeRoot = `<main id="main"><div class="wrap"><section class="hero"><div>
   <h1 class="display">The output, then the prompt.</h1>
@@ -307,7 +335,30 @@ const homeRoot = `<main id="main"><div class="wrap"><section class="hero"><div>
   ${featuredVideos.length ? `<section class="band"><div class="row-head"><h2 class="h2">Featured videos</h2><a href="/videos/">All videos</a></div><div class="grid" data-row="videos">${featuredVideos.map((p) => plateCardHtml(p)).join("")}</div></section>` : ""}
 </div></main>`;
 const panelsRoot = `<main id="main" class="panels"><div class="panels-say"><h1>The output, then the prompt.</h1><p>AI images, videos and games, each beside the exact prompt that made it.</p></div></main>`;
-const homeMeta = { title: "PromptShare — The output, then the prompt", description: HOME_DESC, app: true };
+const homeLd = ldTag(
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORG_LD,
+      {
+        "@type": "WebSite",
+        "@id": `${ORIGIN}/#website`,
+        name: "PromptShare",
+        url: `${ORIGIN}/`,
+        description: HOME_DESC,
+        publisher: { "@id": `${ORIGIN}/#organization` },
+        inLanguage: "en",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${ORIGIN}/search/?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  },
+  " data-home-ld",
+);
+const homeMeta = { title: "PromptShare — The output, then the prompt", description: HOME_DESC, app: true, extraHead: homeLd };
 
 write("index.html", page({ ...homeMeta, path: "/", root: HOME === "panels" ? panelsRoot : homeRoot, htmlAttrs: HOME === "panels" ? ' data-home="panels"' : "", bodyAttrs: HOME === "panels" ? ' class="panels-page"' : "" }));
 write("start/index.html", page({ ...homeMeta, path: "/start/", canonical: "/", robots: "noindex,follow", root: homeRoot }));
@@ -315,9 +366,51 @@ write("panels/index.html", page({ ...homeMeta, path: "/panels/", canonical: "/",
 
 /* ------------------------------------------------------------- browse */
 
-write("images/index.html", page({ path: "/images/", app: true, title: "Images — PromptShare", description: "Curated AI images, each with the exact prompt that made it and notes on which phrases did the work.", root: browseFirst("image") }));
-write("videos/index.html", page({ path: "/videos/", app: true, title: "Videos — PromptShare", description: "Curated AI video clips, each with the exact prompt that made it and notes on which phrases did the work.", root: browseFirst("video") }));
-write("words/index.html", page({ path: "/words/", app: true, title: "Words — PromptShare", description: "The phrases that turn up again and again in AI prompts, what each one tends to change, and every image and video here that used it.", root: wordsFirst }));
+const imagesDesc = "Curated AI images, each with the exact prompt that made it and notes on which phrases did the work.";
+const videosDesc = "Curated AI video clips, each with the exact prompt that made it and notes on which phrases did the work.";
+const wordsDesc = "The phrases that turn up again and again in AI prompts, what each one tends to change, and every image and video here that used it.";
+
+write("images/index.html", page({
+  path: "/images/", app: true, title: "Images — PromptShare", description: imagesDesc, root: browseFirst("image"),
+  extraHead: ldTag({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "CollectionPage", name: "AI Image Gallery — PromptShare", url: `${ORIGIN}/images/`, description: imagesDesc, isPartOf: { "@id": `${ORIGIN}/#website` } },
+      breadcrumbLd([["Home", "/"], ["Images", "/images/"]]),
+    ],
+  }),
+}));
+write("videos/index.html", page({
+  path: "/videos/", app: true, title: "Videos — PromptShare", description: videosDesc, root: browseFirst("video"),
+  extraHead: ldTag({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "CollectionPage", name: "AI Video Gallery — PromptShare", url: `${ORIGIN}/videos/`, description: videosDesc, isPartOf: { "@id": `${ORIGIN}/#website` } },
+      breadcrumbLd([["Home", "/"], ["Videos", "/videos/"]]),
+    ],
+  }),
+}));
+write("words/index.html", page({
+  path: "/words/", app: true, title: "Words — PromptShare", description: wordsDesc, root: wordsFirst,
+  extraHead: ldTag({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "DefinedTermSet",
+        name: "PromptShare Words — AI Prompt Phrase Glossary",
+        url: `${ORIGIN}/words/`,
+        description: wordsDesc,
+        hasDefinedTerm: [...wordUses.values()].slice(0, 30).map((w) => ({
+          "@type": "DefinedTerm",
+          name: w.term.t,
+          description: w.term.means || `${ROLE[w.term.role]?.name || w.term.role} prompt phrase used in ${w.plates.length} PromptShare plates.`,
+          url: `${ORIGIN}/words/?w=${encodeURIComponent(w.term.t)}`,
+        })),
+      },
+      breadcrumbLd([["Home", "/"], ["Words", "/words/"]]),
+    ],
+  }),
+}));
 write("search/index.html", page({ path: "/search/", app: true, ads: false, robots: "noindex,follow", title: "Search — PromptShare", description: "Search PromptShare by prompt, title, category or model.", root: browseRoot("Search", "Search titles, prompts, categories and model names.") }));
 write("404.html", page({ path: "/404", ads: false, robots: "noindex", title: "Not found — PromptShare", description: "That page isn't here.", root: `<main class="wrap" id="main"><div class="status"><h1 class="h2">That page isn't here</h1><p>Try <a href="/images/">Images</a>, <a href="/videos/">Videos</a> or <a href="/games/">Games</a>.</p></div></main>` }));
 
@@ -325,13 +418,36 @@ write("404.html", page({ path: "/404", ads: false, robots: "noindex", title: "No
 
 const playIcon = `<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>`;
 const gameCard = (g) => `<a class="card game-card" href="/games/${g.slug}/" data-diff="${g.diff}">
-  <div class="card-media"><img src="${g.poster}" alt="" width="640" height="480" loading="lazy" decoding="async"><span class="card-kind">${playIcon}Play</span></div>
+  <div class="card-media"><img src="${g.poster}" alt="${esc(g.title)} — AI-prompted browser game" width="640" height="480" loading="lazy" decoding="async"><span class="card-kind">${playIcon}Play</span></div>
   <div class="card-body"><div class="card-head"><h2 class="card-title">${esc(g.title)}</h2><span class="diff" data-diff="${g.diff}">${esc(g.label)}</span></div><p class="prompt">${esc(g.prompt)}</p></div>
 </a>`;
 
+const gamesDesc = "Small browser games, each written by an AI model from a single prompt. Play one, then read the prompt that made it.";
 write("games/index.html", page({
-  path: "/games/", bodyAttrs: ' data-page="games"', title: "Games — PromptShare",
-  description: "Small browser games, each written by an AI model from a single prompt. Play one, then read the prompt that made it.",
+  path: "/games/", bodyAttrs: ' data-page="games"', extraModules: ["game.js"], title: "Games — PromptShare",
+  description: gamesDesc,
+  extraHead: ldTag({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "AI-Prompted Browser Games — PromptShare",
+        url: `${ORIGIN}/games/`,
+        description: gamesDesc,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: games.length,
+          itemListElement: games.map((g, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: `${ORIGIN}/games/${g.slug}/`,
+            name: g.title,
+          })),
+        },
+      },
+      breadcrumbLd([["Home", "/"], ["Games", "/games/"]]),
+    ],
+  }),
   root: `<main class="wrap" id="main">
   <header class="ph">
     <div class="ph-top">
@@ -348,7 +464,7 @@ write("games/index.html", page({
       <div class="arcade-window">
         <div class="arcade-chrome" aria-hidden="true"><span class="arcade-dots"><i></i><i></i><i></i></span><span class="arcade-url">promptarcade.games</span></div>
         <div class="arcade-view">
-          <img class="arcade-shot" src="/games/promptarcade-home-2026-11.webp" alt="" width="960" height="600" decoding="async">
+          <img class="arcade-shot" src="/games/promptarcade-home-2026-11.webp" alt="PromptArcade.Games homepage preview" width="960" height="600" decoding="async">
         </div>
         <a class="arcade-open" href="https://promptarcade.games/" target="_blank" rel="noopener"><span class="sr">Open PromptArcade.Games</span></a>
       </div>
@@ -370,7 +486,26 @@ games.forEach((g, i) => {
   const next = games[i + 1];
   const step = (to, label, d) => (to ? `<a class="btn step-btn" href="/games/${to.slug}/" aria-label="${label}: ${esc(to.title)}" title="${label}">${arrow(d)}</a>` : `<a class="btn step-btn" aria-disabled="true" aria-label="${label}">${arrow(d)}</a>`);
   write(`games/${g.slug}/index.html`, page({
-    path: `/games/${g.slug}/`, bodyAttrs: ' data-page="game"', title: `${g.title} — PromptShare Games`, description: g.description, image: "/og.png",
+    path: `/games/${g.slug}/`, bodyAttrs: ' data-page="game"', extraModules: ["game.js"], title: `${g.title} — PromptShare Games`, description: g.description, image: "/og.png",
+    extraHead: ldTag({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "VideoGame",
+          name: g.title,
+          description: g.description,
+          url: `${ORIGIN}/games/${g.slug}/`,
+          image: `${ORIGIN}/og.png`,
+          gamePlatform: "Web browser",
+          applicationCategory: "Game",
+          operatingSystem: "Any",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+          publisher: ORG_LD,
+        },
+        breadcrumbLd([["Home", "/"], ["Games", "/games/"], [g.title, `/games/${g.slug}/`]]),
+      ],
+    }),
     root: `<main class="wrap" id="main">
   <nav class="crumbs" aria-label="Where you are">
     <a href="/games/">Games</a>${chevron}<a href="/games/?diff=${g.diff}">${esc(g.label)}</a>
@@ -432,7 +567,18 @@ for (const file of readdirSync(join(REPO, "content")).filter((f) => f.endsWith("
   const title = /<!-- title: (.*?) -->/.exec(src)?.[1] || name;
   const description = /<!-- description: (.*?) -->/.exec(src)?.[1] || "";
   const body = src.replace(/<!-- (title|description): .*? -->\n?/g, "");
-  write(`${name}/index.html`, page({ path: `/${name}/`, title, description, root: `<main class="wrap" id="main"><article class="doc">${body}</article></main>` }));
+  const label = name.charAt(0).toUpperCase() + name.slice(1);
+  write(`${name}/index.html`, page({
+    path: `/${name}/`, title, description,
+    extraHead: ldTag({
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "WebPage", name: title, url: `${ORIGIN}/${name}/`, description, isPartOf: { "@id": `${ORIGIN}/#website` } },
+        breadcrumbLd([["Home", "/"], [label, `/${name}/`]]),
+      ],
+    }),
+    root: `<main class="wrap" id="main"><article class="doc">${body}</article></main>`,
+  }));
 }
 
 console.log(`built ${HOME === "panels" ? "three-panel" : "new"} home at / + ${learnUrls.length} Learn pages, version ${V}`);

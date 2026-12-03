@@ -39,6 +39,9 @@
 /games/play/*
   X-Robots-Tag: noindex
 
+/media/games/*
+  X-Robots-Tag: noindex
+
 # pages.dev copies are served without a function now (www → promptshare.co is a zone redirect
 # rule), so keep them out of search. /api, /p, /c and /media on pages.dev still 301 via
 # functions/_middleware.ts.
