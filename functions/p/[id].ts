@@ -9,7 +9,7 @@ import { compileLexicon, segment, renderPrompt } from "../../overlay/app/marks.j
 import { ROLES, ROLE } from "../../overlay/app/roles.js";
 import NOTES from "../../overlay/data/notes.json";
 import LEXICON from "../../overlay/data/lexicon.json";
-import { plateServesAds, stripAdSense } from "../lib/plateAds.js";
+import { plateIndexable, plateServesAds, stripAdSense } from "../lib/plateAds.js";
 
 let matcher: ReturnType<typeof compileLexicon> | null = null;
 function marksFor(id: string, prompt: string) {
@@ -47,9 +47,10 @@ export const onRequest = async (context: {
 
   const author = await store.getUserById(creation.userId);
   const isUnlisted = creation.visibility === "unlisted";
-  // Short notes: no AdSense, and noindex so the page is not an ad landing page.
-  // Unlisted plates are already noindex, so they omit the loader as well.
+  // Indexing stays on at >= 40 note words; AdSense only loads on deeper plates (>= 100 note words)
+  // so shorter gallery plates never look like thin ad pages to AdSense reviewers.
   const ownNotes = (NOTES as Record<string, Array<{ means?: string }>>)[creation.id] || [];
+  const allowIndex = !isUnlisted && plateIndexable(ownNotes);
   const allowAds = !isUnlisted && plateServesAds(ownNotes);
   const titleBase = (creation.title || creation.prompt.slice(0, 60) || "Plate").trim();
   const docTitle = `${titleBase} — PromptShare`;
@@ -85,7 +86,7 @@ export const onRequest = async (context: {
     .replace(/<meta\s+name="twitter:image"[^>]*>/i, "")
     .replace(/<script\s+type="application\/ld\+json"\s+data-home-ld>[\s\S]*?<\/script>/i, "");
 
-  const robots = isUnlisted ? "noindex,nofollow" : allowAds ? "index,follow" : "noindex,follow";
+  const robots = isUnlisted ? "noindex,nofollow" : allowIndex ? "index,follow" : "noindex,follow";
   const dims = dimsOf(creation.id);
   const jsonLd = buildJsonLd(creation, author, canonical, imageAbs);
   const headInject = `

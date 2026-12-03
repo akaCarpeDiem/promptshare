@@ -324,6 +324,17 @@ const browseRoot = (h1, lede) => `<main class="wrap" id="main"><header class="ph
 
 const HOME_DESC = "PromptShare is a curated gallery of AI images, videos, and games—each beside its exact prompt—plus 8 free interactive AI prompting courses.";
 const HERO_WORDS = `<p class="hero-words"><a href="/words/">Words</a>: the phrases that do the work, each one explained, with every prompt here that uses it.</p>`;
+const HOME_LEARN_CARDS = [
+  { stage: 1, level: "Novice", role: "setting", slug: "ai-visual-foundations", title: "Day 0: How Generative AI Makes Images & Video", desc: "Start with zero experience—how diffusion and flow-matching models read prompts, plus safe commercial practice." },
+  { stage: 3, level: "Intermediate", role: "light", slug: "photography-lighting-style", title: "Composition, Photography, Lighting & Style", desc: "Real cinematography, lens focal lengths, lighting rigs, and material vocabulary that eliminate generic AI looks." },
+  { stage: 4, level: "Intermediate", role: "motion", slug: "video-prompting-fundamentals", title: "AI Video Prompting & Motion Direction", desc: "Single-shot structure, camera movement language, physics, rack focus, and native soundscapes for AI video." },
+  { stage: 8, level: "Expert", role: "camera", slug: "expert-prompt-craft", title: "Expert Craft: Debugging & Multi-Shot Systems", desc: "Master the 12-flaw diagnostic matrix, multi-subject attribute binding, cross-model translation, and 6-shot storyboards." },
+];
+const homeLearnBand = `<section class="band" aria-label="Free AI prompting courses">
+    <div class="row-head"><h2 class="h2">Learn AI prompting</h2><a href="/learn/">All 8 courses · 40 lessons</a></div>
+    <p class="lede">Go from Day 0 novice to visual director with 40 deep lessons, interactive prompt labs, and 84 graded questions—synthesized from MIT, Anthropic, OpenAI, Google, xAI, Midjourney, Runway, FLUX, and Hugging Face.</p>
+    <div class="home-learn">${HOME_LEARN_CARDS.map((c) => `<a class="panel home-learn-card" href="/learn/${c.slug}/" data-role="${c.role}"><span class="l-eyebrow l-role-txt">Stage ${c.stage} · ${c.level}</span><h3 class="h3">${esc(c.title)}</h3><p class="fine">${esc(c.desc)}</p><span class="l-open">Open course →</span></a>`).join("")}</div>
+  </section>`;
 const homeRoot = `<main id="main"><div class="wrap"><section class="hero"><div>
   <h1 class="display">The output, then the prompt.</h1>
   <p class="lede">A curated gallery of AI images, videos and games. Each one sits beside the exact prompt that made it, with the phrases that did the work marked and explained.</p>
@@ -333,6 +344,7 @@ const homeRoot = `<main id="main"><div class="wrap"><section class="hero"><div>
 </div>${demoHtml || '<div class="demo" aria-hidden="true"><div class="demo-shot skel"></div></div>'}</section>
   ${featuredImages.length ? `<section class="band"><div class="row-head"><h2 class="h2">Featured images</h2><a href="/images/">All images</a></div><div class="grid" data-row="images">${featuredImages.map((p) => plateCardHtml(p)).join("")}</div></section>` : ""}
   ${featuredVideos.length ? `<section class="band"><div class="row-head"><h2 class="h2">Featured videos</h2><a href="/videos/">All videos</a></div><div class="grid" data-row="videos">${featuredVideos.map((p) => plateCardHtml(p)).join("")}</div></section>` : ""}
+  ${homeLearnBand}
 </div></main>`;
 const panelsRoot = `<main id="main" class="panels"><div class="panels-say"><h1>The output, then the prompt.</h1><p>AI images, videos and games, each beside the exact prompt that made it.</p></div></main>`;
 const homeLd = ldTag(
@@ -361,8 +373,8 @@ const homeLd = ldTag(
 const homeMeta = { title: "PromptShare — The output, then the prompt", description: HOME_DESC, app: true, extraHead: homeLd };
 
 write("index.html", page({ ...homeMeta, path: "/", root: HOME === "panels" ? panelsRoot : homeRoot, htmlAttrs: HOME === "panels" ? ' data-home="panels"' : "", bodyAttrs: HOME === "panels" ? ' class="panels-page"' : "" }));
-write("start/index.html", page({ ...homeMeta, path: "/start/", canonical: "/", robots: "noindex,follow", root: homeRoot }));
-write("panels/index.html", page({ ...homeMeta, path: "/panels/", canonical: "/", robots: "noindex,follow", root: panelsRoot, bodyAttrs: ' class="panels-page"' }));
+write("start/index.html", page({ ...homeMeta, path: "/start/", canonical: "/", robots: "noindex,follow", ads: false, root: homeRoot }));
+write("panels/index.html", page({ ...homeMeta, path: "/panels/", canonical: "/", robots: "noindex,follow", ads: false, root: panelsRoot, bodyAttrs: ' class="panels-page"' }));
 
 /* ------------------------------------------------------------- browse */
 
@@ -561,6 +573,7 @@ try {
 
 /* ---------------------------------------------------------- documents */
 
+const NO_ADS_DOCS = new Set(["contact", "privacy", "terms", "cookies"]);
 for (const file of readdirSync(join(REPO, "content")).filter((f) => f.endsWith(".html"))) {
   const name = file.replace(/\.html$/, "");
   const src = read(`content/${file}`);
@@ -569,7 +582,7 @@ for (const file of readdirSync(join(REPO, "content")).filter((f) => f.endsWith("
   const body = src.replace(/<!-- (title|description): .*? -->\n?/g, "");
   const label = name.charAt(0).toUpperCase() + name.slice(1);
   write(`${name}/index.html`, page({
-    path: `/${name}/`, title, description,
+    path: `/${name}/`, title, description, ads: !NO_ADS_DOCS.has(name),
     extraHead: ldTag({
       "@context": "https://schema.org",
       "@graph": [

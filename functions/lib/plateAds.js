@@ -17,7 +17,9 @@
  * do not use this check. 404 and /search/ omit the loader in scripts/build-site.mjs.
  */
 
-export const MIN_PLATE_NOTE_WORDS = 40;
+export const MIN_PLATE_INDEX_WORDS = 40;
+export const MIN_PLATE_NOTE_WORDS = MIN_PLATE_INDEX_WORDS;
+export const MIN_PLATE_ADS_WORDS = 100;
 
 /** Words separated by whitespace. A hyphenated word counts as one. */
 export function wordCount(text) {
@@ -34,9 +36,14 @@ export function plateNoteWords(notes) {
   return wordCount(notes.map((note) => note?.means || "").join(" "));
 }
 
-/** True when this plate is long enough to load AdSense and stay in the index. */
+/** True when this plate has enough unique editorial notes to stay indexed in search. */
+export function plateIndexable(notes) {
+  return plateNoteWords(notes) >= MIN_PLATE_INDEX_WORDS;
+}
+
+/** True when this plate is deep enough in original notes to load AdSense. */
 export function plateServesAds(notes) {
-  return plateNoteWords(notes) >= MIN_PLATE_NOTE_WORDS;
+  return plateNoteWords(notes) >= MIN_PLATE_ADS_WORDS;
 }
 
 // The loader scripts/build-site.mjs writes into <head>. Match the tag if the

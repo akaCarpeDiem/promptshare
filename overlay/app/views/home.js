@@ -110,6 +110,17 @@ export function home(root) {
     ${featuredImages.length ? `<section class="band"><div class="row-head"><h2 class="h2">Featured images</h2><a href="/images/">All images</a></div><div class="grid" data-row="images">${featuredImages.map((p) => plateCard(p)).join("")}</div></section>` : ""}
     ${featuredVideos.length ? `<section class="band"><div class="row-head"><h2 class="h2">Featured videos</h2><a href="/videos/">All videos</a></div><div class="grid" data-row="videos">${featuredVideos.map((p) => plateCard(p)).join("")}</div></section>` : ""}
     ${db.games.length ? `<section class="band"><div class="row-head"><h2 class="h2">Games from a single prompt</h2><a href="/games/">All games</a></div><div class="grid" data-row="games">${homeGames.map((g) => gameCard(g)).join("")}</div></section>` : ""}
+
+    <section class="band" aria-label="Free AI prompting courses">
+      <div class="row-head"><h2 class="h2">Learn AI prompting</h2><a href="/learn/">All 8 courses · 40 lessons</a></div>
+      <p class="lede">Go from Day 0 novice to visual director with 40 deep lessons, interactive prompt labs, and 84 graded questions—synthesized from MIT, Anthropic, OpenAI, Google, xAI, Midjourney, Runway, FLUX, and Hugging Face.</p>
+      <div class="home-learn">
+        <a class="panel home-learn-card" href="/learn/ai-visual-foundations/" data-role="setting"><span class="l-eyebrow l-role-txt">Stage 1 · Novice</span><h3 class="h3">Day 0: How Generative AI Makes Images &amp; Video</h3><p class="fine">Start with zero experience—how diffusion and flow-matching models read prompts, plus safe commercial practice.</p><span class="l-open">Open course →</span></a>
+        <a class="panel home-learn-card" href="/learn/photography-lighting-style/" data-role="light"><span class="l-eyebrow l-role-txt">Stage 3 · Intermediate</span><h3 class="h3">Composition, Photography, Lighting &amp; Style</h3><p class="fine">Real cinematography, lens focal lengths, lighting rigs, and material vocabulary that eliminate generic AI looks.</p><span class="l-open">Open course →</span></a>
+        <a class="panel home-learn-card" href="/learn/video-prompting-fundamentals/" data-role="motion"><span class="l-eyebrow l-role-txt">Stage 4 · Intermediate</span><h3 class="h3">AI Video Prompting &amp; Motion Direction</h3><p class="fine">Single-shot structure, camera movement language, physics, rack focus, and native soundscapes for AI video.</p><span class="l-open">Open course →</span></a>
+        <a class="panel home-learn-card" href="/learn/expert-prompt-craft/" data-role="camera"><span class="l-eyebrow l-role-txt">Stage 8 · Expert</span><h3 class="h3">Expert Craft: Debugging &amp; Multi-Shot Systems</h3><p class="fine">Master the 12-flaw diagnostic matrix, multi-subject attribute binding, cross-model translation, and 6-shot storyboards.</p><span class="l-open">Open course →</span></a>
+      </div>
+    </section>
   </div>
 </main>`;
   $$("[data-row]", root).forEach((grid) => (grid._ids = $$(".card[data-id]", grid).map((c) => c.dataset.id)));
